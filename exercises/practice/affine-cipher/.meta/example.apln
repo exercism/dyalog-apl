@@ -1,0 +1,26 @@
+:Namespace AffineCipher
+
+    Encode←{
+        a b←⍺
+        1≠a∨26:'a and m must be coprime.'⎕SIGNAL 11
+        c←{26|b+a×⍵}Map ⍵
+        1↓∊' ',¨(⌈5÷⍨⍳≢c)⊆c
+    }
+
+    Decode←{
+        a b←⍺
+        1≠a∨26:'a and m must be coprime.'⎕SIGNAL 11
+        inverse←⊃⍸1=26|a×⍳26
+        {26|inverse×⍵-b}Map ⍵
+    }
+
+    Map←{
+    ⍝ Keeps the letters and digits of ⍵, in lower case, and moves each letter from index i to index ⍺⍺ i of the alphabet, counting from 0
+        abc←¯1⎕C ⎕A
+        t←t/⍨(t←¯1⎕C ⍵)∊abc,⎕D
+        m←t∊abc
+        t[⍸m]←abc[1+⍺⍺ ¯1+abc⍳m/t]
+        t
+    }
+
+:EndNamespace

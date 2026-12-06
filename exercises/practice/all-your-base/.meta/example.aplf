@@ -1,0 +1,8 @@
+AllYourBase←{
+    in out←⍺
+    in<2:'input base must be >= 2'⎕SIGNAL 11
+    out<2:'output base must be >= 2'⎕SIGNAL 11
+    ∨/(⍵<0)∨⍵≥in:'all digits must satisfy 0 <= d < input base'⎕SIGNAL 11
+    0=n←in⊥⍵:,0
+    out⊥⍣¯1⊢n
+}

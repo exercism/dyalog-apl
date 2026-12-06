@@ -1,0 +1,36 @@
+:Namespace PalindromeProducts
+
+    Smallest←{⍵ First Palindromes ⍵}
+    Largest←{⍵ First⌽Palindromes ⍵}
+
+    Palindromes←{
+    ⍝ Every palindrome between the smallest and the largest possible product, in ascending order
+        lo hi←⍵
+        lo>hi:'min must be <= max'⎕SIGNAL 11
+        p←∊Digits¨(≢⍕lo×lo)+0,⍳(≢⍕hi×hi)-≢⍕lo×lo
+        p/⍨(p≥lo×lo)∧p≤hi×hi
+    }
+
+    Digits←{
+    ⍝ Every palindrome with ⍵ digits, in ascending order
+        h←⌈⍵÷2
+        d←(h⍴10)⊤(10*h-1)+¯1+⍳9×10*h-1
+        10⊥d⍪⊖(⌊⍵÷2)↑d
+    }
+
+    First←{
+    ⍝ The first palindrome in ⍵ with factors in the range ⍺, and those factors
+        0=≢⍵:⍬(0 2⍴0)
+        0<≢f←⍺ Factors⊃⍵:(⊃⍵)f
+        ⍺ ∇ 1↓⍵
+    }
+
+    Factors←{
+        lo hi←⍺
+        f←lo+0,⍳hi-lo
+        q←⍵÷f
+        m←(f≤q)∧(q≤hi)∧q=⌊q
+        ⍉↑(m/f)(m/q)
+    }
+
+:EndNamespace

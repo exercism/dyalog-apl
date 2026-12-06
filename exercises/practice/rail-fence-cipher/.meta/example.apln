@@ -1,0 +1,13 @@
+:Namespace RailFenceCipher
+
+    Rails←{
+        ⍝ The rail of each of ⍵ letters, when the fence has ⍺ rails
+        top←⍺-1
+        top-|top-(2×top)|¯1+⍳⍵
+    }
+
+    Encode←{⍵[⍋⍺ Rails≢⍵]}
+
+    Decode←{⍵[⍋⍋⍺ Rails≢⍵]}
+
+:EndNamespace

@@ -1,0 +1,15 @@
+:Namespace IntergalacticTransmission
+
+    TransmitSequence←{
+        ⍝ A monadic function: ⍵ is a message, as a vector of bytes (numbers from 0 to 255).
+        ⍝ Return the bytes to transmit, with a parity bit added to every 7 bits of the message.
+    }
+
+    DecodeMessage←{
+        ⍝ A monadic function: ⍵ is a received message, as a vector of bytes (numbers from 0 to 255).
+        ⍝ Return the decoded message, as a vector of bytes.
+        ⍝ If a byte has the wrong parity, signal an error with:
+        ⍝     'wrong parity'⎕SIGNAL 11
+    }
+
+:EndNamespace

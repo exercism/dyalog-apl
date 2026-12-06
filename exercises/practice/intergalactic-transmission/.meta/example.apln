@@ -1,0 +1,18 @@
+:Namespace IntergalacticTransmission
+
+    TransmitSequence←{
+        bits←,⍉(8⍴2)⊤⍵
+        n←⌈7÷⍨≢bits
+        chunks←(n 7)⍴(7×n)↑bits
+        2⊥⍉chunks,2|+/chunks
+    }
+
+    DecodeMessage←{
+        bits←⍉(8⍴2)⊤⍵
+        ∨/2|+/bits:'wrong parity'⎕SIGNAL 11
+        data←,bits[;⍳7]
+        n←⌊8÷⍨≢data
+        2⊥⍉(n 8)⍴data
+    }
+
+:EndNamespace

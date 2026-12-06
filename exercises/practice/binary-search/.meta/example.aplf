@@ -1,0 +1,7 @@
+BinarySearch←{
+    ⍝ Interval index (⍸) does a binary search: it finds the last item of ⍺ that is not greater than ⍵
+    i←⍺⍸⍵
+    0=i:'value not in array'⎕SIGNAL 11
+    ⍵≠i⊃⍺:'value not in array'⎕SIGNAL 11
+    i
+}

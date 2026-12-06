@@ -1,0 +1,13 @@
+:Namespace RunLengthEncoding
+
+    Encode←{
+        ⍝ A monadic function: ⍵ is a string.
+        ⍝ Return its run-length encoding.
+    }
+
+    Decode←{
+        ⍝ A monadic function: ⍵ is a run-length encoded string.
+        ⍝ Return the decoded string.
+    }
+
+:EndNamespace

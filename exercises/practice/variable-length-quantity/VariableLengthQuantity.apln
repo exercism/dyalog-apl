@@ -1,0 +1,15 @@
+:Namespace VariableLengthQuantity
+
+    Encode←{
+        ⍝ A monadic function: ⍵ is a vector of non-negative integers.
+        ⍝ Return their variable-length quantity encoding, as a vector of bytes (numbers from 0 to 255).
+    }
+
+    Decode←{
+        ⍝ A monadic function: ⍵ is a vector of bytes (numbers from 0 to 255).
+        ⍝ Return the integers they encode.
+        ⍝ If the last byte doesn't end a number, signal an error with:
+        ⍝     'incomplete sequence'⎕SIGNAL 11
+    }
+
+:EndNamespace

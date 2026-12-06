@@ -1,0 +1,22 @@
+:Namespace RailFenceCipher_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/rail-fence-cipher
+⍝     ]DTest RailFenceCipher_tests
+
+    ⎕PATH←'##.RailFenceCipher'
+
+    test_encode_with_two_rails←{'XXXXXXXXXOOOOOOOOO' Expect 2 Encode 'XOXOXOXOXOXOXOXOXO'}
+    test_encode_with_three_rails←{'WECRLTEERDSOEEFEAOCAIVDEN' Expect 3 Encode 'WEAREDISCOVEREDFLEEATONCE'}
+    test_encode_with_ending_in_the_middle←{'ESXIEECSR' Expect 4 Encode 'EXERCISES'}
+    test_decode_with_three_rails←{'THEDEVILISINTHEDETAILS' Expect 3 Decode 'TEITELHDVLSNHDTISEIIEA'}
+    test_decode_with_five_rails←{'EXERCISMISAWESOME' Expect 5 Decode 'EIEXMSMESAORIWSCE'}
+    test_decode_with_six_rails←{'112358132134558914423337761098715972584418167651094617711286' Expect 6 Decode '133714114238148966225439541018335470986172518171757571896261'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

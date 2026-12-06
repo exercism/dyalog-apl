@@ -1,0 +1,37 @@
+:Namespace PalindromeProducts_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/palindrome-products
+⍝     ]DTest PalindromeProducts_tests
+
+    ⎕PATH←'##.PalindromeProducts'
+
+    test_find_the_smallest_palindrome_from_single_digit_factors←{(1 (1 2⍴1 1)) Expect Smallest 1 9}
+    test_find_the_largest_palindrome_from_single_digit_factors←{(9 (2 2⍴1 9 3 3)) Expect Largest 1 9}
+    test_find_the_smallest_palindrome_from_double_digit_factors←{(121 (1 2⍴11 11)) Expect Smallest 10 99}
+    test_find_the_largest_palindrome_from_double_digit_factors←{(9009 (1 2⍴91 99)) Expect Largest 10 99}
+    test_find_the_smallest_palindrome_from_triple_digit_factors←{(10201 (1 2⍴101 101)) Expect Smallest 100 999}
+    test_find_the_largest_palindrome_from_triple_digit_factors←{(906609 (1 2⍴913 993)) Expect Largest 100 999}
+    test_find_the_smallest_palindrome_from_four_digit_factors←{(1002001 (1 2⍴1001 1001)) Expect Smallest 1000 9999}
+    test_find_the_largest_palindrome_from_four_digit_factors←{(99000099 (1 2⍴9901 9999)) Expect Largest 1000 9999}
+    test_empty_result_for_smallest_if_no_palindrome_in_the_range←{(⍬ (0 2⍴0)) Expect Smallest 1002 1003}
+    test_empty_result_for_largest_if_no_palindrome_in_the_range←{(⍬ (0 2⍴0)) Expect Largest 15 15}
+    test_error_result_for_smallest_if_min_is_more_than_max←{'min must be <= max' Expect Smallest ErrorMessage 10000 1}
+    test_error_result_for_largest_if_min_is_more_than_max←{'min must be <= max' Expect Largest ErrorMessage 2 1}
+    test_smallest_product_does_not_use_the_smallest_factor←{(10988901 (1 2⍴3297 3333)) Expect Smallest 3215 4000}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ErrorMessage←{
+    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+        ⍺←⊢
+        0::⎕DMX.EM
+        _←⍺ ⍺⍺ ⍵
+        'no error'
+    }
+
+:EndNamespace

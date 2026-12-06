@@ -1,0 +1,16 @@
+:Namespace VariableLengthQuantity
+
+    Encode←{
+        ∊{
+            d←(-1⌈≢d)↑d←128⊥⍣¯1⊢⍵
+            d+128×(⍳≢d)<≢d
+        }¨⍵
+    }
+
+    Decode←{
+        128≤⊃⌽⍵:'incomplete sequence'⎕SIGNAL 11
+        starts←1,¯1↓⍵<128
+        128⊥¨starts⊂128|⍵
+    }
+
+:EndNamespace

@@ -1,0 +1,13 @@
+:Namespace ZebraPuzzle
+
+    DrinksWater←{
+        ⍝ A monadic function: ⍵ is ignored, so call it with ⍬.
+        ⍝ Return the nationality of the resident who drinks water, as a character vector.
+    }
+
+    OwnsZebra←{
+        ⍝ A monadic function: ⍵ is ignored, so call it with ⍬.
+        ⍝ Return the nationality of the resident who owns the zebra, as a character vector.
+    }
+
+:EndNamespace

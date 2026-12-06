@@ -1,0 +1,26 @@
+:Namespace Knapsack_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/knapsack
+⍝     ]DTest Knapsack_tests
+
+    ⎕PATH←'##'
+
+    test_no_items←{0 Expect 100 Knapsack 0 2⍴0}
+    test_one_item_too_heavy←{0 Expect 10 Knapsack 1 2⍴100 1}
+    test_five_items_cannot_be_greedy_by_weight←{21 Expect 10 Knapsack 5 2⍴2 5 2 5 2 5 2 5 10 21}
+    test_five_items_cannot_be_greedy_by_value←{80 Expect 10 Knapsack 5 2⍴2 20 2 20 2 20 2 20 10 50}
+    test_example_knapsack←{90 Expect 10 Knapsack 4 2⍴5 10 4 40 6 30 4 50}
+    test_8_items←{900 Expect 104 Knapsack 8 2⍴25 350 35 400 45 450 5 20 25 70 3 8 2 5 2 5}
+    test_15_items←{
+        items←15 2⍴70 135 73 139 77 149 80 150 82 156 87 163 90 173 94 184 98 192 106 201 110 210 113 214 115 221 118 229 120 240
+        1458 Expect 750 Knapsack items
+    }
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

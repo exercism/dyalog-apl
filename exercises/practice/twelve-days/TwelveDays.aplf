@@ -1,0 +1,4 @@
+TwelveDays←{
+    ⍝ A monadic function: ⍵ is the first and last verse to recite.
+    ⍝ Return the verses as a vector of character vectors, one per verse.
+}

@@ -1,0 +1,18 @@
+:Namespace ZebraPuzzle_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/zebra-puzzle
+⍝     ]DTest ZebraPuzzle_tests
+
+    ⎕PATH←'##.ZebraPuzzle'
+
+    test_resident_who_drinks_water←{'Norwegian' Expect DrinksWater ⍬}
+    test_resident_who_owns_zebra←{'Japanese' Expect OwnsZebra ⍬}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
