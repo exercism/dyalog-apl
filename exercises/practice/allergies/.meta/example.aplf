@@ -1,0 +1,4 @@
+Allergies←{
+    allergens←'eggs' 'peanuts' 'shellfish' 'strawberries' 'tomatoes' 'chocolate' 'pollen' 'cats'
+    (0⍴⊂''),(⌽(8⍴2)⊤⍵)/allergens
+}

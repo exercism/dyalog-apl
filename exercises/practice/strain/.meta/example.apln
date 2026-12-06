@@ -1,0 +1,7 @@
+:Namespace Strain
+
+    Keep←{⍵/⍨⍺⍺¨⍵}
+
+    Discard←{⍵/⍨~⍺⍺¨⍵}
+
+:EndNamespace

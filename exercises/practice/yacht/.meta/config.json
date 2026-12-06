@@ -1,0 +1,22 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "Yacht.aplf"
+    ],
+    "test": [
+      "Yacht_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
+  },
+  "blurb": "Score a single throw of dice in the game Yacht.",
+  "source": "James Kilfiger, using Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Yacht_(dice_game)"
+}

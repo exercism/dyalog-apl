@@ -1,0 +1,152 @@
+:Namespace FoodChain_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/food-chain
+⍝     ]DTest FoodChain_tests
+
+    ⎕PATH←'##'
+
+    test_fly←{
+        expected←,⊂'I know an old lady who swallowed a fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 1 FoodChain 1
+    }
+    test_spider←{
+        expected←,⊂'I know an old lady who swallowed a spider.'
+        expected,←⊂'It wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 2 FoodChain 2
+    }
+    test_bird←{
+        expected←,⊂'I know an old lady who swallowed a bird.'
+        expected,←⊂'How absurd to swallow a bird!'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 3 FoodChain 3
+    }
+    test_cat←{
+        expected←,⊂'I know an old lady who swallowed a cat.'
+        expected,←⊂'Imagine that, to swallow a cat!'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 4 FoodChain 4
+    }
+    test_dog←{
+        expected←,⊂'I know an old lady who swallowed a dog.'
+        expected,←⊂'What a hog, to swallow a dog!'
+        expected,←⊂'She swallowed the dog to catch the cat.'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 5 FoodChain 5
+    }
+    test_goat←{
+        expected←,⊂'I know an old lady who swallowed a goat.'
+        expected,←⊂'Just opened her throat and swallowed a goat!'
+        expected,←⊂'She swallowed the goat to catch the dog.'
+        expected,←⊂'She swallowed the dog to catch the cat.'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 6 FoodChain 6
+    }
+    test_cow←{
+        expected←,⊂'I know an old lady who swallowed a cow.'
+        expected,←⊂'I don''t know how she swallowed a cow!'
+        expected,←⊂'She swallowed the cow to catch the goat.'
+        expected,←⊂'She swallowed the goat to catch the dog.'
+        expected,←⊂'She swallowed the dog to catch the cat.'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 7 FoodChain 7
+    }
+    test_horse←{
+        expected←,⊂'I know an old lady who swallowed a horse.'
+        expected,←⊂'She''s dead, of course!'
+        expected Expect 8 FoodChain 8
+    }
+    test_multiple_verses←{
+        expected←,⊂'I know an old lady who swallowed a fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a spider.'
+        expected,←⊂'It wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a bird.'
+        expected,←⊂'How absurd to swallow a bird!'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected Expect 1 FoodChain 3
+    }
+    test_full_song←{
+        expected←,⊂'I know an old lady who swallowed a fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a spider.'
+        expected,←⊂'It wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a bird.'
+        expected,←⊂'How absurd to swallow a bird!'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a cat.'
+        expected,←⊂'Imagine that, to swallow a cat!'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a dog.'
+        expected,←⊂'What a hog, to swallow a dog!'
+        expected,←⊂'She swallowed the dog to catch the cat.'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a goat.'
+        expected,←⊂'Just opened her throat and swallowed a goat!'
+        expected,←⊂'She swallowed the goat to catch the dog.'
+        expected,←⊂'She swallowed the dog to catch the cat.'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a cow.'
+        expected,←⊂'I don''t know how she swallowed a cow!'
+        expected,←⊂'She swallowed the cow to catch the goat.'
+        expected,←⊂'She swallowed the goat to catch the dog.'
+        expected,←⊂'She swallowed the dog to catch the cat.'
+        expected,←⊂'She swallowed the cat to catch the bird.'
+        expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
+        expected,←⊂'She swallowed the spider to catch the fly.'
+        expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
+        expected,←⊂''
+        expected,←⊂'I know an old lady who swallowed a horse.'
+        expected,←⊂'She''s dead, of course!'
+        expected Expect 1 FoodChain 8
+    }
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

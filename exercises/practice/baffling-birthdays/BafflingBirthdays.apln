@@ -1,0 +1,19 @@
+:Namespace BafflingBirthdays
+
+    SharedBirthday←{
+        ⍝ A monadic function: ⍵ is a matrix of birthdates, with one row per date, holding the year, month and day.
+        ⍝ Return 1 if at least two of the dates share a birthday (the same month and day), and 0 if they don't.
+    }
+
+    RandomBirthdates←{
+        ⍝ A monadic function: ⍵ is the number of birthdates to generate.
+        ⍝ Return a matrix of ⍵ random birthdates, in the same format as SharedBirthday takes.
+        ⍝ Every year must be a year that isn't a leap year.
+    }
+
+    EstimatedProbabilityOfSharedBirthday←{
+        ⍝ A monadic function: ⍵ is the size of a group of people.
+        ⍝ Return the estimated probability, as a percentage from 0 to 100, that at least two people in the group share a birthday.
+    }
+
+:EndNamespace

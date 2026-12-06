@@ -1,0 +1,4 @@
+Meetup←{
+    ⍝ A dyadic function: ⍺ is the year and month, and ⍵ is the week ('first', 'second', 'third', 'fourth', 'last' or 'teenth') and the day of the week (such as 'Monday').
+    ⍝ Return the date of the meetup, as a character vector in the form 'YYYY-MM-DD'.
+}

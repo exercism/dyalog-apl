@@ -1,0 +1,13 @@
+:Namespace AtbashCipher
+
+    Encode←{
+        ⍝ A monadic function: ⍵ is a phrase.
+        ⍝ Return the phrase encoded with the Atbash cipher, in lower case, in groups of 5 characters separated by spaces.
+    }
+
+    Decode←{
+        ⍝ A monadic function: ⍵ is an encoded phrase.
+        ⍝ Return the decoded phrase, in lower case, with no spaces.
+    }
+
+:EndNamespace

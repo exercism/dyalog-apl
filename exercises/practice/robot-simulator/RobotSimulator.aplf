@@ -1,0 +1,5 @@
+RobotSimulator←{
+    ⍝ A dyadic function: ⍺ is the robot, as a 2-item vector of its x y position and its direction ('north', 'east', 'south' or 'west'),
+    ⍝ and ⍵ is a character vector of instructions ('R', 'L' and 'A').
+    ⍝ Return the robot after it follows the instructions, in the same form as ⍺.
+}

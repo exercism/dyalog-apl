@@ -1,0 +1,4 @@
+RomanNumerals←{
+    ⍝ A monadic function: ⍵ is a number from 1 to 3999.
+    ⍝ Return ⍵ in Roman numerals, as a character vector.
+}

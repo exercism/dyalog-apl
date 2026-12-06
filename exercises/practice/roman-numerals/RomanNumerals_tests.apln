@@ -1,0 +1,43 @@
+:Namespace RomanNumerals_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/roman-numerals
+⍝     ]DTest RomanNumerals_tests
+
+    ⎕PATH←'##'
+
+    test_1_is_i←{(,'I') Expect RomanNumerals 1}
+    test_2_is_ii←{'II' Expect RomanNumerals 2}
+    test_3_is_iii←{'III' Expect RomanNumerals 3}
+    test_4_is_iv←{'IV' Expect RomanNumerals 4}
+    test_5_is_v←{(,'V') Expect RomanNumerals 5}
+    test_6_is_vi←{'VI' Expect RomanNumerals 6}
+    test_9_is_ix←{'IX' Expect RomanNumerals 9}
+    test_16_is_xvi←{'XVI' Expect RomanNumerals 16}
+    test_27_is_xxvii←{'XXVII' Expect RomanNumerals 27}
+    test_48_is_xlviii←{'XLVIII' Expect RomanNumerals 48}
+    test_49_is_xlix←{'XLIX' Expect RomanNumerals 49}
+    test_59_is_lix←{'LIX' Expect RomanNumerals 59}
+    test_66_is_lxvi←{'LXVI' Expect RomanNumerals 66}
+    test_93_is_xciii←{'XCIII' Expect RomanNumerals 93}
+    test_141_is_cxli←{'CXLI' Expect RomanNumerals 141}
+    test_163_is_clxiii←{'CLXIII' Expect RomanNumerals 163}
+    test_166_is_clxvi←{'CLXVI' Expect RomanNumerals 166}
+    test_402_is_cdii←{'CDII' Expect RomanNumerals 402}
+    test_575_is_dlxxv←{'DLXXV' Expect RomanNumerals 575}
+    test_666_is_dclxvi←{'DCLXVI' Expect RomanNumerals 666}
+    test_911_is_cmxi←{'CMXI' Expect RomanNumerals 911}
+    test_1024_is_mxxiv←{'MXXIV' Expect RomanNumerals 1024}
+    test_1666_is_mdclxvi←{'MDCLXVI' Expect RomanNumerals 1666}
+    test_3000_is_mmm←{'MMM' Expect RomanNumerals 3000}
+    test_3001_is_mmmi←{'MMMI' Expect RomanNumerals 3001}
+    test_3888_is_mmmdccclxxxviii←{'MMMDCCCLXXXVIII' Expect RomanNumerals 3888}
+    test_3999_is_mmmcmxcix←{'MMMCMXCIX' Expect RomanNumerals 3999}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
