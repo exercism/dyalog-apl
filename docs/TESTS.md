@@ -1,6 +1,7 @@
 # Tests
 
 Each exercise has a solution file, such as `Leap.aplf`, and a test file, such as `Leap_tests.apln`.
+In some exercises the solution is a variable, in an `.apla` file such as `HelloWorld.apla`.
 The test file defines a namespace, `Leap_tests`, which holds the tests.
 Each test is a function whose name starts with `test_`.
 
@@ -8,8 +9,20 @@ Each test is a function whose name starts with `test_`.
 
 The tests use [DTest][dtest], which comes with Dyalog APL 18.2 and later.
 
-1. Open a Dyalog session.
-2. Link the exercise folder into the workspace:
+### From the command line
+
+Each exercise has a `runtests.apls` script. From the exercise folder, run:
+
+```shell
+dyalogscript runtests.apls
+```
+
+The script loads the exercise into a workspace, runs the tests in the order of the test file, and prints DTest's report.
+It exits with 1 if any test fails.
+
+### In a Dyalog session
+
+1. Link the exercise folder into the workspace:
 
    ```apl
          ]LINK.Create # /path/to/leap
@@ -18,7 +31,7 @@ The tests use [DTest][dtest], which comes with Dyalog APL 18.2 and later.
    You will now see your solution, `Leap`, and the test namespace, `Leap_tests`, in the workspace.
    Changes you make to `Leap` in the Dyalog editor are saved to `Leap.aplf`.
 
-3. Run the tests:
+2. Run the tests:
 
    ```apl
          ]DTest Leap_tests

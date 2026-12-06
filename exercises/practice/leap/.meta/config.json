@@ -1,6 +1,6 @@
 {
   "authors": [
-    "iHiD"
+    "erikschierboom"
   ],
   "files": {
     "solution": [
@@ -11,6 +11,9 @@
     ],
     "example": [
       ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
     ]
   },
   "blurb": "Determine whether a given year is a leap year.",

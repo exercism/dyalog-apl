@@ -1,6 +1,6 @@
 {
   "authors": [
-    "iHiD"
+    "erikschierboom"
   ],
   "files": {
     "solution": [
@@ -11,6 +11,9 @@
     ],
     "example": [
       ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
     ]
   },
   "blurb": "Convert a long phrase to its acronym.",

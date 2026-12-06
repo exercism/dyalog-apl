@@ -22,8 +22,6 @@ required_tool() {
 required_tool jq
 required_tool dyalogscript
 
-repo_dir=$(realpath "$(dirname "$0")/..")
-
 copy_example_or_examplar_to_solution() {
     jq -c '[.files.solution, .files.exemplar // .files.example] | transpose | map({src: .[1], dst: .[0]}) | .[]' .meta/config.json \
     | while read -r src_and_dst; do
@@ -32,9 +30,7 @@ copy_example_or_examplar_to_solution() {
 }
 
 run_tests() {
-    local test_namespace
-    test_namespace=$(jq -r '.files.test[0] | rtrimstr(".apln")' .meta/config.json)
-    dyalogscript DYALOG_INITSESSION=1 "${repo_dir}/bin/run-dtest.apls" "${PWD}" "${test_namespace}"
+    dyalogscript runtests.apls
 }
 
 verify_exercise() {
