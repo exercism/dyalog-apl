@@ -15,14 +15,50 @@
     "indent_size": 4
   },
   "files": {
-    "solution": [],
-    "test": [],
-    "example": [],
-    "exemplar": []
+    "solution": [
+      "%{pascal_slug}.aplf"
+    ],
+    "test": [
+      "%{pascal_slug}_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "exemplar": [
+      ".meta/exemplar.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
   },
   "exercises": {
     "concept": [],
-    "practice": []
+    "practice": [
+      {
+        "slug": "hello-world",
+        "name": "Hello World",
+        "uuid": "731f0bec-83ab-4531-acb0-2e486dedcfee",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "leap",
+        "name": "Leap",
+        "uuid": "e8d83f1a-b0e8-46eb-9ef4-56516d4137b6",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "acronym",
+        "name": "Acronym",
+        "uuid": "1114468d-c33d-4978-8f0c-e617bfcad184",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      }
+    ]
   },
   "concepts": [],
   "key_features": [],
