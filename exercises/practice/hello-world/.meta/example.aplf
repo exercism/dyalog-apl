@@ -1,2 +1,3 @@
- r←HelloWorld
- r←'Hello, World!'
+HelloWorld←{
+    'Hello, World!'
+}

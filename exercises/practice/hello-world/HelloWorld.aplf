@@ -1,4 +1,5 @@
- r←HelloWorld
- ⍝ A niladic function: it takes no arguments.
- ⍝ Return the greeting.
- r←'Goodbye, Mars!'
+HelloWorld←{
+    ⍝ A monadic function: ⍵ is a dummy argument, which it ignores.
+    ⍝ Return the greeting.
+    'Goodbye, Mars!'
+}
