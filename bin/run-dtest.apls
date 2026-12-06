@@ -1,0 +1,13 @@
+⍝ Runs an exercise's tests with DTest, the way a student would in a Dyalog session.
+⍝ Usage: dyalogscript DYALOG_INITSESSION=1 bin/run-dtest.apls <exercise-dir> <test-namespace>
+⍝ Exits with 0 if every test passes, and 1 if any test fails or errors.
+⍝ The work happens in a dfn, so that # stays empty and ]LINK.Create can link it.
+{
+    (dir tests)←⍵
+    ⎕←⎕SE.UCMD'LINK.Create # "',dir,'"'
+    r←⎕SE.UCMD'DTest ',tests,' -quiet -order=1'
+    ⎕←r
+    ⍝ DTest returns a character matrix of the failures, with no text when every test passes
+    failed←∨/,' '≠r
+    ⎕OFF failed
+}¯2↑2⎕NQ'.' 'GetCommandLineArgs'

@@ -1,0 +1,3 @@
+Leap←{
+    ⍝ Return 1 if the year ⍵ is a leap year, and 0 if it isn't
+}

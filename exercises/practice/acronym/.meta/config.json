@@ -1,0 +1,19 @@
+{
+  "authors": [
+    "iHiD"
+  ],
+  "files": {
+    "solution": [
+      "Acronym.aplf"
+    ],
+    "test": [
+      "Acronym_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ]
+  },
+  "blurb": "Convert a long phrase to its acronym.",
+  "source": "Julien Vanier",
+  "source_url": "https://github.com/monkbroc"
+}
