@@ -1,0 +1,4 @@
+ r←HelloWorld
+ ⍝ A niladic function: it takes no arguments.
+ ⍝ Return the greeting.
+ r←'Goodbye, Mars!'
