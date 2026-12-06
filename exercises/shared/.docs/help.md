@@ -1,21 +1,18 @@
 # Help
 
-<!-- TODO: write document
+To get help with Dyalog APL, you can use these resources:
 
-  This document should contain track-specific instructions on how to get help when
-  the student is stuck.
+- [Dyalog's documentation][docs] covers the whole language, and the [online help][help] has a page for each built-in function.
+- [APLcart][aplcart] is a searchable collection of APL expressions for common tasks.
+- The [APL Orchard][orchard] is a chat room where APL users answer questions.
+- [APL Farm][apl-farm] is a Discord server for array languages.
+- On the [Dyalog Forums][forums], Dyalog's developers and users answer questions.
+- [Stack Overflow][stack-overflow] has questions tagged `apl`, and you can search them or ask your own.
 
-  The instructions should be short and to the point.
-
-  You could link to resources like Gitter channels, forums or mailing lists:
-  whatever can help a student become unstuck.
-
-  This document should **not** link to Exercism-wide (track-agnostic) help resources,
-  as those resources will automatically be included in the HELP.md file.
-
-  The links in this document can overlap with those in docs/LEARNING.md or docs/RESOURCES.md
-
-  When a student downloads an exercise via the CLI, this file's contents are
-  included into the HELP.md file.
-
-  See https://exercism.org/docs/building/tracks/shared-files for more information. -->
+[docs]: https://docs.dyalog.com
+[help]: https://help.dyalog.com/latest/
+[aplcart]: https://aplcart.info
+[orchard]: https://apl.chat
+[apl-farm]: https://apl.wiki/APL_Farm
+[forums]: https://forums.dyalog.com
+[stack-overflow]: https://stackoverflow.com/questions/tagged/apl

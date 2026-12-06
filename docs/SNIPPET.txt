@@ -1,1 +1,8 @@
-TODO: add snippet
+⍝ The average of a list of numbers
+Average←{(+/⍵)÷≢⍵}
+
+⍝ Count how often each letter appears
+Counts←{⍺,≢⍵}⌸
+
+⍝ One generation of Conway's Game of Life
+Life←{↑1 ⍵∨.∧3 4=+/,¯1 0 1∘.⊖¯1 0 1∘.⌽⊂⍵}

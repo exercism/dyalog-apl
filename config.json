@@ -8,7 +8,7 @@
     "representer": false,
     "analyzer": false
   },
-  "blurb": "TODO: add blurb",
+  "blurb": "Dyalog APL is a modern version of APL, the array language that Kenneth Iverson created in the 1960s. Every value is an array, and the built-in functions are single symbols that work on whole arrays at once. Programs are short, and many fit on a single line.",
   "version": 3,
   "online_editor": {
     "indent_style": "space",
@@ -61,6 +61,50 @@
     ]
   },
   "concepts": [],
-  "key_features": [],
-  "tags": []
+  "key_features": [
+    {
+      "title": "Array-first",
+      "content": "Every value is an array, and most functions work on a whole array at once, with no loops.",
+      "icon": "powerful"
+    },
+    {
+      "title": "Concise",
+      "content": "Each built-in function is a single symbol, so a whole algorithm often fits on one line.",
+      "icon": "small"
+    },
+    {
+      "title": "Interactive",
+      "content": "Try an idea in the session, see the result straight away, then save it as a function.",
+      "icon": "interactive"
+    },
+    {
+      "title": "Functional",
+      "content": "Build programs from small functions, and combine them with operators.",
+      "icon": "functional"
+    },
+    {
+      "title": "Fast",
+      "content": "The interpreter runs operations on whole arrays with highly optimised code.",
+      "icon": "fast"
+    },
+    {
+      "title": "Proven",
+      "content": "Banks, insurers and logistics firms have run critical systems on Dyalog APL for decades.",
+      "icon": "stable"
+    }
+  ],
+  "tags": [
+    "execution_mode/interpreted",
+    "paradigm/array",
+    "paradigm/functional",
+    "paradigm/imperative",
+    "paradigm/object_oriented",
+    "platform/linux",
+    "platform/mac",
+    "platform/windows",
+    "runtime/language_specific",
+    "typing/dynamic",
+    "used_for/financial_systems",
+    "used_for/scientific_calculations"
+  ]
 }
