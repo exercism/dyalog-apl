@@ -1,0 +1,1 @@
+ArmstrongNumbers←{⍵=+/d*≢d←10⊥⍣¯1⊢⍵}

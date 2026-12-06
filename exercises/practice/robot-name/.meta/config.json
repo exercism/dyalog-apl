@@ -1,0 +1,21 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "RobotName.aplf"
+    ],
+    "test": [
+      "RobotName_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
+  },
+  "blurb": "Manage robot factory settings.",
+  "source": "A debugging session with Paul Blackwell at gSchool."
+}

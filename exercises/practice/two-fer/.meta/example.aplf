@@ -1,0 +1,1 @@
+TwoFer←{'One for ',⍵,('you'/⍨0=≢⍵),', one for me.'}

@@ -1,0 +1,5 @@
+Proverb←{
+    0=≢⍵:⍵
+    lost←2{'For want of a ',⍺,' the ',⍵,' was lost.'}/⍵
+    lost,⊂'And all for the want of a ',(⊃⍵),'.'
+}

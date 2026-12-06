@@ -1,0 +1,26 @@
+:Namespace ResistorColorTrio_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/resistor-color-trio
+⍝     ]DTest ResistorColorTrio_tests
+
+    ⎕PATH←'##'
+
+    test_orange_and_orange_and_black←{'33 ohms' Expect ResistorColorTrio 'orange' 'orange' 'black'}
+    test_blue_and_grey_and_brown←{'680 ohms' Expect ResistorColorTrio 'blue' 'grey' 'brown'}
+    test_red_and_black_and_red←{'2 kiloohms' Expect ResistorColorTrio 'red' 'black' 'red'}
+    test_green_and_brown_and_orange←{'51 kiloohms' Expect ResistorColorTrio 'green' 'brown' 'orange'}
+    test_yellow_and_violet_and_yellow←{'470 kiloohms' Expect ResistorColorTrio 'yellow' 'violet' 'yellow'}
+    test_blue_and_violet_and_blue←{'67 megaohms' Expect ResistorColorTrio 'blue' 'violet' 'blue'}
+    test_minimum_possible_value←{'0 ohms' Expect ResistorColorTrio 'black' 'black' 'black'}
+    test_maximum_possible_value←{'99 gigaohms' Expect ResistorColorTrio 'white' 'white' 'white'}
+    test_first_two_colors_make_an_invalid_octal_number←{'8 ohms' Expect ResistorColorTrio 'black' 'grey' 'black'}
+    test_ignore_extra_colors←{'650 kiloohms' Expect ResistorColorTrio 'blue' 'green' 'yellow' 'orange'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

@@ -1,0 +1,22 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "NucleotideCount.aplf"
+    ],
+    "test": [
+      "NucleotideCount_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
+  },
+  "blurb": "Given a DNA string, compute how many times each nucleotide occurs in the string.",
+  "source": "The Counting DNA Nucleotides problem at Rosalind",
+  "source_url": "https://rosalind.info/problems/dna/"
+}

@@ -1,0 +1,27 @@
+:Namespace ScrabbleScore_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/scrabble-score
+⍝     ]DTest ScrabbleScore_tests
+
+    ⎕PATH←'##'
+
+    test_lowercase_letter←{1 Expect ScrabbleScore (,'a')}
+    test_uppercase_letter←{1 Expect ScrabbleScore (,'A')}
+    test_valuable_letter←{4 Expect ScrabbleScore (,'f')}
+    test_short_word←{2 Expect ScrabbleScore 'at'}
+    test_short_valuable_word←{12 Expect ScrabbleScore 'zoo'}
+    test_medium_word←{6 Expect ScrabbleScore 'street'}
+    test_medium_valuable_word←{22 Expect ScrabbleScore 'quirky'}
+    test_long_mixed_case_word←{41 Expect ScrabbleScore 'OxyphenButazone'}
+    test_english_like_word←{8 Expect ScrabbleScore 'pinata'}
+    test_empty_input←{0 Expect ScrabbleScore ''}
+    test_entire_alphabet_available←{87 Expect ScrabbleScore 'abcdefghijklmnopqrstuvwxyz'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

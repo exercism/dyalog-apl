@@ -1,0 +1,4 @@
+ArmstrongNumbers←{
+    ⍝ A monadic function: ⍵ is a non-negative integer.
+    ⍝ Return 1 if ⍵ is an Armstrong number, and 0 if it isn't.
+}

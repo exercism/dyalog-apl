@@ -1,0 +1,4 @@
+Matrix←{
+    ⍝ A monadic function: ⍵ is a string of numbers, with the numbers separated by spaces and the rows separated by newlines.
+    ⍝ Return the numbers as a numeric matrix, so that the tests can take its rows and columns.
+}

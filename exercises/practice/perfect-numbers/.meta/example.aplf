@@ -1,0 +1,6 @@
+PerfectNumbers←{
+    ⍵<1:'Classification is only possible for positive integers.'⎕SIGNAL 11
+    d←⍸0=(⍳⌊⍵*÷2)|⍵
+    sum←(+/∪d,⍵÷d)-⍵
+    (2+×sum-⍵)⊃'deficient' 'perfect' 'abundant'
+}
