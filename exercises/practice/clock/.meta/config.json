@@ -1,0 +1,21 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "Clock.aplf"
+    ],
+    "test": [
+      "Clock_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
+  },
+  "blurb": "Implement a clock that handles times without dates.",
+  "source": "Pairing session with Erin Drummond"
+}

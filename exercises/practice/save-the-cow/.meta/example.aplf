@@ -1,0 +1,9 @@
+SaveTheCow←{
+    failed←(~⍺∊⍵)∨~≠⍺
+    won←⌈/⍺⍳⍵
+    lost←(+\failed)⍳10
+    n←≢⍺
+    n>won⌊lost:('cannot guess after the game is ',(1+lost<won)⊃'won' 'lost')⎕SIGNAL 11
+    state←(2+(won≤n)-lost≤n)⊃'Lose' 'Ongoing' 'Win'
+    state('_'@(⍸~⍵∊⍺)⊢⍵)(0⌈9-+/failed)
+}

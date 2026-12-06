@@ -1,0 +1,9 @@
+:Namespace HighScores
+
+    Latest←{⊃⌽⍵}
+
+    PersonalBest←{⌈/⍵}
+
+    PersonalTopThree←{(3⌊≢⍵)↑⍵[⍒⍵]}
+
+:EndNamespace

@@ -1,0 +1,34 @@
+:Namespace SaveTheCow_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/save-the-cow
+⍝     ]DTest SaveTheCow_tests
+
+    ⎕PATH←'##'
+
+    test_initially_9_failures_are_allowed_and_no_letters_are_guessed←{('Ongoing' '____' 9) Expect '' SaveTheCow 'loot'}
+    test_after_10_failures_the_game_is_over←{('Lose' '____' 0) Expect 'abcdefghij' SaveTheCow 'loot'}
+    test_losing_with_several_correct_guesses←{('Lose' '_oot' 0) Expect 'toabcdefghij' SaveTheCow 'loot'}
+    test_feeding_a_correct_letter_removes_underscores←{('Ongoing' '___t' 9) Expect (,'t') SaveTheCow 'loot'}
+    test_feeding_a_correct_letter_twice_counts_as_a_failure←{('Ongoing' '___t' 8) Expect 'tt' SaveTheCow 'loot'}
+    test_guessing_a_repeated_letter_reveals_all_instances←{('Ongoing' '_oot' 8) Expect 'tto' SaveTheCow 'loot'}
+    test_getting_all_the_letters_right_makes_for_a_win←{('Win' 'loot' 8) Expect 'ttol' SaveTheCow 'loot'}
+    test_winning_on_the_last_guess_is_still_a_win←{('Win' 'loot' 0) Expect 'abcdefghitol' SaveTheCow 'loot'}
+    test_guessing_after_a_lose_is_error←{'cannot guess after the game is lost' Expect 'abcdefghijk' SaveTheCow ErrorMessage 'loot'}
+    test_guessing_after_a_win_is_error←{'cannot guess after the game is won' Expect 'toll' SaveTheCow ErrorMessage 'loot'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ErrorMessage←{
+    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+        ⍺←⊢
+        0::⎕DMX.EM
+        _←⍺ ⍺⍺ ⍵
+        'no error'
+    }
+
+:EndNamespace

@@ -1,0 +1,19 @@
+:Namespace HighScores
+
+    Latest←{
+        ⍝ A monadic function: ⍵ is a numeric vector of scores.
+        ⍝ Return the last score added, as a number.
+    }
+
+    PersonalBest←{
+        ⍝ A monadic function: ⍵ is a numeric vector of scores.
+        ⍝ Return the highest score, as a number.
+    }
+
+    PersonalTopThree←{
+        ⍝ A monadic function: ⍵ is a numeric vector of scores.
+        ⍝ Return a numeric vector of the three highest scores, from highest to lowest.
+        ⍝ If there are fewer than three scores, return all of them.
+    }
+
+:EndNamespace

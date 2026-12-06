@@ -1,0 +1,34 @@
+:Namespace Sublist_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/sublist
+⍝     ]DTest Sublist_tests
+
+    ⎕PATH←'##'
+
+    test_empty_lists←{'equal' Expect ⍬ Sublist ⍬}
+    test_empty_list_within_non_empty_list←{'sublist' Expect ⍬ Sublist 1 2 3}
+    test_non_empty_list_contains_empty_list←{'superlist' Expect 1 2 3 Sublist ⍬}
+    test_list_equals_itself←{'equal' Expect 1 2 3 Sublist 1 2 3}
+    test_different_lists←{'unequal' Expect 1 2 3 Sublist 2 3 4}
+    test_false_start←{'sublist' Expect 1 2 5 Sublist 0 1 2 3 1 2 5 6}
+    test_consecutive←{'sublist' Expect 1 1 2 Sublist 0 1 1 1 2 1 2}
+    test_sublist_at_start←{'sublist' Expect 0 1 2 Sublist 0 1 2 3 4 5}
+    test_sublist_in_middle←{'sublist' Expect 2 3 4 Sublist 0 1 2 3 4 5}
+    test_sublist_at_end←{'sublist' Expect 3 4 5 Sublist 0 1 2 3 4 5}
+    test_at_start_of_superlist←{'superlist' Expect 0 1 2 3 4 5 Sublist 0 1 2}
+    test_in_middle_of_superlist←{'superlist' Expect 0 1 2 3 4 5 Sublist 2 3}
+    test_at_end_of_superlist←{'superlist' Expect 0 1 2 3 4 5 Sublist 3 4 5}
+    test_first_list_missing_element_from_second_list←{'unequal' Expect 1 3 Sublist 1 2 3}
+    test_second_list_missing_element_from_first_list←{'unequal' Expect 1 2 3 Sublist 1 3}
+    test_first_list_missing_additional_digits_from_second_list←{'unequal' Expect 1 2 Sublist 1 22}
+    test_order_matters_to_a_list←{'unequal' Expect 1 2 3 Sublist 3 2 1}
+    test_same_digits_but_different_numbers←{'unequal' Expect 1 0 1 Sublist 10 1}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

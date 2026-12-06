@@ -1,0 +1,12 @@
+:Namespace DndCharacter
+
+    Modifier←{⌊(⍵-10)÷2}
+
+    Ability←{(+/-⌊/)?4⍴6}
+
+    Character←{
+        abilities←Ability¨6⍴⊂⍬
+        abilities,10+Modifier 3⊃abilities
+    }
+
+:EndNamespace
