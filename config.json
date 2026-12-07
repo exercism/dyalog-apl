@@ -98,7 +98,6 @@
     "paradigm/array",
     "paradigm/functional",
     "paradigm/imperative",
-    "paradigm/object_oriented",
     "platform/linux",
     "platform/mac",
     "platform/windows",
