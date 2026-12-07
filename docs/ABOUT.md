@@ -1,7 +1,6 @@
 # About
 
 [Dyalog APL][dyalog] is a modern version of [APL][apl-wiki], the array programming language that Kenneth Iverson created in the 1960s.
-APL began as a mathematical notation, and it still reads like one.
 
 In APL, every value is an array: a single number, a list, a table, or an array with more dimensions.
 Most built-in functions work on whole arrays at once, so you rarely write loops.
