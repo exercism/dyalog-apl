@@ -1,0 +1,6 @@
+Sublist←{
+    ⍺≡⍵:'equal'
+    ∨/⍺⍷⍵:'sublist'
+    ∨/⍵⍷⍺:'superlist'
+    'unequal'
+}

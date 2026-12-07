@@ -1,0 +1,39 @@
+:Namespace PigLatin_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/pig-latin
+⍝     ]DTest PigLatin_tests
+
+    ⎕PATH←'##'
+
+    test_word_beginning_with_a←{'appleay' Expect PigLatin 'apple'}
+    test_word_beginning_with_e←{'earay' Expect PigLatin 'ear'}
+    test_word_beginning_with_i←{'iglooay' Expect PigLatin 'igloo'}
+    test_word_beginning_with_o←{'objectay' Expect PigLatin 'object'}
+    test_word_beginning_with_u←{'underay' Expect PigLatin 'under'}
+    test_word_beginning_with_a_vowel_and_followed_by_a_qu←{'equalay' Expect PigLatin 'equal'}
+    test_word_beginning_with_p←{'igpay' Expect PigLatin 'pig'}
+    test_word_beginning_with_k←{'oalakay' Expect PigLatin 'koala'}
+    test_word_beginning_with_x←{'enonxay' Expect PigLatin 'xenon'}
+    test_word_beginning_with_q_without_a_following_u←{'atqay' Expect PigLatin 'qat'}
+    test_word_beginning_with_consonant_and_vowel_containing_qu←{'iquidlay' Expect PigLatin 'liquid'}
+    test_word_beginning_with_ch←{'airchay' Expect PigLatin 'chair'}
+    test_word_beginning_with_qu←{'eenquay' Expect PigLatin 'queen'}
+    test_word_beginning_with_qu_and_a_preceding_consonant←{'aresquay' Expect PigLatin 'square'}
+    test_word_beginning_with_th←{'erapythay' Expect PigLatin 'therapy'}
+    test_word_beginning_with_thr←{'ushthray' Expect PigLatin 'thrush'}
+    test_word_beginning_with_sch←{'oolschay' Expect PigLatin 'school'}
+    test_word_beginning_with_yt←{'yttriaay' Expect PigLatin 'yttria'}
+    test_word_beginning_with_xr←{'xrayay' Expect PigLatin 'xray'}
+    test_y_is_treated_like_a_consonant_at_the_beginning_of_a_word←{'ellowyay' Expect PigLatin 'yellow'}
+    test_y_is_treated_like_a_vowel_at_the_end_of_a_consonant_cluster←{'ythmrhay' Expect PigLatin 'rhythm'}
+    test_y_as_second_letter_in_two_letter_word←{'ymay' Expect PigLatin 'my'}
+    test_a_whole_phrase←{'ywhay oday idssquay enjoyay xraysay' Expect PigLatin 'why do squids enjoy xrays'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

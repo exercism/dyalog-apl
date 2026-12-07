@@ -1,0 +1,68 @@
+:Namespace Clock_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/clock
+⍝     ]DTest Clock_tests
+
+    ⎕PATH←'##'
+
+    test_on_the_hour←{'08:00' Expect Clock 8 0}
+    test_past_the_hour←{'11:09' Expect Clock 11 9}
+    test_midnight_is_zero_hours←{'00:00' Expect Clock 24 0}
+    test_hour_rolls_over←{'01:00' Expect Clock 25 0}
+    test_hour_rolls_over_continuously←{'04:00' Expect Clock 100 0}
+    test_sixty_minutes_is_next_hour←{'02:00' Expect Clock 1 60}
+    test_minutes_roll_over←{'02:40' Expect Clock 0 160}
+    test_minutes_roll_over_continuously←{'04:43' Expect Clock 0 1723}
+    test_hour_and_minutes_roll_over←{'03:40' Expect Clock 25 160}
+    test_hour_and_minutes_roll_over_continuously←{'11:01' Expect Clock 201 3001}
+    test_hour_and_minutes_roll_over_to_exactly_midnight←{'00:00' Expect Clock 72 8640}
+    test_negative_hour←{'23:15' Expect Clock ¯1 15}
+    test_negative_hour_rolls_over←{'23:00' Expect Clock ¯25 0}
+    test_negative_hour_rolls_over_continuously←{'05:00' Expect Clock ¯91 0}
+    test_negative_minutes←{'00:20' Expect Clock 1 ¯40}
+    test_negative_minutes_roll_over←{'22:20' Expect Clock 1 ¯160}
+    test_negative_minutes_roll_over_continuously←{'16:40' Expect Clock 1 ¯4820}
+    test_negative_sixty_minutes_is_previous_hour←{'01:00' Expect Clock 2 ¯60}
+    test_negative_hour_and_minutes_both_roll_over←{'20:20' Expect Clock ¯25 ¯160}
+    test_negative_hour_and_minutes_both_roll_over_continuously←{'22:10' Expect Clock ¯121 ¯5810}
+    test_add_minutes←{'10:03' Expect Clock 10 (0+3)}
+    test_add_no_minutes←{'06:41' Expect Clock 6 (41+0)}
+    test_add_to_next_hour←{'01:25' Expect Clock 0 (45+40)}
+    test_add_more_than_one_hour←{'11:01' Expect Clock 10 (0+61)}
+    test_add_more_than_two_hours_with_carry←{'03:25' Expect Clock 0 (45+160)}
+    test_add_across_midnight←{'00:01' Expect Clock 23 (59+2)}
+    test_add_more_than_one_day_1500_min_25_hrs←{'06:32' Expect Clock 5 (32+1500)}
+    test_add_more_than_two_days←{'11:21' Expect Clock 1 (1+3500)}
+    test_subtract_minutes←{'10:00' Expect Clock 10 (3-3)}
+    test_subtract_to_previous_hour←{'09:33' Expect Clock 10 (3-30)}
+    test_subtract_more_than_an_hour←{'08:53' Expect Clock 10 (3-70)}
+    test_subtract_across_midnight←{'23:59' Expect Clock 0 (3-4)}
+    test_subtract_more_than_two_hours←{'21:20' Expect Clock 0 (0-160)}
+    test_subtract_more_than_two_hours_with_borrow←{'03:35' Expect Clock 6 (15-160)}
+    test_subtract_more_than_one_day_1500_min_25_hrs←{'04:32' Expect Clock 5 (32-1500)}
+    test_subtract_more_than_two_days←{'00:20' Expect Clock 2 (20-3000)}
+    test_clocks_with_same_time←{1 Expect (Clock 15 37)≡Clock 15 37}
+    test_clocks_a_minute_apart←{0 Expect (Clock 15 36)≡Clock 15 37}
+    test_clocks_an_hour_apart←{0 Expect (Clock 14 37)≡Clock 15 37}
+    test_clocks_with_hour_overflow←{1 Expect (Clock 10 37)≡Clock 34 37}
+    test_clocks_with_hour_overflow_by_several_days←{1 Expect (Clock 3 11)≡Clock 99 11}
+    test_clocks_with_negative_hour←{1 Expect (Clock 22 40)≡Clock ¯2 40}
+    test_clocks_with_negative_hour_that_wraps←{1 Expect (Clock 17 3)≡Clock ¯31 3}
+    test_clocks_with_negative_hour_that_wraps_multiple_times←{1 Expect (Clock 13 49)≡Clock ¯83 49}
+    test_clocks_with_minute_overflow←{1 Expect (Clock 0 1)≡Clock 0 1441}
+    test_clocks_with_minute_overflow_by_several_days←{1 Expect (Clock 2 2)≡Clock 2 4322}
+    test_clocks_with_negative_minute←{1 Expect (Clock 2 40)≡Clock 3 ¯20}
+    test_clocks_with_negative_minute_that_wraps←{1 Expect (Clock 4 10)≡Clock 5 ¯1490}
+    test_clocks_with_negative_minute_that_wraps_multiple_times←{1 Expect (Clock 6 15)≡Clock 6 ¯4305}
+    test_clocks_with_negative_hours_and_minutes←{1 Expect (Clock 7 32)≡Clock ¯12 ¯268}
+    test_clocks_with_negative_hours_and_minutes_that_wrap←{1 Expect (Clock 18 7)≡Clock ¯54 ¯11513}
+    test_full_clock_and_zeroed_clock←{1 Expect (Clock 24 0)≡Clock 0 0}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

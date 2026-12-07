@@ -1,0 +1,4 @@
+PigLatin←{
+    ⍝ A monadic function: ⍵ is a phrase of lowercase words, separated by single spaces.
+    ⍝ Return the phrase translated into Pig Latin.
+}

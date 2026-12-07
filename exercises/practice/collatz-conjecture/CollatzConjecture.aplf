@@ -1,0 +1,6 @@
+CollatzConjecture←{
+    ⍝ A monadic function: ⍵ is a number.
+    ⍝ Return the number of steps it takes for ⍵ to reach 1.
+    ⍝ If ⍵ is less than 1, signal an error:
+    ⍝     'Only positive integers are allowed'⎕SIGNAL 11
+}

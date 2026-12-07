@@ -1,0 +1,19 @@
+:Namespace DndCharacter
+
+    Modifier←{
+        ⍝ A monadic function: ⍵ is an ability score.
+        ⍝ Return the modifier for that score.
+    }
+
+    Ability←{
+        ⍝ A monadic function: ⍵ is ignored. Call it as Ability ⍬.
+        ⍝ Return a random ability score, as a number: roll four dice, and add up the three highest.
+    }
+
+    Character←{
+        ⍝ A monadic function: ⍵ is ignored. Call it as Character ⍬.
+        ⍝ Return a random character as a numeric vector of 7 numbers, in this order:
+        ⍝ strength, dexterity, constitution, intelligence, wisdom, charisma and hitpoints.
+    }
+
+:EndNamespace

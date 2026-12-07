@@ -1,0 +1,6 @@
+Triangle←{
+    valid←(∧/⍵>0)∧∧/(+/⍵)≥2×⍵
+    kinds←'equilateral' 'isosceles' 'scalene'
+    distinctSides←(,1)(1 2)(,3)
+    valid∧(≢∪⍵)∊distinctSides⊃⍨kinds⍳⊂⍺
+}

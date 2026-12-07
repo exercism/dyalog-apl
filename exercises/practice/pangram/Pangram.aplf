@@ -1,0 +1,4 @@
+Pangram←{
+    ⍝ A monadic function: ⍵ is a sentence.
+    ⍝ Return 1 if ⍵ is a pangram, and 0 if it isn't.
+}

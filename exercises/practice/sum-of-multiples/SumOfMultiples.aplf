@@ -1,0 +1,4 @@
+SumOfMultiples←{
+    ⍝ A dyadic function: ⍺ is a vector of factors, and ⍵ is the level.
+    ⍝ Return the sum of all the unique numbers below ⍵ that are multiples of at least one factor in ⍺.
+}
