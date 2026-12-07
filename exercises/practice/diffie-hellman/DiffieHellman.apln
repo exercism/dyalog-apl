@@ -1,0 +1,18 @@
+:Namespace DiffieHellman
+
+    PrivateKey←{
+        ⍝ A monadic function: ⍵ is the prime number p.
+        ⍝ Return a random private key greater than 1 and less than p.
+    }
+
+    PublicKey←{
+        ⍝ A dyadic function: ⍺ is the prime number p and the generator g, and ⍵ is a private key.
+        ⍝ Return the public key.
+    }
+
+    Secret←{
+        ⍝ A dyadic function: ⍺ is the prime number p and the other party's public key, and ⍵ is your private key.
+        ⍝ Return the shared secret.
+    }
+
+:EndNamespace

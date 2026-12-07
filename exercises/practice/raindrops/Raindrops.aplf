@@ -1,0 +1,4 @@
+Raindrops←{
+    ⍝ A monadic function: ⍵ is a number.
+    ⍝ Return the raindrop sounds for ⍵ as a character vector, or ⍵'s digits if it has none of the factors 3, 5 and 7.
+}

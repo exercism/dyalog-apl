@@ -1,0 +1,10 @@
+:Namespace AtbashCipher
+
+    Encode←{1↓∊' ',¨(⌈5÷⍨⍳≢t)⊆t←Decode ⍵}
+
+    Decode←{
+        abc←⎕C ⎕A
+        (⎕D,⍨⌽abc)[(abc,⎕D)⍳(⎕C ⍵)∩abc,⎕D]
+    }
+
+:EndNamespace

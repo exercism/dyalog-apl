@@ -1,0 +1,21 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "Meetup.aplf"
+    ],
+    "test": [
+      "Meetup_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
+  },
+  "blurb": "Calculate the date of meetups.",
+  "source": "Jeremy Hinegardner mentioned a Boulder meetup that happens on the Wednesteenth of every month"
+}

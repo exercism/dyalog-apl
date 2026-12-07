@@ -1,0 +1,45 @@
+:Namespace Yacht_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/yacht
+⍝     ]DTest Yacht_tests
+
+    ⎕PATH←'##'
+
+    test_yacht←{50 Expect 'yacht' Yacht 5 5 5 5 5}
+    test_not_yacht←{0 Expect 'yacht' Yacht 1 3 3 2 5}
+    test_ones←{3 Expect 'ones' Yacht 1 1 1 3 5}
+    test_ones_out_of_order←{3 Expect 'ones' Yacht 3 1 1 5 1}
+    test_no_ones←{0 Expect 'ones' Yacht 4 3 6 5 5}
+    test_twos←{2 Expect 'twos' Yacht 2 3 4 5 6}
+    test_fours←{8 Expect 'fours' Yacht 1 4 1 4 1}
+    test_yacht_counted_as_threes←{15 Expect 'threes' Yacht 3 3 3 3 3}
+    test_yacht_of_3s_counted_as_fives←{0 Expect 'fives' Yacht 3 3 3 3 3}
+    test_fives←{10 Expect 'fives' Yacht 1 5 3 5 3}
+    test_sixes←{6 Expect 'sixes' Yacht 2 3 4 5 6}
+    test_full_house_two_small_three_big←{16 Expect 'full house' Yacht 2 2 4 4 4}
+    test_full_house_three_small_two_big←{19 Expect 'full house' Yacht 5 3 3 5 3}
+    test_two_pair_is_not_a_full_house←{0 Expect 'full house' Yacht 2 2 4 4 5}
+    test_four_of_a_kind_is_not_a_full_house←{0 Expect 'full house' Yacht 1 4 4 4 4}
+    test_yacht_is_not_a_full_house←{0 Expect 'full house' Yacht 2 2 2 2 2}
+    test_four_of_a_kind←{24 Expect 'four of a kind' Yacht 6 6 4 6 6}
+    test_yacht_can_be_scored_as_four_of_a_kind←{12 Expect 'four of a kind' Yacht 3 3 3 3 3}
+    test_full_house_is_not_four_of_a_kind←{0 Expect 'four of a kind' Yacht 3 3 3 5 5}
+    test_little_straight←{30 Expect 'little straight' Yacht 3 5 4 1 2}
+    test_little_straight_as_big_straight←{0 Expect 'big straight' Yacht 1 2 3 4 5}
+    test_four_in_order_but_not_a_little_straight←{0 Expect 'little straight' Yacht 1 1 2 3 4}
+    test_no_pairs_but_not_a_little_straight←{0 Expect 'little straight' Yacht 1 2 3 4 6}
+    test_minimum_is_1_maximum_is_5_but_not_a_little_straight←{0 Expect 'little straight' Yacht 1 1 3 4 5}
+    test_big_straight←{30 Expect 'big straight' Yacht 4 6 2 5 3}
+    test_big_straight_as_little_straight←{0 Expect 'little straight' Yacht 6 5 4 3 2}
+    test_no_pairs_but_not_a_big_straight←{0 Expect 'big straight' Yacht 6 5 4 3 1}
+    test_choice←{23 Expect 'choice' Yacht 3 3 5 6 6}
+    test_yacht_as_choice←{10 Expect 'choice' Yacht 2 2 2 2 2}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

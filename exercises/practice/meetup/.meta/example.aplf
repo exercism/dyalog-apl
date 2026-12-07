@@ -1,0 +1,14 @@
+Meetup←{
+    (year month)←⍺
+    (week day)←⍵
+    dates←(⊂year month),¨⍳31
+    dates←dates/⍨0 ⎕DT dates
+    days←'Sunday' 'Monday' 'Tuesday' 'Wednesday' 'Thursday' 'Friday' 'Saturday'
+    dates←dates/⍨(7|1 ⎕DT dates)=¯1+days⍳⊂day
+    date←week{
+        ⍺≡'teenth':⊃⍵/⍨(3⊃¨⍵)∊12+⍳7
+        ⍺≡'last':⊃⌽⍵
+        ⍵⊃⍨'first' 'second' 'third' 'fourth'⍳⊂⍺
+    }dates
+    ⊃'YYYY-MM-DD'(1200⌶)1 ⎕DT⊂date
+}

@@ -1,0 +1,13 @@
+:Namespace Strain
+
+    Keep←{
+        ⍝ A monadic operator: ⍺⍺ is a predicate function that returns 1 or 0, and ⍵ is a list.
+        ⍝ Return the items of ⍵ for which ⍺⍺ returns 1, in their original order.
+    }
+
+    Discard←{
+        ⍝ A monadic operator: ⍺⍺ is a predicate function that returns 1 or 0, and ⍵ is a list.
+        ⍝ Return the items of ⍵ for which ⍺⍺ returns 0, in their original order.
+    }
+
+:EndNamespace

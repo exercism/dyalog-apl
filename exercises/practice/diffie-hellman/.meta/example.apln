@@ -1,0 +1,13 @@
+:Namespace DiffieHellman
+
+    PrivateKey←{1+?⍵-2}
+
+    PublicKey←{
+        p g←⍺
+        {p|g×⍵}⍣⍵⊢1
+    }
+
+    ⍝ The secret is the other party's public key to the power of your private key, modulo p.
+    Secret←PublicKey
+
+:EndNamespace

@@ -1,0 +1,18 @@
+:Namespace BafflingBirthdays
+
+    SharedBirthday←{~∧/≠0 1 1/⍵}
+
+    RandomBirthdates←{
+        years←{⍵/⍨0≠4|⍵}1900+⍳200
+        monthStarts←0,+\31 28 31 30 31 30 31 31 30 31 30
+        dayOfYear←?⍵⍴365
+        month←monthStarts⍸dayOfYear-1
+        years[?⍵⍴≢years],month,⍪dayOfYear-monthStarts[month]
+    }
+
+    EstimatedProbabilityOfSharedBirthday←{
+        trials←10000
+        100×trials÷⍨+/SharedBirthday∘RandomBirthdates¨trials⍴⍵
+    }
+
+:EndNamespace

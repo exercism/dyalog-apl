@@ -1,0 +1,5 @@
+PythagoreanTriplet←{
+    ⍝ A monadic function: ⍵ is the sum a+b+c.
+    ⍝ Return every Pythagorean triplet a<b<c with that sum, as a 3-column matrix with one triplet a b c per row, sorted by a.
+    ⍝ If there is no such triplet, return a matrix with no rows: 0 3⍴0
+}

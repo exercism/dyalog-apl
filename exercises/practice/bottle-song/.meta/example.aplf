@@ -1,0 +1,10 @@
+BottleSong←{
+    numbers←'no' 'one' 'two' 'three' 'four' 'five' 'six' 'seven' 'eight' 'nine' 'ten'
+    Bottles←{((1+⍵)⊃numbers),' green bottle',(1≠⍵)/'s'}
+    Capitalise←{(1⎕C⊃⍵),1↓⍵}
+    Verse←{
+        line←(Capitalise Bottles ⍵),' hanging on the wall,'
+        line line 'And if one green bottle should accidentally fall,' ('There''ll be ',(Bottles ⍵-1),' hanging on the wall.')
+    }
+    1↓⊃,/{(⊂''),Verse ⍵}¨⍺-¯1+⍳⍵
+}

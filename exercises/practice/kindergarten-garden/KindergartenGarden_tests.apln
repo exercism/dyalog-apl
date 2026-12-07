@@ -1,0 +1,33 @@
+:Namespace KindergartenGarden_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/kindergarten-garden
+⍝     ]DTest KindergartenGarden_tests
+
+    ⎕PATH←'##'
+
+    test_garden_with_single_student←{('radishes' 'clover' 'grass' 'grass') Expect (↑'RC' 'GG') KindergartenGarden 'Alice'}
+    test_different_garden_with_single_student←{('violets' 'clover' 'radishes' 'clover') Expect (↑'VC' 'RC') KindergartenGarden 'Alice'}
+    test_garden_with_two_students←{('clover' 'grass' 'radishes' 'clover') Expect (↑'VVCG' 'VVRC') KindergartenGarden 'Bob'}
+    test_second_students_garden←{('clover' 'clover' 'clover' 'clover') Expect (↑'VVCCGG' 'VVCCGG') KindergartenGarden 'Bob'}
+    test_third_students_garden←{('grass' 'grass' 'grass' 'grass') Expect (↑'VVCCGG' 'VVCCGG') KindergartenGarden 'Charlie'}
+    test_for_alice_first_students_garden←{('violets' 'radishes' 'violets' 'radishes') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Alice'}
+    test_for_bob_second_students_garden←{('clover' 'grass' 'clover' 'clover') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Bob'}
+    test_for_charlie←{('violets' 'violets' 'clover' 'grass') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Charlie'}
+    test_for_david←{('radishes' 'violets' 'clover' 'radishes') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'David'}
+    test_for_eve←{('clover' 'grass' 'radishes' 'grass') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Eve'}
+    test_for_fred←{('grass' 'clover' 'violets' 'clover') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Fred'}
+    test_for_ginny←{('clover' 'grass' 'grass' 'clover') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Ginny'}
+    test_for_harriet←{('violets' 'radishes' 'radishes' 'violets') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Harriet'}
+    test_for_ileana←{('grass' 'clover' 'violets' 'clover') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Ileana'}
+    test_for_joseph←{('violets' 'clover' 'violets' 'grass') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Joseph'}
+    test_for_kincaid_second_to_last_students_garden←{('grass' 'clover' 'clover' 'grass') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Kincaid'}
+    test_for_larry_last_students_garden←{('grass' 'violets' 'clover' 'violets') Expect (↑'VRCGVVRVCGGCCGVRGCVCGCGV' 'VRCCCGCRRGVCGCRVVCVGCGCV') KindergartenGarden 'Larry'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace
