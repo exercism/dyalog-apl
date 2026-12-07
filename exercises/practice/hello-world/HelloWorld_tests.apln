@@ -3,9 +3,9 @@
 ⍝     ]LINK.Create # /path/to/hello-world
 ⍝     ]DTest HelloWorld_tests
 
-    ⍝ HelloWorld is a variable. ⎕PATH only finds functions, so the test refers to it as ##.HelloWorld
+    ⎕PATH←'##'
 
-    test_say_hi←{'Hello, World!' Expect ##.HelloWorld}
+    test_say_hi←{'Hello, World!' Expect HelloWorld ⍬}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,7 +1,6 @@
 # Tests
 
 Each exercise has a solution file, such as `Leap.aplf`, and a test file, such as `Leap_tests.apln`.
-In some exercises the solution is a variable, in an `.apla` file such as `HelloWorld.apla`.
 The test file defines a namespace, `Leap_tests`, which holds the tests.
 Each test is a function whose name starts with `test_`.
 
