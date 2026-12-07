@@ -1,0 +1,5 @@
+LineUp←{
+    d←10|⍵
+    d×←(d∊1 2 3)∧1≠10|⌊⍵÷10
+    ⍺,', you are the ',(⍕⍵),((1+d)⊃'th' 'st' 'nd' 'rd'),' customer we serve today. Thank you!'
+}

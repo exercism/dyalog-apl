@@ -1,0 +1,22 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "ResistorColorDuo.aplf"
+    ],
+    "test": [
+      "ResistorColorDuo_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
+  },
+  "blurb": "Convert color codes, as used on resistors, to a numeric value.",
+  "source": "Maud de Vries, Erik Schierboom",
+  "source_url": "https://github.com/exercism/problem-specifications/issues/1464"
+}

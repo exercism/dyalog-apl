@@ -1,0 +1,26 @@
+:Namespace RotationalCipher_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/rotational-cipher
+⍝     ]DTest RotationalCipher_tests
+
+    ⎕PATH←'##'
+
+    test_rotate_a_by_0_same_output_as_input←{(,'a') Expect 0 RotationalCipher ,'a'}
+    test_rotate_a_by_1←{(,'b') Expect 1 RotationalCipher ,'a'}
+    test_rotate_a_by_26_same_output_as_input←{(,'a') Expect 26 RotationalCipher ,'a'}
+    test_rotate_m_by_13←{(,'z') Expect 13 RotationalCipher ,'m'}
+    test_rotate_n_by_13_with_wrap_around_alphabet←{(,'a') Expect 13 RotationalCipher ,'n'}
+    test_rotate_capital_letters←{'TRL' Expect 5 RotationalCipher 'OMG'}
+    test_rotate_spaces←{'T R L' Expect 5 RotationalCipher 'O M G'}
+    test_rotate_numbers←{'Xiwxmrk 1 2 3 xiwxmrk' Expect 4 RotationalCipher 'Testing 1 2 3 testing'}
+    test_rotate_punctuation←{'Gzo''n zvo, Bmviyhv!' Expect 21 RotationalCipher 'Let''s eat, Grandma!'}
+    test_rotate_all_letters←{'Gur dhvpx oebja sbk whzcf bire gur ynml qbt.' Expect 13 RotationalCipher 'The quick brown fox jumps over the lazy dog.'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

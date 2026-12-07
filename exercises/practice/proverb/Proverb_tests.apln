@@ -1,0 +1,22 @@
+:Namespace Proverb_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/proverb
+⍝     ]DTest Proverb_tests
+
+    ⎕PATH←'##'
+
+    test_zero_pieces←{0 Expect ≢Proverb (0⍴⊂'')}
+    test_one_piece←{(,⊂'And all for the want of a nail.') Expect Proverb (,⊂'nail')}
+    test_two_pieces←{('For want of a nail the shoe was lost.' 'And all for the want of a nail.') Expect Proverb ('nail' 'shoe')}
+    test_three_pieces←{('For want of a nail the shoe was lost.' 'For want of a shoe the horse was lost.' 'And all for the want of a nail.') Expect Proverb ('nail' 'shoe' 'horse')}
+    test_full_proverb←{('For want of a nail the shoe was lost.' 'For want of a shoe the horse was lost.' 'For want of a horse the rider was lost.' 'For want of a rider the message was lost.' 'For want of a message the battle was lost.' 'For want of a battle the kingdom was lost.' 'And all for the want of a nail.') Expect Proverb ('nail' 'shoe' 'horse' 'rider' 'message' 'battle' 'kingdom')}
+    test_four_pieces_modernized←{('For want of a pin the gun was lost.' 'For want of a gun the soldier was lost.' 'For want of a soldier the battle was lost.' 'And all for the want of a pin.') Expect Proverb ('pin' 'gun' 'soldier' 'battle')}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

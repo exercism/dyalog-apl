@@ -1,0 +1,17 @@
+:Namespace Grains
+
+    Square←{
+        ⍝ A monadic function: ⍵ is the number of a square on the chessboard, from 1 to 64.
+        ⍝ Return the number of grains on that square.
+        ⍝ If ⍵ isn't between 1 and 64, signal an error with:
+        ⍝     'square must be between 1 and 64'⎕SIGNAL 11
+    }
+
+    Total←{
+        ⍝ A monadic function: call it with ⍬.
+        ⍝ Return the total number of grains on the chessboard.
+        ⍝ The total is too large for a 64-bit float to hold exactly.
+        ⍝ To get it exactly, set ⎕FR←1287 in the function, which makes it use 128-bit decimals.
+    }
+
+:EndNamespace

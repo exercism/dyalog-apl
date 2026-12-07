@@ -1,0 +1,4 @@
+RnaTranscription←{
+    ⍝ A monadic function: ⍵ is a DNA strand.
+    ⍝ Return its RNA complement.
+}

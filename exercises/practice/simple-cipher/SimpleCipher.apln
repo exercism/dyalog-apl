@@ -1,0 +1,18 @@
+:Namespace SimpleCipher
+
+    Encode←{
+        ⍝ A dyadic function: ⍺ is the key, and ⍵ is the plaintext. Both are lowercase letters.
+        ⍝ Return the ciphertext.
+    }
+
+    Decode←{
+        ⍝ A dyadic function: ⍺ is the key, and ⍵ is the ciphertext. Both are lowercase letters.
+        ⍝ Return the plaintext.
+    }
+
+    RandomKey←{
+        ⍝ A monadic function: ⍵ is ignored. Call it as RandomKey ⍬.
+        ⍝ Return a random key of at least 100 lowercase letters.
+    }
+
+:EndNamespace

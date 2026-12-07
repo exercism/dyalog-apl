@@ -1,0 +1,13 @@
+:Namespace SimpleCipher
+
+    alphabet←'abcdefghijklmnopqrstuvwxyz'
+
+    Shift←{alphabet[1+26|(¯1+alphabet⍳⍵)+(≢⍵)⍴⍺]}
+
+    Encode←{(¯1+alphabet⍳⍺)Shift ⍵}
+
+    Decode←{(1-alphabet⍳⍺)Shift ⍵}
+
+    RandomKey←{alphabet[?100⍴26]}
+
+:EndNamespace

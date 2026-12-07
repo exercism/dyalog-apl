@@ -1,0 +1,4 @@
+EliudsEggs←{
+    ⍝ A monadic function: ⍵ is the number shown on the coop's display.
+    ⍝ Return the number of eggs in the coop: the number of 1 bits in the binary form of ⍵.
+}

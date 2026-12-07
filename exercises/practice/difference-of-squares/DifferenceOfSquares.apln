@@ -1,0 +1,18 @@
+:Namespace DifferenceOfSquares
+
+    SquareOfSum←{
+        ⍝ A monadic function: ⍵ is a positive integer.
+        ⍝ Return the square of the sum of the first ⍵ natural numbers.
+    }
+
+    SumOfSquares←{
+        ⍝ A monadic function: ⍵ is a positive integer.
+        ⍝ Return the sum of the squares of the first ⍵ natural numbers.
+    }
+
+    DifferenceOfSquares←{
+        ⍝ A monadic function: ⍵ is a positive integer.
+        ⍝ Return the square of the sum of the first ⍵ natural numbers minus the sum of their squares.
+    }
+
+:EndNamespace

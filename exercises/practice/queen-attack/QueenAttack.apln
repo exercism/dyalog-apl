@@ -1,0 +1,19 @@
+:Namespace QueenAttack
+
+    Create←{
+        ⍝ A monadic function: ⍵ is a queen's position as a row and a column, each from 0 to 7.
+        ⍝ Return ⍵ if it is a position on the board.
+        ⍝ If it isn't, signal an error with one of these lines, checking them in this order:
+        ⍝     'row not positive'⎕SIGNAL 11
+        ⍝     'row not on board'⎕SIGNAL 11
+        ⍝     'column not positive'⎕SIGNAL 11
+        ⍝     'column not on board'⎕SIGNAL 11
+    }
+
+    CanAttack←{
+        ⍝ A dyadic function: ⍺ is the white queen's position, and ⍵ is the black queen's position.
+        ⍝ Each position is a row and a column.
+        ⍝ Return 1 if the queens can attack each other, and 0 if they can't.
+    }
+
+:EndNamespace

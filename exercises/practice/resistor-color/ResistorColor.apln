@@ -1,0 +1,13 @@
+:Namespace ResistorColor
+
+    ColorCode←{
+        ⍝ A monadic function: ⍵ is the name of a colour, such as 'orange'.
+        ⍝ Return the value of the colour band as a number.
+    }
+
+    Colors←{
+        ⍝ A monadic function: call it with ⍬.
+        ⍝ Return the names of the colours, in order of their values, as a vector of character vectors.
+    }
+
+:EndNamespace

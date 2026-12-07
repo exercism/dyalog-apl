@@ -1,0 +1,13 @@
+:Namespace Grains
+
+    Square←{
+        (⍵<1)∨⍵>64:'square must be between 1 and 64'⎕SIGNAL 11
+        2*⍵-1
+    }
+
+    Total←{
+        ⎕FR←1287
+        ¯1+2*64
+    }
+
+:EndNamespace

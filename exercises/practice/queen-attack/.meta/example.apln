@@ -1,0 +1,17 @@
+:Namespace QueenAttack
+
+    Create←{
+        row column←⍵
+        row<0:'row not positive'⎕SIGNAL 11
+        row>7:'row not on board'⎕SIGNAL 11
+        column<0:'column not positive'⎕SIGNAL 11
+        column>7:'column not on board'⎕SIGNAL 11
+        ⍵
+    }
+
+    CanAttack←{
+        distance←|⍺-⍵
+        (0∊distance)∨=/distance
+    }
+
+:EndNamespace
