@@ -8,7 +8,6 @@ For example, `+/1 2 3` gives `6`, and `4 6 8÷2 3 4` divides each item on the le
 
 Each built-in function is a single symbol, such as `⍴`, `⍳` or `⌽`.
 Programs are short, often a single line, and you can see a whole algorithm at a glance.
-To type the symbols, you can use one of the APL keyboard layouts provided by Dyalog, or click them on the language bar in its editors.
 
 Dyalog APL also has functions, operators that combine functions into new ones, and namespaces and classes for larger programs.
 You can try any expression in an interactive session and see the result straight away.
