@@ -609,6 +609,230 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 5
+      },
+      {
+        "slug": "affine-cipher",
+        "name": "Affine Cipher",
+        "uuid": "11ff7a2c-05e9-438f-8d18-e5e7ef55425d",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "anagram",
+        "name": "Anagram",
+        "uuid": "af6b57c4-4fc1-4c1d-b5db-e00e5fc87d30",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "knapsack",
+        "name": "Knapsack",
+        "uuid": "985961c2-702f-42cb-a50e-362cc6952e9f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "matching-brackets",
+        "name": "Matching Brackets",
+        "uuid": "811a5456-f688-4881-8a95-101b16a7d66e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "ocr-numbers",
+        "name": "OCR Numbers",
+        "uuid": "484aa9ed-bca4-4479-8fdb-406bd83c26da",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "palindrome-products",
+        "name": "Palindrome Products",
+        "uuid": "11c79452-8385-4995-a783-a492c3959361",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "say",
+        "name": "Say",
+        "uuid": "ee4ff547-25d1-4b0f-ab6e-570cbeafad97",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "state-of-tic-tac-toe",
+        "name": "State of Tic-Tac-Toe",
+        "uuid": "09f33c22-6893-4d18-8a80-236216a62715",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "twelve-days",
+        "name": "Twelve Days",
+        "uuid": "16898ad7-70c4-42ca-8ecf-7840ed89e889",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "all-your-base",
+        "name": "All Your Base",
+        "uuid": "01d30930-e580-4ba4-ad55-7a220db351de",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "binary-search",
+        "name": "Binary Search",
+        "uuid": "a6fb4d17-cef2-4304-8065-d427c283d52f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "connect",
+        "name": "Connect",
+        "uuid": "9094cb70-bea8-4b40-9f93-76f79a3f6ff0",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "crypto-square",
+        "name": "Crypto Square",
+        "uuid": "1df39264-f897-4d92-bcea-71179d49526a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "dominoes",
+        "name": "Dominoes",
+        "uuid": "52503861-827a-4306-aabc-8ecdcbb92a2d",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "intergalactic-transmission",
+        "name": "Intergalactic Transmission",
+        "uuid": "ace22030-3482-4b66-98e7-5d6732da29be",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "nth-prime",
+        "name": "Nth Prime",
+        "uuid": "b409e089-8975-47ee-9495-bdbd44861667",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "parallel-letter-frequency",
+        "name": "Parallel Letter Frequency",
+        "uuid": "431b4761-0c04-4e33-9476-3521b3c226e5",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "prime-factors",
+        "name": "Prime Factors",
+        "uuid": "b9020c50-76cf-4c36-9625-76f17d5d5d26",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "variable-length-quantity",
+        "name": "Variable Length Quantity",
+        "uuid": "9acb1c3b-1305-4676-a587-8c73fdd08781",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "change",
+        "name": "Change",
+        "uuid": "e6290af2-c0f0-4107-89b9-13c43ab38b27",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "game-of-life",
+        "name": "Conway's Game of Life",
+        "uuid": "e088de8b-ece6-4e08-bbe0-6d1c60d88b5a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "rail-fence-cipher",
+        "name": "Rail Fence Cipher",
+        "uuid": "a49206bf-be80-4669-9020-3113c26bcddb",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "rectangles",
+        "name": "Rectangles",
+        "uuid": "6eb02b99-4a35-4762-940f-e789b5c5855e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "saddle-points",
+        "name": "Saddle Points",
+        "uuid": "fa905c92-c894-4ce0-aad9-44f3f48ef842",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "word-search",
+        "name": "Word Search",
+        "uuid": "156228e4-f690-4794-9e34-c21f1d3efd5a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "run-length-encoding",
+        "name": "Run-Length Encoding",
+        "uuid": "9206b5de-ec1b-4afb-b5d5-e14a26565250",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 9
+      },
+      {
+        "slug": "spiral-matrix",
+        "name": "Spiral Matrix",
+        "uuid": "6255119a-934e-42f7-ac49-31713dcd3a06",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 9
+      },
+      {
+        "slug": "zebra-puzzle",
+        "name": "Zebra Puzzle",
+        "uuid": "16c1af02-5710-49f4-b9a1-ece5cf2a9e0d",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 9
       }
     ]
   },

@@ -1,0 +1,8 @@
+Change←{
+    ⍝ A dyadic function: ⍺ is the values of the available coins, and ⍵ is the target amount.
+    ⍝ Return the fewest coins that add up to ⍵, in ascending order.
+    ⍝ If ⍵ is negative, signal an error with:
+    ⍝     'target can''t be negative'⎕SIGNAL 11
+    ⍝ If no coins add up to ⍵, signal an error with:
+    ⍝     'can''t make target with given coins'⎕SIGNAL 11
+}

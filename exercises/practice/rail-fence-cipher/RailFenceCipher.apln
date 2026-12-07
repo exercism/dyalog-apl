@@ -1,0 +1,13 @@
+:Namespace RailFenceCipher
+
+    Encode←{
+        ⍝ A dyadic function: ⍺ is the number of rails, and ⍵ is the message.
+        ⍝ Return the encoded message.
+    }
+
+    Decode←{
+        ⍝ A dyadic function: ⍺ is the number of rails, and ⍵ is the encoded message.
+        ⍝ Return the decoded message.
+    }
+
+:EndNamespace

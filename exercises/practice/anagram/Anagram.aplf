@@ -1,0 +1,4 @@
+Anagram←{
+    ⍝ A dyadic function: ⍺ is a word, and ⍵ is a vector of candidate words.
+    ⍝ Return the candidates that are anagrams of ⍺, in their original order, as a vector of character vectors.
+}

@@ -1,0 +1,36 @@
+:Namespace ZebraPuzzle
+
+    nations←'Englishman' 'Spaniard' 'Ukrainian' 'Norwegian' 'Japanese'
+
+    Solve←{
+        ⍝ Returns the house number of each colour, nationality, drink, smoke and pet, in the order of the clues
+        orders←↑{⍵/⍨(5=≢∘∪)¨⍵},⍳5⍴5
+        Houses←{↓5 5⍴25↑⍵}
+        Add←{                   ⍝ adds every order of the next category to each partial solution, and keeps those that pass ⍺⍺
+            s←↑,(↓⍵)∘.,↓orders
+            (⍺⍺⍤1⊢s)⌿s
+        }
+        ⍝ colours: red green ivory yellow blue
+        x←{c n d s p←Houses ⍵ ⋄ c[2]=1+c[3]}Add 1 0⍴0
+        ⍝ nations: Englishman Spaniard Ukrainian Norwegian Japanese
+        x←{c n d s p←Houses ⍵ ⋄ (n[1]=c[1])∧(n[4]=1)∧1=|n[4]-c[5]}Add x
+        ⍝ drinks: coffee tea milk orange-juice water
+        x←{c n d s p←Houses ⍵ ⋄ (d[1]=c[2])∧(d[2]=n[3])∧d[3]=3}Add x
+        ⍝ smokes: Old-Gold Kools Chesterfields Lucky-Strike Parliaments
+        x←{c n d s p←Houses ⍵ ⋄ (s[2]=c[4])∧(s[4]=d[4])∧s[5]=n[5]}Add x
+        ⍝ pets: dog snails fox horse zebra
+        x←{c n d s p←Houses ⍵ ⋄ (p[1]=n[2])∧(p[2]=s[1])∧(1=|s[3]-p[3])∧1=|s[2]-p[4]}Add x
+        Houses,x
+    }
+
+    DrinksWater←{
+        c n d s p←Solve ⍬
+        nations⊃⍨n⍳d[5]
+    }
+
+    OwnsZebra←{
+        c n d s p←Solve ⍬
+        nations⊃⍨n⍳p[5]
+    }
+
+:EndNamespace

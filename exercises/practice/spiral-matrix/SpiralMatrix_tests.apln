@@ -1,0 +1,22 @@
+:Namespace SpiralMatrix_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/spiral-matrix
+⍝     ]DTest SpiralMatrix_tests
+
+    ⎕PATH←'##'
+
+    test_empty_spiral←{(0 0⍴0) Expect SpiralMatrix 0}
+    test_trivial_spiral←{(1 1⍴1) Expect SpiralMatrix 1}
+    test_spiral_of_size_2←{(↑(1 2)(4 3)) Expect SpiralMatrix 2}
+    test_spiral_of_size_3←{(↑(1 2 3)(8 9 4)(7 6 5)) Expect SpiralMatrix 3}
+    test_spiral_of_size_4←{(↑(1 2 3 4)(12 13 14 5)(11 16 15 6)(10 9 8 7)) Expect SpiralMatrix 4}
+    test_spiral_of_size_5←{(↑(1 2 3 4 5)(16 17 18 19 6)(15 24 25 20 7)(14 23 22 21 8)(13 12 11 10 9)) Expect SpiralMatrix 5}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

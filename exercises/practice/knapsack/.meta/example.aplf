@@ -1,0 +1,5 @@
+Knapsack←{
+    ⍝ best[c+1] is the best value with capacity c, using the items added so far
+    Add←{w v←⍺ ⋄ ⍵⌈(-≢⍵)↑v+(-w)↓⍵}
+    ⊃⌽⊃Add/(↓⍵),⊂0⍴⍨1+⍺
+}

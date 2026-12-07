@@ -1,0 +1,13 @@
+Change←{
+    ⍵<0:'target can''t be negative'⎕SIGNAL 11
+    coins←⍺
+    none←(⍵+1)⍴0                ⍝ more coins than any real answer, so it loses to every real answer
+    Next←{                      ⍝ ⍵ holds the fewest coins for each amount below ≢⍵
+        c←coins/⍨coins≤≢⍵
+        options←(⊂none),c,¨⍵[1+(≢⍵)-c]
+        ⍵,options[⊃⍋≢¨options]
+    }
+    best←⊃⌽Next⍣⍵⊢,⊂⍬
+    (≢best)>⍵:'can''t make target with given coins'⎕SIGNAL 11
+    best[⍋best]
+}

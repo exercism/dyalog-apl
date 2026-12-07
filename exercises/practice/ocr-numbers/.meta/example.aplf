@@ -1,0 +1,10 @@
+OcrNumbers←{
+    r c←⍴⍵
+    0≠4|r:'Number of input lines is not a multiple of four'⎕SIGNAL 11
+    0≠3|c:'Number of input columns is not a multiple of three'⎕SIGNAL 11
+    Glyphs←{,⍤2⊢1 3 2 4⍉((≢⍵)÷4)4((⊃⌽⍴⍵)÷3)3⍴⍵}
+    rows←' _     _  _     _  _  _  _  _ ' '| |  | _| _||_||_ |_   ||_||_|' '|_|  ||_  _|  | _||_|  ||_| _|'
+    digits←10 12⍴Glyphs↑rows,⊂30⍴' '
+    text←'0123456789?'[digits⍳Glyphs ⍵]
+    1↓∊',',¨↓text
+}

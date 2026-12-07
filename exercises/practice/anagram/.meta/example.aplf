@@ -1,0 +1,7 @@
+Anagram←{
+    Lower←¯1∘⎕C
+    Sorted←{⍵[⍋⍵]}
+    same←(⊂Sorted Lower ⍺)≡¨Sorted∘Lower¨⍵
+    itself←(⊂Lower ⍺)≡¨Lower¨⍵
+    ⍵/⍨same>itself
+}

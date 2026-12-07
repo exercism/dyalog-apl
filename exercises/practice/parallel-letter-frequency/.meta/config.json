@@ -1,0 +1,20 @@
+{
+  "authors": [
+    "erikschierboom"
+  ],
+  "files": {
+    "solution": [
+      "ParallelLetterFrequency.aplf"
+    ],
+    "test": [
+      "ParallelLetterFrequency_tests.apln"
+    ],
+    "example": [
+      ".meta/example.aplf"
+    ],
+    "invalidator": [
+      "runtests.apls"
+    ]
+  },
+  "blurb": "Count the frequency of letters in texts using parallel computation."
+}

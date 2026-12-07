@@ -1,0 +1,29 @@
+:Namespace NthPrime_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/nth-prime
+⍝     ]DTest NthPrime_tests
+
+    ⎕PATH←'##'
+
+    test_first_prime←{2 Expect NthPrime 1}
+    test_second_prime←{3 Expect NthPrime 2}
+    test_sixth_prime←{13 Expect NthPrime 6}
+    test_big_prime←{104743 Expect NthPrime 10001}
+    test_there_is_no_zeroth_prime←{'there is no zeroth prime' Expect NthPrime ErrorMessage 0}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+    ErrorMessage←{
+    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+        ⍺←⊢
+        0::⎕DMX.EM
+        _←⍺ ⍺⍺ ⍵
+        'no error'
+    }
+
+:EndNamespace

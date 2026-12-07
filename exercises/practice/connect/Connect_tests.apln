@@ -1,0 +1,32 @@
+:Namespace Connect_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/connect
+⍝     ]DTest Connect_tests
+
+    ⎕PATH←'##'
+
+    test_an_empty_board_has_no_winner←{'' Expect Connect ↑'.....' '.....' '.....' '.....' '.....'}
+    test_x_can_win_on_a_1x1_board←{(,'X') Expect Connect 1 1⍴'X'}
+    test_o_can_win_on_a_1x1_board←{(,'O') Expect Connect 1 1⍴'O'}
+    test_only_edges_does_not_make_a_winner←{'' Expect Connect ↑'OOOX' 'X..X' 'X..X' 'XOOO'}
+    test_illegal_diagonal_does_not_make_a_winner←{'' Expect Connect ↑'XO..' 'OXXX' 'OXO.' '.OX.' 'XXOO'}
+    test_nobody_wins_crossing_adjacent_angles←{'' Expect Connect ↑'X...' '.XO.' 'O.XO' '.O.X' '..O.'}
+    test_x_wins_crossing_from_left_to_right←{(,'X') Expect Connect ↑'.O..' 'OXXX' 'OXO.' 'XXOX' '.OX.'}
+    test_x_wins_with_left_hand_dead_end_fork←{(,'X') Expect Connect ↑'..X.' 'XX..' '.XXX' 'OOOO'}
+    test_x_wins_with_right_hand_dead_end_fork←{(,'X') Expect Connect ↑'..XX' 'XX..' '.XX.' 'OOOO'}
+    test_o_wins_crossing_from_top_to_bottom←{(,'O') Expect Connect ↑'.O..' 'OXXX' 'OOO.' 'XXOX' '.OX.'}
+    test_x_wins_using_a_convoluted_path←{(,'X') Expect Connect ↑'.XX..' 'X.X.X' '.X.X.' '.XX..' 'OOOOO'}
+    test_x_wins_using_a_spiral_path←{
+        board←↑'OXXXXXXXX' 'OXOOOOOOO' 'OXOXXXXXO' 'OXOXOOOXO' 'OXOXXXOXO'
+        board⍪←↑'OXOOOXOXO' 'OXXXXXOXO' 'OOOOOOOXO' 'XXXXXXXXO'
+        (,'X') Expect Connect board
+    }
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

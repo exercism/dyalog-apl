@@ -1,0 +1,30 @@
+:Namespace Rectangles_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/rectangles
+⍝     ]DTest Rectangles_tests
+
+    ⎕PATH←'##'
+
+    test_no_rows←{0 Expect Rectangles 0 0⍴''}
+    test_no_columns←{0 Expect Rectangles 1 0⍴''}
+    test_no_rectangles←{0 Expect Rectangles 1 1⍴' '}
+    test_one_rectangle←{1 Expect Rectangles ↑'+-+' '| |' '+-+'}
+    test_two_rectangles_without_shared_parts←{2 Expect Rectangles ↑'  +-+' '  | |' '+-+-+' '| |  ' '+-+  '}
+    test_five_rectangles_with_shared_parts←{5 Expect Rectangles ↑'  +-+' '  | |' '+-+-+' '| | |' '+-+-+'}
+    test_rectangle_of_height_1_is_counted←{1 Expect Rectangles ↑'+--+' '+--+'}
+    test_rectangle_of_width_1_is_counted←{1 Expect Rectangles ↑'++' '||' '++'}
+    test_1x1_square_is_counted←{1 Expect Rectangles ↑'++' '++'}
+    test_only_complete_rectangles_are_counted←{1 Expect Rectangles ↑'  +-+' '    |' '+-+-+' '| | -' '+-+-+'}
+    test_rectangles_can_be_of_different_sizes←{3 Expect Rectangles ↑'+------+----+' '|      |    |' '+---+--+    |' '|   |       |' '+---+-------+'}
+    test_corner_is_required_for_a_rectangle_to_be_complete←{2 Expect Rectangles ↑'+------+----+' '|      |    |' '+------+    |' '|   |       |' '+---+-------+'}
+    test_large_input_with_many_rectangles←{60 Expect Rectangles ↑'+---+--+----+' '|   +--+----+' '+---+--+    |' '|   +--+----+' '+---+--+--+-+' '+---+--+--+-+' '+------+  | |' '          +-+'}
+    test_rectangles_must_have_four_sides←{5 Expect Rectangles ↑'+-+ +-+' '| | | |' '+-+-+-+' '  | |  ' '+-+-+-+' '| | | |' '+-+ +-+'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

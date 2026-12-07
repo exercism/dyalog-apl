@@ -1,0 +1,34 @@
+:Namespace Anagram_tests
+⍝ To run these tests in a Dyalog session, link the exercise folder and run DTest:
+⍝     ]LINK.Create # /path/to/anagram
+⍝     ]DTest Anagram_tests
+
+    ⎕PATH←'##'
+
+    test_no_matches←{0 Expect ≢'diaper' Anagram 'hello' 'world' 'zombies' 'pants'}
+    test_detects_two_anagrams←{('lemons' 'melons') Expect 'solemn' Anagram 'lemons' 'cherry' 'melons'}
+    test_does_not_detect_anagram_subsets←{0 Expect ≢'good' Anagram 'dog' 'goody'}
+    test_detects_anagram←{(,⊂'inlets') Expect 'listen' Anagram 'enlists' 'google' 'inlets' 'banana'}
+    test_detects_three_anagrams←{('gallery' 'regally' 'largely') Expect 'allergy' Anagram 'gallery' 'ballerina' 'regally' 'clergy' 'largely' 'leading'}
+    test_detects_multiple_anagrams_with_different_case←{('Eons' 'ONES') Expect 'nose' Anagram 'Eons' 'ONES'}
+    test_does_not_detect_non_anagrams_with_identical_checksum←{0 Expect ≢'mass' Anagram ,⊂'last'}
+    test_detects_anagrams_case_insensitively←{(,⊂'Carthorse') Expect 'Orchestra' Anagram 'cashregister' 'Carthorse' 'radishes'}
+    test_detects_anagrams_using_case_insensitive_subject←{(,⊂'carthorse') Expect 'Orchestra' Anagram 'cashregister' 'carthorse' 'radishes'}
+    test_detects_anagrams_using_case_insensitive_possible_matches←{(,⊂'Carthorse') Expect 'orchestra' Anagram 'cashregister' 'Carthorse' 'radishes'}
+    test_does_not_detect_an_anagram_if_the_original_word_is_repeated←{0 Expect ≢'go' Anagram ,⊂'goGoGO'}
+    test_anagrams_must_use_all_letters_exactly_once←{0 Expect ≢'tapper' Anagram ,⊂'patter'}
+    test_words_are_not_anagrams_of_themselves←{0 Expect ≢'BANANA' Anagram ,⊂'BANANA'}
+    test_words_are_not_anagrams_of_themselves_even_if_letter_case_is_partially_different←{0 Expect ≢'BANANA' Anagram ,⊂'Banana'}
+    test_words_are_not_anagrams_of_themselves_even_if_letter_case_is_completely_different←{0 Expect ≢'BANANA' Anagram ,⊂'banana'}
+    test_words_other_than_themselves_can_be_anagrams←{(,⊂'Silent') Expect 'LISTEN' Anagram 'LISTEN' 'Silent'}
+    test_handles_case_of_greek_letters←{('ΒΓΑ' 'γβα') Expect 'ΑΒΓ' Anagram 'ΒΓΑ' 'ΒΓΔ' 'γβα' 'αβγ'}
+    test_different_characters_may_have_the_same_bytes←{0 Expect ≢'a⬂' Anagram ,⊂'€a'}
+
+    Expect←{
+    ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
+        ⍺≡⍵:''
+        Lines←{'    '∘,¨↓⍕⍵}
+        1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
+    }
+
+:EndNamespace

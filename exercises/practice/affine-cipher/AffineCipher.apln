@@ -1,0 +1,17 @@
+:Namespace AffineCipher
+
+    Encode←{
+    ⍝ A dyadic function: ⍺ is the key a b, and ⍵ is the phrase.
+    ⍝ Return the encoded phrase, in groups of five characters separated by spaces.
+    ⍝ If a and 26 aren't coprime, signal an error:
+    ⍝     'a and m must be coprime.'⎕SIGNAL 11
+    }
+
+    Decode←{
+    ⍝ A dyadic function: ⍺ is the key a b, and ⍵ is the encoded phrase.
+    ⍝ Return the decoded phrase, with no spaces.
+    ⍝ If a and 26 aren't coprime, signal an error:
+    ⍝     'a and m must be coprime.'⎕SIGNAL 11
+    }
+
+:EndNamespace

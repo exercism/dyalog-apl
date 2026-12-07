@@ -1,0 +1,4 @@
+ParallelLetterFrequency←{
+    letters←∊'\p{L}'⎕S'&'⍠'UCP' 1⊢⎕C∊⍵
+    {⍺,≢⍵}⌸letters[⍋letters]
+}
