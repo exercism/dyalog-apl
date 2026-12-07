@@ -12,9 +12,9 @@ Programs are short, often a single line, and you can see a whole algorithm at a 
 Dyalog APL also has functions, operators that combine functions into new ones, and namespaces and classes for larger programs.
 You can try any expression in an interactive session and see the result straight away.
 
-[Dyalog Ltd][dyalog] develops Dyalog APL. It runs on Windows, macOS and Linux, and it is free for personal and non-commercial use.
+[Dyalog Ltd][dyalog] develops Dyalog APL.
+It runs on Windows, macOS and Linux, and it is free for personal and non-commercial use.
 Companies in finance, insurance and logistics have run critical systems on it for decades.
-To try it in your browser, go to [TryAPL][tryapl].
 
 [dyalog]: https://www.dyalog.com
 [apl-wiki]: https://aplwiki.com/wiki/APL
