@@ -18,4 +18,3 @@ Companies in finance, insurance and logistics have run critical systems on it fo
 
 [dyalog]: https://www.dyalog.com
 [apl-wiki]: https://aplwiki.com/wiki/APL
-[tryapl]: https://tryapl.org
