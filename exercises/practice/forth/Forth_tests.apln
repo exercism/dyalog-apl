@@ -3,63 +3,61 @@
 ⍝     ]LINK.Create # /path/to/forth
 ⍝     ]DTest Forth_tests
 
-    ⎕PATH←'##'
-
-    test_numbers_just_get_pushed_onto_the_stack←{1 2 3 4 5 Expect Forth ,⊂'1 2 3 4 5'}
-    test_pushes_negative_numbers_onto_the_stack←{¯1 ¯2 ¯3 ¯4 ¯5 Expect Forth ,⊂'-1 -2 -3 -4 -5'}
-    test_addition_can_add_two_numbers←{(,3) Expect Forth ,⊂'1 2 +'}
-    test_addition_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂(,'+')}
-    test_addition_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect Forth ErrorMessage ,⊂'1 +'}
-    test_addition_more_than_two_values_on_the_stack←{1 5 Expect Forth ,⊂'1 2 3 +'}
-    test_subtraction_can_subtract_two_numbers←{(,¯1) Expect Forth ,⊂'3 4 -'}
-    test_subtraction_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂(,'-')}
-    test_subtraction_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect Forth ErrorMessage ,⊂'1 -'}
-    test_subtraction_more_than_two_values_on_the_stack←{1 9 Expect Forth ,⊂'1 12 3 -'}
-    test_multiplication_can_multiply_two_numbers←{(,8) Expect Forth ,⊂'2 4 *'}
-    test_multiplication_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂(,'*')}
-    test_multiplication_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect Forth ErrorMessage ,⊂'1 *'}
-    test_multiplication_more_than_two_values_on_the_stack←{1 6 Expect Forth ,⊂'1 2 3 *'}
-    test_division_can_divide_two_numbers←{(,4) Expect Forth ,⊂'12 3 /'}
-    test_division_performs_integer_division←{(,2) Expect Forth ,⊂'8 3 /'}
-    test_division_errors_if_dividing_by_zero←{'divide by zero' Expect Forth ErrorMessage ,⊂'4 0 /'}
-    test_division_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂(,'/')}
-    test_division_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect Forth ErrorMessage ,⊂'1 /'}
-    test_division_more_than_two_values_on_the_stack←{1 4 Expect Forth ,⊂'1 12 3 /'}
-    test_addition_and_subtraction←{(,¯1) Expect Forth ,⊂'1 2 + 4 -'}
-    test_multiplication_and_division←{(,2) Expect Forth ,⊂'2 4 * 3 /'}
-    test_multiplication_and_addition←{(,13) Expect Forth ,⊂'1 3 4 * +'}
-    test_addition_and_multiplication←{(,7) Expect Forth ,⊂'1 3 4 + *'}
-    test_dup_copies_a_value_on_the_stack←{1 1 Expect Forth ,⊂'1 dup'}
-    test_dup_copies_the_top_value_on_the_stack←{1 2 2 Expect Forth ,⊂'1 2 dup'}
-    test_dup_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂'dup'}
-    test_drop_removes_the_top_value_on_the_stack_if_it_is_the_only_one←{⍬ Expect Forth ,⊂'1 drop'}
-    test_drop_removes_the_top_value_on_the_stack_if_it_is_not_the_only_one←{(,1) Expect Forth ,⊂'1 2 drop'}
-    test_drop_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂'drop'}
-    test_swaps_the_top_two_values_on_the_stack_if_they_are_the_only_ones←{2 1 Expect Forth ,⊂'1 2 swap'}
-    test_swaps_the_top_two_values_on_the_stack_if_they_are_not_the_only_ones←{1 3 2 Expect Forth ,⊂'1 2 3 swap'}
-    test_swap_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂'swap'}
-    test_swap_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect Forth ErrorMessage ,⊂'1 swap'}
-    test_over_copies_the_second_element_if_there_are_only_two←{1 2 1 Expect Forth ,⊂'1 2 over'}
-    test_over_copies_the_second_element_if_there_are_more_than_two←{1 2 3 2 Expect Forth ,⊂'1 2 3 over'}
-    test_over_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect Forth ErrorMessage ,⊂'over'}
-    test_over_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect Forth ErrorMessage ,⊂'1 over'}
-    test_can_consist_of_built_in_words←{1 1 1 Expect Forth ': dup-twice dup dup ;' '1 dup-twice'}
-    test_execute_in_the_right_order←{1 2 3 Expect Forth ': countup 1 2 3 ;' 'countup'}
-    test_can_override_other_user_defined_words←{1 1 1 Expect Forth ': foo dup ;' ': foo dup dup ;' '1 foo'}
-    test_can_override_built_in_words←{1 1 Expect Forth ': swap dup ;' '1 swap'}
-    test_can_override_built_in_operators←{(,12) Expect Forth ': + * ;' '3 4 +'}
-    test_can_use_different_words_with_the_same_name←{5 6 Expect Forth ': foo 5 ;' ': bar foo ;' ': foo 6 ;' 'bar foo'}
-    test_can_define_word_that_uses_word_with_the_same_name←{(,11) Expect Forth ': foo 10 ;' ': foo foo 1 + ;' 'foo'}
-    test_cannot_redefine_non_negative_numbers←{'illegal operation' Expect Forth ErrorMessage ,⊂': 1 2 ;'}
-    test_cannot_redefine_negative_numbers←{'illegal operation' Expect Forth ErrorMessage ,⊂': -1 2 ;'}
-    test_errors_if_executing_a_non_existent_word←{'undefined operation' Expect Forth ErrorMessage ,⊂'foo'}
-    test_only_defines_locally←{(,0)(,2) Expect (Forth ': + - ;' '1 1 +')(Forth ,⊂'1 1 +')}
-    test_dup_is_case_insensitive←{1 1 1 1 Expect Forth ,⊂'1 DUP Dup dup'}
-    test_drop_is_case_insensitive←{(,1) Expect Forth ,⊂'1 2 3 4 DROP Drop drop'}
-    test_swap_is_case_insensitive←{2 3 4 1 Expect Forth ,⊂'1 2 SWAP 3 Swap 4 swap'}
-    test_over_is_case_insensitive←{1 2 1 2 1 Expect Forth ,⊂'1 2 OVER Over over'}
-    test_user_defined_words_are_case_insensitive←{1 1 1 1 Expect Forth ': foo dup ;' '1 FOO Foo foo'}
-    test_definitions_are_case_insensitive←{1 1 1 1 Expect Forth ': SWAP DUP Dup dup ;' '1 swap'}
+    test_numbers_just_get_pushed_onto_the_stack←{1 2 3 4 5 Expect ##.Forth.Forth ,⊂'1 2 3 4 5'}
+    test_pushes_negative_numbers_onto_the_stack←{¯1 ¯2 ¯3 ¯4 ¯5 Expect ##.Forth.Forth ,⊂'-1 -2 -3 -4 -5'}
+    test_addition_can_add_two_numbers←{(,3) Expect ##.Forth.Forth ,⊂'1 2 +'}
+    test_addition_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂(,'+')}
+    test_addition_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect ##.Forth.Forth ErrorMessage ,⊂'1 +'}
+    test_addition_more_than_two_values_on_the_stack←{1 5 Expect ##.Forth.Forth ,⊂'1 2 3 +'}
+    test_subtraction_can_subtract_two_numbers←{(,¯1) Expect ##.Forth.Forth ,⊂'3 4 -'}
+    test_subtraction_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂(,'-')}
+    test_subtraction_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect ##.Forth.Forth ErrorMessage ,⊂'1 -'}
+    test_subtraction_more_than_two_values_on_the_stack←{1 9 Expect ##.Forth.Forth ,⊂'1 12 3 -'}
+    test_multiplication_can_multiply_two_numbers←{(,8) Expect ##.Forth.Forth ,⊂'2 4 *'}
+    test_multiplication_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂(,'*')}
+    test_multiplication_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect ##.Forth.Forth ErrorMessage ,⊂'1 *'}
+    test_multiplication_more_than_two_values_on_the_stack←{1 6 Expect ##.Forth.Forth ,⊂'1 2 3 *'}
+    test_division_can_divide_two_numbers←{(,4) Expect ##.Forth.Forth ,⊂'12 3 /'}
+    test_division_performs_integer_division←{(,2) Expect ##.Forth.Forth ,⊂'8 3 /'}
+    test_division_errors_if_dividing_by_zero←{'divide by zero' Expect ##.Forth.Forth ErrorMessage ,⊂'4 0 /'}
+    test_division_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂(,'/')}
+    test_division_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect ##.Forth.Forth ErrorMessage ,⊂'1 /'}
+    test_division_more_than_two_values_on_the_stack←{1 4 Expect ##.Forth.Forth ,⊂'1 12 3 /'}
+    test_addition_and_subtraction←{(,¯1) Expect ##.Forth.Forth ,⊂'1 2 + 4 -'}
+    test_multiplication_and_division←{(,2) Expect ##.Forth.Forth ,⊂'2 4 * 3 /'}
+    test_multiplication_and_addition←{(,13) Expect ##.Forth.Forth ,⊂'1 3 4 * +'}
+    test_addition_and_multiplication←{(,7) Expect ##.Forth.Forth ,⊂'1 3 4 + *'}
+    test_dup_copies_a_value_on_the_stack←{1 1 Expect ##.Forth.Forth ,⊂'1 dup'}
+    test_dup_copies_the_top_value_on_the_stack←{1 2 2 Expect ##.Forth.Forth ,⊂'1 2 dup'}
+    test_dup_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂'dup'}
+    test_drop_removes_the_top_value_on_the_stack_if_it_is_the_only_one←{⍬ Expect ##.Forth.Forth ,⊂'1 drop'}
+    test_drop_removes_the_top_value_on_the_stack_if_it_is_not_the_only_one←{(,1) Expect ##.Forth.Forth ,⊂'1 2 drop'}
+    test_drop_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂'drop'}
+    test_swaps_the_top_two_values_on_the_stack_if_they_are_the_only_ones←{2 1 Expect ##.Forth.Forth ,⊂'1 2 swap'}
+    test_swaps_the_top_two_values_on_the_stack_if_they_are_not_the_only_ones←{1 3 2 Expect ##.Forth.Forth ,⊂'1 2 3 swap'}
+    test_swap_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂'swap'}
+    test_swap_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect ##.Forth.Forth ErrorMessage ,⊂'1 swap'}
+    test_over_copies_the_second_element_if_there_are_only_two←{1 2 1 Expect ##.Forth.Forth ,⊂'1 2 over'}
+    test_over_copies_the_second_element_if_there_are_more_than_two←{1 2 3 2 Expect ##.Forth.Forth ,⊂'1 2 3 over'}
+    test_over_errors_if_there_is_nothing_on_the_stack←{'empty stack' Expect ##.Forth.Forth ErrorMessage ,⊂'over'}
+    test_over_errors_if_there_is_only_one_value_on_the_stack←{'only one value on the stack' Expect ##.Forth.Forth ErrorMessage ,⊂'1 over'}
+    test_can_consist_of_built_in_words←{1 1 1 Expect ##.Forth.Forth ': dup-twice dup dup ;' '1 dup-twice'}
+    test_execute_in_the_right_order←{1 2 3 Expect ##.Forth.Forth ': countup 1 2 3 ;' 'countup'}
+    test_can_override_other_user_defined_words←{1 1 1 Expect ##.Forth.Forth ': foo dup ;' ': foo dup dup ;' '1 foo'}
+    test_can_override_built_in_words←{1 1 Expect ##.Forth.Forth ': swap dup ;' '1 swap'}
+    test_can_override_built_in_operators←{(,12) Expect ##.Forth.Forth ': + * ;' '3 4 +'}
+    test_can_use_different_words_with_the_same_name←{5 6 Expect ##.Forth.Forth ': foo 5 ;' ': bar foo ;' ': foo 6 ;' 'bar foo'}
+    test_can_define_word_that_uses_word_with_the_same_name←{(,11) Expect ##.Forth.Forth ': foo 10 ;' ': foo foo 1 + ;' 'foo'}
+    test_cannot_redefine_non_negative_numbers←{'illegal operation' Expect ##.Forth.Forth ErrorMessage ,⊂': 1 2 ;'}
+    test_cannot_redefine_negative_numbers←{'illegal operation' Expect ##.Forth.Forth ErrorMessage ,⊂': -1 2 ;'}
+    test_errors_if_executing_a_non_existent_word←{'undefined operation' Expect ##.Forth.Forth ErrorMessage ,⊂'foo'}
+    test_only_defines_locally←{(,0)(,2) Expect (##.Forth.Forth ': + - ;' '1 1 +')(##.Forth.Forth ,⊂'1 1 +')}
+    test_dup_is_case_insensitive←{1 1 1 1 Expect ##.Forth.Forth ,⊂'1 DUP Dup dup'}
+    test_drop_is_case_insensitive←{(,1) Expect ##.Forth.Forth ,⊂'1 2 3 4 DROP Drop drop'}
+    test_swap_is_case_insensitive←{2 3 4 1 Expect ##.Forth.Forth ,⊂'1 2 SWAP 3 Swap 4 swap'}
+    test_over_is_case_insensitive←{1 2 1 2 1 Expect ##.Forth.Forth ,⊂'1 2 OVER Over over'}
+    test_user_defined_words_are_case_insensitive←{1 1 1 1 Expect ##.Forth.Forth ': foo dup ;' '1 FOO Foo foo'}
+    test_definitions_are_case_insensitive←{1 1 1 1 Expect ##.Forth.Forth ': SWAP DUP Dup dup ;' '1 swap'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

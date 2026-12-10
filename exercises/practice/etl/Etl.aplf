@@ -1,4 +1,0 @@
-Etl←{
-    ⍝ A monadic function: ⍵ is a 2-column matrix, with one row per score, holding the score and a character vector of the upper-case letters with that score.
-    ⍝ Return a 2-column matrix with one row per letter, holding the lower-case letter (a character scalar) and its score, sorted by letter.
-}

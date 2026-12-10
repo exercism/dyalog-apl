@@ -1,4 +1,0 @@
-NucleotideCount←{
-    ∨/~⍵∊'ACGT':'Invalid nucleotide in strand'⎕SIGNAL 11
-    +/'ACGT'∘.=⍵
-}

@@ -1,0 +1,9 @@
+:Namespace SecretHandshake
+
+    SecretHandshake←{
+        actions←'wink' 'double blink' 'close your eyes' 'jump'
+        bits←⌽(5⍴2)⊤⍵
+        (0⍴⊂''),⌽⍣(5⊃bits)⊢(4↑bits)/actions
+    }
+
+:EndNamespace

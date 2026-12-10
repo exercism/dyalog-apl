@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "HelloWorld.aplf"
+      "HelloWorld.apln"
     ],
     "test": [
       "HelloWorld_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

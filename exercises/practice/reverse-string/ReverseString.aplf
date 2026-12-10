@@ -1,4 +1,0 @@
-ReverseString←{
-    ⍝ A monadic function: ⍵ is a string.
-    ⍝ Return ⍵ reversed.
-}

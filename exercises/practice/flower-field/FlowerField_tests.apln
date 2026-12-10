@@ -3,21 +3,19 @@
 ⍝     ]LINK.Create # /path/to/flower-field
 ⍝     ]DTest FlowerField_tests
 
-    ⎕PATH←'##'
-
-    test_no_rows←{(0 0⍴'') Expect FlowerField (0 0⍴'')}
-    test_no_columns←{(1 0⍴'') Expect FlowerField (1 0⍴'')}
-    test_no_flowers←{(↑'   ' '   ' '   ') Expect FlowerField (↑'   ' '   ' '   ')}
-    test_garden_full_of_flowers←{(↑'***' '***' '***') Expect FlowerField (↑'***' '***' '***')}
-    test_flower_surrounded_by_spaces←{(↑'111' '1*1' '111') Expect FlowerField (↑'   ' ' * ' '   ')}
-    test_space_surrounded_by_flowers←{(↑'***' '*8*' '***') Expect FlowerField (↑'***' '* *' '***')}
-    test_horizontal_line←{(1 5⍴'1*2*1') Expect FlowerField (1 5⍴' * * ')}
-    test_horizontal_line_flowers_at_edges←{(1 5⍴'*1 1*') Expect FlowerField (1 5⍴'*   *')}
-    test_vertical_line←{(5 1⍴'1*2*1') Expect FlowerField (5 1⍴' * * ')}
-    test_vertical_line_flowers_at_edges←{(5 1⍴'*1 1*') Expect FlowerField (5 1⍴'*   *')}
-    test_cross←{(↑' 2*2 ' '25*52' '*****' '25*52' ' 2*2 ') Expect FlowerField (↑'  *  ' '  *  ' '*****' '  *  ' '  *  ')}
-    test_large_garden←{(↑'1*22*1' '12*322' ' 123*2' '112*4*' '1*22*2' '111111') Expect FlowerField (↑' *  * ' '  *   ' '    * ' '   * *' ' *  * ' '      ')}
-    test_multiple_adjacent_flowers←{(1 4⍴'1**1') Expect FlowerField (1 4⍴' ** ')}
+    test_no_rows←{(0 0⍴'') Expect ##.FlowerField.FlowerField (0 0⍴'')}
+    test_no_columns←{(1 0⍴'') Expect ##.FlowerField.FlowerField (1 0⍴'')}
+    test_no_flowers←{(↑'   ' '   ' '   ') Expect ##.FlowerField.FlowerField (↑'   ' '   ' '   ')}
+    test_garden_full_of_flowers←{(↑'***' '***' '***') Expect ##.FlowerField.FlowerField (↑'***' '***' '***')}
+    test_flower_surrounded_by_spaces←{(↑'111' '1*1' '111') Expect ##.FlowerField.FlowerField (↑'   ' ' * ' '   ')}
+    test_space_surrounded_by_flowers←{(↑'***' '*8*' '***') Expect ##.FlowerField.FlowerField (↑'***' '* *' '***')}
+    test_horizontal_line←{(1 5⍴'1*2*1') Expect ##.FlowerField.FlowerField (1 5⍴' * * ')}
+    test_horizontal_line_flowers_at_edges←{(1 5⍴'*1 1*') Expect ##.FlowerField.FlowerField (1 5⍴'*   *')}
+    test_vertical_line←{(5 1⍴'1*2*1') Expect ##.FlowerField.FlowerField (5 1⍴' * * ')}
+    test_vertical_line_flowers_at_edges←{(5 1⍴'*1 1*') Expect ##.FlowerField.FlowerField (5 1⍴'*   *')}
+    test_cross←{(↑' 2*2 ' '25*52' '*****' '25*52' ' 2*2 ') Expect ##.FlowerField.FlowerField (↑'  *  ' '  *  ' '*****' '  *  ' '  *  ')}
+    test_large_garden←{(↑'1*22*1' '12*322' ' 123*2' '112*4*' '1*22*2' '111111') Expect ##.FlowerField.FlowerField (↑' *  * ' '  *   ' '    * ' '   * *' ' *  * ' '      ')}
+    test_multiple_adjacent_flowers←{(1 4⍴'1**1') Expect ##.FlowerField.FlowerField (1 4⍴' ** ')}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

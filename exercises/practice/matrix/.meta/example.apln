@@ -1,0 +1,5 @@
+:Namespace Matrix
+
+    Matrix←{↑{2⊃⎕VFI ⍵}¨(⍵≠⎕UCS 10)⊆⍵}
+
+:EndNamespace

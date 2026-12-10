@@ -3,39 +3,37 @@
 ⍝     ]LINK.Create # /path/to/variable-length-quantity
 ⍝     ]DTest VariableLengthQuantity_tests
 
-    ⎕PATH←'##.VariableLengthQuantity'
-
-    test_zero←{(,0) Expect Encode ,0}
-    test_arbitrary_single_byte←{(,64) Expect Encode ,64}
-    test_asymmetric_single_byte←{(,83) Expect Encode ,83}
-    test_largest_single_byte←{(,127) Expect Encode ,127}
-    test_smallest_double_byte←{(129 0) Expect Encode ,128}
-    test_arbitrary_double_byte←{(192 0) Expect Encode ,8192}
-    test_asymmetric_double_byte←{(129 45) Expect Encode ,173}
-    test_largest_double_byte←{(255 127) Expect Encode ,16383}
-    test_smallest_triple_byte←{(129 128 0) Expect Encode ,16384}
-    test_arbitrary_triple_byte←{(192 128 0) Expect Encode ,1048576}
-    test_asymmetric_triple_byte←{(135 171 28) Expect Encode ,120220}
-    test_largest_triple_byte←{(255 255 127) Expect Encode ,2097151}
-    test_smallest_quadruple_byte←{(129 128 128 0) Expect Encode ,2097152}
-    test_arbitrary_quadruple_byte←{(192 128 128 0) Expect Encode ,134217728}
-    test_asymmetric_quadruple_byte←{(129 213 238 4) Expect Encode ,3503876}
-    test_largest_quadruple_byte←{(255 255 255 127) Expect Encode ,268435455}
-    test_smallest_quintuple_byte←{(129 128 128 128 0) Expect Encode ,268435456}
-    test_arbitrary_quintuple_byte←{(143 248 128 128 0) Expect Encode ,4278190080}
-    test_asymmetric_quintuple_byte←{(136 179 149 194 5) Expect Encode ,2254790917}
-    test_maximum_32_bit_integer_input←{(143 255 255 255 127) Expect Encode ,4294967295}
-    test_two_single_byte_values←{(64 127) Expect Encode 64 127}
-    test_two_multi_byte_values←{(129 128 0 200 232 86) Expect Encode 16384 1193046}
-    test_many_multi_byte_values←{(192 0 200 232 86 255 255 255 127 0 255 127 129 128 0) Expect Encode 8192 1193046 268435455 0 16383 16384}
-    test_one_byte←{(,127) Expect Decode ,127}
-    test_two_bytes←{(,8192) Expect Decode 192 0}
-    test_three_bytes←{(,2097151) Expect Decode 255 255 127}
-    test_four_bytes←{(,2097152) Expect Decode 129 128 128 0}
-    test_maximum_32_bit_integer←{(,4294967295) Expect Decode 143 255 255 255 127}
-    test_incomplete_sequence_causes_error←{'incomplete sequence' Expect Decode ErrorMessage ,255}
-    test_incomplete_sequence_causes_error_even_if_value_is_zero←{'incomplete sequence' Expect Decode ErrorMessage ,128}
-    test_multiple_values←{(8192 1193046 268435455 0 16383 16384) Expect Decode 192 0 200 232 86 255 255 255 127 0 255 127 129 128 0}
+    test_zero←{(,0) Expect ##.VariableLengthQuantity.Encode ,0}
+    test_arbitrary_single_byte←{(,64) Expect ##.VariableLengthQuantity.Encode ,64}
+    test_asymmetric_single_byte←{(,83) Expect ##.VariableLengthQuantity.Encode ,83}
+    test_largest_single_byte←{(,127) Expect ##.VariableLengthQuantity.Encode ,127}
+    test_smallest_double_byte←{(129 0) Expect ##.VariableLengthQuantity.Encode ,128}
+    test_arbitrary_double_byte←{(192 0) Expect ##.VariableLengthQuantity.Encode ,8192}
+    test_asymmetric_double_byte←{(129 45) Expect ##.VariableLengthQuantity.Encode ,173}
+    test_largest_double_byte←{(255 127) Expect ##.VariableLengthQuantity.Encode ,16383}
+    test_smallest_triple_byte←{(129 128 0) Expect ##.VariableLengthQuantity.Encode ,16384}
+    test_arbitrary_triple_byte←{(192 128 0) Expect ##.VariableLengthQuantity.Encode ,1048576}
+    test_asymmetric_triple_byte←{(135 171 28) Expect ##.VariableLengthQuantity.Encode ,120220}
+    test_largest_triple_byte←{(255 255 127) Expect ##.VariableLengthQuantity.Encode ,2097151}
+    test_smallest_quadruple_byte←{(129 128 128 0) Expect ##.VariableLengthQuantity.Encode ,2097152}
+    test_arbitrary_quadruple_byte←{(192 128 128 0) Expect ##.VariableLengthQuantity.Encode ,134217728}
+    test_asymmetric_quadruple_byte←{(129 213 238 4) Expect ##.VariableLengthQuantity.Encode ,3503876}
+    test_largest_quadruple_byte←{(255 255 255 127) Expect ##.VariableLengthQuantity.Encode ,268435455}
+    test_smallest_quintuple_byte←{(129 128 128 128 0) Expect ##.VariableLengthQuantity.Encode ,268435456}
+    test_arbitrary_quintuple_byte←{(143 248 128 128 0) Expect ##.VariableLengthQuantity.Encode ,4278190080}
+    test_asymmetric_quintuple_byte←{(136 179 149 194 5) Expect ##.VariableLengthQuantity.Encode ,2254790917}
+    test_maximum_32_bit_integer_input←{(143 255 255 255 127) Expect ##.VariableLengthQuantity.Encode ,4294967295}
+    test_two_single_byte_values←{(64 127) Expect ##.VariableLengthQuantity.Encode 64 127}
+    test_two_multi_byte_values←{(129 128 0 200 232 86) Expect ##.VariableLengthQuantity.Encode 16384 1193046}
+    test_many_multi_byte_values←{(192 0 200 232 86 255 255 255 127 0 255 127 129 128 0) Expect ##.VariableLengthQuantity.Encode 8192 1193046 268435455 0 16383 16384}
+    test_one_byte←{(,127) Expect ##.VariableLengthQuantity.Decode ,127}
+    test_two_bytes←{(,8192) Expect ##.VariableLengthQuantity.Decode 192 0}
+    test_three_bytes←{(,2097151) Expect ##.VariableLengthQuantity.Decode 255 255 127}
+    test_four_bytes←{(,2097152) Expect ##.VariableLengthQuantity.Decode 129 128 128 0}
+    test_maximum_32_bit_integer←{(,4294967295) Expect ##.VariableLengthQuantity.Decode 143 255 255 255 127}
+    test_incomplete_sequence_causes_error←{'incomplete sequence' Expect ##.VariableLengthQuantity.Decode ErrorMessage ,255}
+    test_incomplete_sequence_causes_error_even_if_value_is_zero←{'incomplete sequence' Expect ##.VariableLengthQuantity.Decode ErrorMessage ,128}
+    test_multiple_values←{(8192 1193046 268435455 0 16383 16384) Expect ##.VariableLengthQuantity.Decode 192 0 200 232 86 255 255 255 127 0 255 127 129 128 0}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

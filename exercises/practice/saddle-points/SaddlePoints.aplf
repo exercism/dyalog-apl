@@ -1,5 +1,0 @@
-SaddlePoints←{
-    ⍝ A monadic function: ⍵ is a numeric matrix of tree heights.
-    ⍝ Return a 2-column matrix with one row per saddle point: its row, then its column.
-    ⍝ Sort the rows by row, then by column.
-}

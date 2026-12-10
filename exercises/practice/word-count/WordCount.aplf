@@ -1,5 +1,0 @@
-WordCount←{
-    ⍝ A monadic function: ⍵ is a sentence.
-    ⍝ Return a 2-column matrix with one row per word: the word in lower case, and the number of times it appears.
-    ⍝ List the words in the order in which they first appear in ⍵.
-}

@@ -1,4 +1,0 @@
-MatchingBrackets←{
-    ⍝ A monadic function: ⍵ is a string.
-    ⍝ Return 1 if every bracket in ⍵ is matched and nested correctly, and 0 if not.
-}

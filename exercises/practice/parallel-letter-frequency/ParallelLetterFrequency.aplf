@@ -1,6 +1,0 @@
-ParallelLetterFrequency←{
-    ⍝ A monadic function: ⍵ is a vector of texts (character vectors).
-    ⍝ Count how often each letter appears in all the texts together, ignoring case.
-    ⍝ Return a 2-column matrix with one row per letter: the letter in lower case, then its count.
-    ⍝ Sort the rows by letter, in Unicode order. If there are no letters, return a matrix with no rows.
-}

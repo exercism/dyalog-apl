@@ -1,0 +1,10 @@
+:Namespace ProteinTranslation
+
+    ProteinTranslation←{
+        ⍝ A monadic function: ⍵ is an RNA strand.
+        ⍝ Return the proteins as a vector of character vectors, in order.
+        ⍝ If a codon before the first STOP codon is invalid or incomplete, signal an error:
+        ⍝     'Invalid codon'⎕SIGNAL 11
+    }
+
+:EndNamespace

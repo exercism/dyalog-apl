@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "Gigasecond.aplf"
+      "Gigasecond.apln"
     ],
     "test": [
       "Gigasecond_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

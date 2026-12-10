@@ -1,0 +1,8 @@
+:Namespace PrimeFactors
+
+    PrimeFactors←{
+        ⍝ A monadic function: ⍵ is a positive integer.
+        ⍝ Return the prime factors of ⍵, in ascending order.
+    }
+
+:EndNamespace

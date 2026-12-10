@@ -1,4 +1,0 @@
-Bob←{
-    ⍝ A monadic function: ⍵ is what is said to Bob.
-    ⍝ Return Bob's reply.
-}

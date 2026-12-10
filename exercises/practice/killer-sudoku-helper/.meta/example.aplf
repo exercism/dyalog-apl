@@ -1,7 +1,0 @@
-KillerSudokuHelper←{
-    (sum size exclude)←⍵
-    masks←⍉(9⍴2)⊤¯1+⍳2*9
-    masks←masks⌿⍨(size=+/masks)∧(sum=masks+.×⍳9)∧~masks∨.∧(⍳9)∊exclude
-    combinations←↑⍸¨↓masks
-    combinations[⍋combinations;]
-}

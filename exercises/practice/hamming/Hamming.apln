@@ -1,0 +1,10 @@
+:Namespace Hamming
+
+    Hamming←{
+        ⍝ A dyadic function: ⍺ is the first DNA strand, and ⍵ is the second.
+        ⍝ Return the number of positions where the strands differ.
+        ⍝ If the strands have different lengths, signal an error with:
+        ⍝     'strands must be of equal length'⎕SIGNAL 11
+    }
+
+:EndNamespace

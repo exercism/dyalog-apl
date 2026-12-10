@@ -3,19 +3,17 @@
 ⍝     ]LINK.Create # /path/to/grains
 ⍝     ]DTest Grains_tests
 
-    ⎕PATH←'##.Grains'
-
-    test_grains_on_square_1←{1 Expect Square 1}
-    test_grains_on_square_2←{2 Expect Square 2}
-    test_grains_on_square_3←{4 Expect Square 3}
-    test_grains_on_square_4←{8 Expect Square 4}
-    test_grains_on_square_16←{32768 Expect Square 16}
-    test_grains_on_square_32←{2147483648 Expect Square 32}
-    test_grains_on_square_64←{9223372036854775808 Expect Square 64}
-    test_square_0_is_invalid←{'square must be between 1 and 64' Expect Square ErrorMessage 0}
-    test_negative_square_is_invalid←{'square must be between 1 and 64' Expect Square ErrorMessage ¯1}
-    test_square_greater_than_64_is_invalid←{'square must be between 1 and 64' Expect Square ErrorMessage 65}
-    test_returns_the_total_number_of_grains_on_the_board←{18446744073709551615 Expect Total ⍬}
+    test_grains_on_square_1←{1 Expect ##.Grains.Square 1}
+    test_grains_on_square_2←{2 Expect ##.Grains.Square 2}
+    test_grains_on_square_3←{4 Expect ##.Grains.Square 3}
+    test_grains_on_square_4←{8 Expect ##.Grains.Square 4}
+    test_grains_on_square_16←{32768 Expect ##.Grains.Square 16}
+    test_grains_on_square_32←{2147483648 Expect ##.Grains.Square 32}
+    test_grains_on_square_64←{9223372036854775808 Expect ##.Grains.Square 64}
+    test_square_0_is_invalid←{'square must be between 1 and 64' Expect ##.Grains.Square ErrorMessage 0}
+    test_negative_square_is_invalid←{'square must be between 1 and 64' Expect ##.Grains.Square ErrorMessage ¯1}
+    test_square_greater_than_64_is_invalid←{'square must be between 1 and 64' Expect ##.Grains.Square ErrorMessage 65}
+    test_returns_the_total_number_of_grains_on_the_board←{18446744073709551615 Expect ##.Grains.Total ⍬}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,5 +1,0 @@
-MicroBlog←{
-    ⍝ A monadic function: ⍵ is a post.
-    ⍝ Return the post truncated to its first 5 characters.
-    ⍝ If the post has 5 characters or fewer, return it unchanged.
-}

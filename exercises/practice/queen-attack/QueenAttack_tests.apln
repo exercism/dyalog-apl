@@ -3,21 +3,19 @@
 ⍝     ]LINK.Create # /path/to/queen-attack
 ⍝     ]DTest QueenAttack_tests
 
-    ⎕PATH←'##.QueenAttack'
-
-    test_queen_with_a_valid_position←{2 2 Expect Create 2 2}
-    test_queen_must_have_positive_row←{'row not positive' Expect Create ErrorMessage ¯2 2}
-    test_queen_must_have_row_on_board←{'row not on board' Expect Create ErrorMessage 8 4}
-    test_queen_must_have_positive_column←{'column not positive' Expect Create ErrorMessage 2 ¯2}
-    test_queen_must_have_column_on_board←{'column not on board' Expect Create ErrorMessage 4 8}
-    test_cannot_attack←{0 Expect 2 4 CanAttack 6 6}
-    test_can_attack_on_same_row←{1 Expect 2 4 CanAttack 2 6}
-    test_can_attack_on_same_column←{1 Expect 4 5 CanAttack 2 5}
-    test_can_attack_on_first_diagonal←{1 Expect 2 2 CanAttack 0 4}
-    test_can_attack_on_second_diagonal←{1 Expect 2 2 CanAttack 3 1}
-    test_can_attack_on_third_diagonal←{1 Expect 2 2 CanAttack 1 1}
-    test_can_attack_on_fourth_diagonal←{1 Expect 1 7 CanAttack 0 6}
-    test_cannot_attack_if_falling_diagonals_are_only_the_same_when_reflected_across_the_longest_falling_diagonal←{0 Expect 4 1 CanAttack 2 5}
+    test_queen_with_a_valid_position←{2 2 Expect ##.QueenAttack.Create 2 2}
+    test_queen_must_have_positive_row←{'row not positive' Expect ##.QueenAttack.Create ErrorMessage ¯2 2}
+    test_queen_must_have_row_on_board←{'row not on board' Expect ##.QueenAttack.Create ErrorMessage 8 4}
+    test_queen_must_have_positive_column←{'column not positive' Expect ##.QueenAttack.Create ErrorMessage 2 ¯2}
+    test_queen_must_have_column_on_board←{'column not on board' Expect ##.QueenAttack.Create ErrorMessage 4 8}
+    test_cannot_attack←{0 Expect 2 4 ##.QueenAttack.CanAttack 6 6}
+    test_can_attack_on_same_row←{1 Expect 2 4 ##.QueenAttack.CanAttack 2 6}
+    test_can_attack_on_same_column←{1 Expect 4 5 ##.QueenAttack.CanAttack 2 5}
+    test_can_attack_on_first_diagonal←{1 Expect 2 2 ##.QueenAttack.CanAttack 0 4}
+    test_can_attack_on_second_diagonal←{1 Expect 2 2 ##.QueenAttack.CanAttack 3 1}
+    test_can_attack_on_third_diagonal←{1 Expect 2 2 ##.QueenAttack.CanAttack 1 1}
+    test_can_attack_on_fourth_diagonal←{1 Expect 1 7 ##.QueenAttack.CanAttack 0 6}
+    test_cannot_attack_if_falling_diagonals_are_only_the_same_when_reflected_across_the_longest_falling_diagonal←{0 Expect 4 1 ##.QueenAttack.CanAttack 2 5}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

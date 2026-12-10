@@ -1,0 +1,5 @@
+:Namespace Clock
+
+    Clock←{1↓∊{':',¯2↑'0',⍕⍵}¨24 60⊤60⊥⍵}
+
+:EndNamespace

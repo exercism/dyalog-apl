@@ -1,5 +1,0 @@
-Clock←{
-    ⍝ A monadic function: ⍵ is a vector of two numbers, the hours and the minutes.
-    ⍝ Return the time on a 24-hour clock as a 'HH:MM' string.
-    ⍝ ⍵ can be negative, or more than a day.
-}

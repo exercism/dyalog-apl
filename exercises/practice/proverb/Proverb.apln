@@ -1,0 +1,8 @@
+:Namespace Proverb
+
+    Proverb←{
+        ⍝ A monadic function: ⍵ is a vector of character vectors, the pieces of the proverb in order.
+        ⍝ Return the lines of the proverb as a vector of character vectors.
+    }
+
+:EndNamespace

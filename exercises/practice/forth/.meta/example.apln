@@ -1,0 +1,42 @@
+:Namespace Forth
+
+    Forth←{
+        Number←{
+            (valid value)←⎕VFI'¯'@('-'∘=)⍵
+            (∧/valid)/value
+        }
+        Run←{
+            ⍝ ⍺ is a word, and ⍵ is the stack
+            0<≢n←Number ⍺:⍵,n
+            builtins←(,¨'+-*/'),'dup' 'drop' 'swap' 'over'
+            word←builtins⍳⊂⍺
+            word>≢builtins:'undefined operation'⎕SIGNAL 11
+            0=≢⍵:'empty stack'⎕SIGNAL 11
+            arity←word⊃2 2 2 2 1 1 2 2
+            arity>≢⍵:'only one value on the stack'⎕SIGNAL 11
+            (word=4)∧0=⊃⌽⍵:'divide by zero'⎕SIGNAL 11
+            x←(-arity)↑⍵
+            rest←(-arity)↓⍵
+            word=1:rest,+/x
+            word=2:rest,-/x
+            word=3:rest,×/x
+            word=4:rest,⌊÷/x
+            word=5:rest,x,x
+            word=6:rest
+            word=7:rest,⌽x
+            rest,x,⊃x
+        }
+        Line←{
+            ⍝ ⍺ is a line, and ⍵ is the stack, the names of the user-defined words and their definitions
+            (stack names definitions)←⍵
+            words←' '(≠⊆⊢)⎕C ⍺
+            Expand←{⊃,/{(names⍳⊂⍵)⊃definitions,⊂,⊂⍵}¨⍵}
+            (,':')≢⊃words:(⊃Run/(⌽Expand words),⊂stack)names definitions
+            name←2⊃words
+            0<≢Number name:'illegal operation'⎕SIGNAL 11
+            stack((⊂name),names)((⊂Expand 2↓¯1↓words),definitions)
+        }
+        ⊃⊃Line/(⌽⍵),⊂⍬ ⍬ ⍬
+    }
+
+:EndNamespace

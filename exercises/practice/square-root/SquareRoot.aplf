@@ -1,4 +1,0 @@
-SquareRoot←{
-    ⍝ A monadic function: ⍵ is a positive whole number that is a perfect square.
-    ⍝ Return the square root of ⍵.
-}

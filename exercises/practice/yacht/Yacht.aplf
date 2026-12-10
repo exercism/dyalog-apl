@@ -1,4 +1,0 @@
-Yacht←{
-    ⍝ A dyadic function: ⍺ is the category, such as 'full house', and ⍵ is a vector of five dice.
-    ⍝ Return the score of the dice in that category.
-}

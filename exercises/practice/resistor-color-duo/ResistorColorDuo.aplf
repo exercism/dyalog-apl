@@ -1,4 +1,0 @@
-ResistorColorDuo←{
-    ⍝ A monadic function: ⍵ is a vector of colour names, such as 'brown' 'black'.
-    ⍝ Return the two-digit value of the first two colours, as a number.
-}

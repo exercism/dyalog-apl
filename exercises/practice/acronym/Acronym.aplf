@@ -1,4 +1,0 @@
-Acronym←{
-    ⍝ A monadic function: ⍵ is a phrase.
-    ⍝ Return the acronym of ⍵.
-}

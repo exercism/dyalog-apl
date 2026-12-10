@@ -1,0 +1,8 @@
+:Namespace Triangle
+
+    Triangle←{
+        ⍝ A dyadic function: ⍺ is the kind of triangle ('equilateral', 'isosceles' or 'scalene'), and ⍵ is the lengths of the three sides.
+        ⍝ Return 1 if ⍵ is a valid triangle of that kind, and 0 if it isn't.
+    }
+
+:EndNamespace

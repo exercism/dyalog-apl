@@ -1,6 +1,0 @@
-RotationalCipher←{
-    lower←⎕C ⎕A
-    from←⎕A,lower
-    to←(⍺⌽⎕A),⍺⌽lower
-    (to,⍵)[(from,⍵)⍳⍵]
-}

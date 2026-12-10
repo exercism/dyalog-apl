@@ -3,26 +3,24 @@
 ⍝     ]LINK.Create # /path/to/robot-simulator
 ⍝     ]DTest RobotSimulator_tests
 
-    ⎕PATH←'##'
-
-    test_create_at_origin_facing_north←{((0 0) 'north') Expect ((0 0) 'north') RobotSimulator ''}
-    test_create_at_negative_position_facing_south←{((¯1 ¯1) 'south') Expect ((¯1 ¯1) 'south') RobotSimulator ''}
-    test_clockwise_changes_north_to_east←{((0 0) 'east') Expect ((0 0) 'north') RobotSimulator (,'R')}
-    test_clockwise_changes_east_to_south←{((0 0) 'south') Expect ((0 0) 'east') RobotSimulator (,'R')}
-    test_clockwise_changes_south_to_west←{((0 0) 'west') Expect ((0 0) 'south') RobotSimulator (,'R')}
-    test_clockwise_changes_west_to_north←{((0 0) 'north') Expect ((0 0) 'west') RobotSimulator (,'R')}
-    test_counterclockwise_changes_north_to_west←{((0 0) 'west') Expect ((0 0) 'north') RobotSimulator (,'L')}
-    test_counterclockwise_changes_west_to_south←{((0 0) 'south') Expect ((0 0) 'west') RobotSimulator (,'L')}
-    test_counterclockwise_changes_south_to_east←{((0 0) 'east') Expect ((0 0) 'south') RobotSimulator (,'L')}
-    test_counterclockwise_changes_east_to_north←{((0 0) 'north') Expect ((0 0) 'east') RobotSimulator (,'L')}
-    test_forward_facing_north_increments_y←{((0 1) 'north') Expect ((0 0) 'north') RobotSimulator (,'A')}
-    test_forward_facing_south_decrements_y←{((0 ¯1) 'south') Expect ((0 0) 'south') RobotSimulator (,'A')}
-    test_forward_facing_east_increments_x←{((1 0) 'east') Expect ((0 0) 'east') RobotSimulator (,'A')}
-    test_forward_facing_west_decrements_x←{((¯1 0) 'west') Expect ((0 0) 'west') RobotSimulator (,'A')}
-    test_series_moving_east_and_north_from_readme←{((9 4) 'west') Expect ((7 3) 'north') RobotSimulator 'RAALAL'}
-    test_series_moving_west_and_north←{((¯4 1) 'west') Expect ((0 0) 'north') RobotSimulator 'LAAARALA'}
-    test_series_moving_west_and_south←{((¯3 ¯8) 'south') Expect ((2 ¯7) 'east') RobotSimulator 'RRAAAAALA'}
-    test_series_moving_east_and_north←{((11 5) 'north') Expect ((8 4) 'south') RobotSimulator 'LAAARRRALLLL'}
+    test_create_at_origin_facing_north←{((0 0) 'north') Expect ((0 0) 'north') ##.RobotSimulator.RobotSimulator ''}
+    test_create_at_negative_position_facing_south←{((¯1 ¯1) 'south') Expect ((¯1 ¯1) 'south') ##.RobotSimulator.RobotSimulator ''}
+    test_clockwise_changes_north_to_east←{((0 0) 'east') Expect ((0 0) 'north') ##.RobotSimulator.RobotSimulator (,'R')}
+    test_clockwise_changes_east_to_south←{((0 0) 'south') Expect ((0 0) 'east') ##.RobotSimulator.RobotSimulator (,'R')}
+    test_clockwise_changes_south_to_west←{((0 0) 'west') Expect ((0 0) 'south') ##.RobotSimulator.RobotSimulator (,'R')}
+    test_clockwise_changes_west_to_north←{((0 0) 'north') Expect ((0 0) 'west') ##.RobotSimulator.RobotSimulator (,'R')}
+    test_counterclockwise_changes_north_to_west←{((0 0) 'west') Expect ((0 0) 'north') ##.RobotSimulator.RobotSimulator (,'L')}
+    test_counterclockwise_changes_west_to_south←{((0 0) 'south') Expect ((0 0) 'west') ##.RobotSimulator.RobotSimulator (,'L')}
+    test_counterclockwise_changes_south_to_east←{((0 0) 'east') Expect ((0 0) 'south') ##.RobotSimulator.RobotSimulator (,'L')}
+    test_counterclockwise_changes_east_to_north←{((0 0) 'north') Expect ((0 0) 'east') ##.RobotSimulator.RobotSimulator (,'L')}
+    test_forward_facing_north_increments_y←{((0 1) 'north') Expect ((0 0) 'north') ##.RobotSimulator.RobotSimulator (,'A')}
+    test_forward_facing_south_decrements_y←{((0 ¯1) 'south') Expect ((0 0) 'south') ##.RobotSimulator.RobotSimulator (,'A')}
+    test_forward_facing_east_increments_x←{((1 0) 'east') Expect ((0 0) 'east') ##.RobotSimulator.RobotSimulator (,'A')}
+    test_forward_facing_west_decrements_x←{((¯1 0) 'west') Expect ((0 0) 'west') ##.RobotSimulator.RobotSimulator (,'A')}
+    test_series_moving_east_and_north_from_readme←{((9 4) 'west') Expect ((7 3) 'north') ##.RobotSimulator.RobotSimulator 'RAALAL'}
+    test_series_moving_west_and_north←{((¯4 1) 'west') Expect ((0 0) 'north') ##.RobotSimulator.RobotSimulator 'LAAARALA'}
+    test_series_moving_west_and_south←{((¯3 ¯8) 'south') Expect ((2 ¯7) 'east') ##.RobotSimulator.RobotSimulator 'RRAAAAALA'}
+    test_series_moving_east_and_north←{((11 5) 'north') Expect ((8 4) 'south') ##.RobotSimulator.RobotSimulator 'LAAARRRALLLL'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

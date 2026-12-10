@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "MicroBlog.aplf"
+      "MicroBlog.apln"
     ],
     "test": [
       "MicroBlog_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

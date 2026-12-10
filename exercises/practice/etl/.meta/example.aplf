@@ -1,6 +1,0 @@
-Etl←{
-    letters←⎕C∊⍵[;2]
-    scores←(≢¨⍵[;2])/⍵[;1]
-    order←⍋letters
-    letters[order],⍪scores[order]
-}

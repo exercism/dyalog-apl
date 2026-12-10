@@ -1,6 +1,0 @@
-BinarySearch←{
-    ⍝ A dyadic function: ⍺ is a sorted vector of numbers, and ⍵ is the number to find.
-    ⍝ Return the index of ⍵ in ⍺, counting from 1.
-    ⍝ If ⍵ isn't in ⍺, signal an error:
-    ⍝     'value not in array'⎕SIGNAL 11
-}

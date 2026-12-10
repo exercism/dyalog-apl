@@ -3,9 +3,7 @@
 ⍝     ]LINK.Create # /path/to/hello-world
 ⍝     ]DTest HelloWorld_tests
 
-    ⎕PATH←'##'
-
-    test_say_hi←{'Hello, World!' Expect HelloWorld ⍬}
+    test_say_hi←{'Hello, World!' Expect ##.HelloWorld.HelloWorld ⍬}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

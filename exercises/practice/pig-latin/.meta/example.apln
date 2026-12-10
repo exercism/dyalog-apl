@@ -1,0 +1,13 @@
+:Namespace PigLatin
+
+    PigLatin←{
+        Word←{
+            ((⊃⍵)∊'aeiou')∨(⊂2↑⍵)∊'xr' 'yt':⍵,'ay'
+            n←1⍳⍨1↓⍵∊'aeiouy'
+            n+←'qu'≡2↑(n-1)↓⍵
+            (n⌽⍵),'ay'
+        }
+        1↓∊' ',¨Word¨' '(≠⊆⊢)⍵
+    }
+
+:EndNamespace

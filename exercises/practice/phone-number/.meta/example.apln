@@ -1,0 +1,21 @@
+:Namespace PhoneNumber
+
+    PhoneNumber←{
+        ∨/⍵∊⎕A,⎕C ⎕A:'letters not permitted'⎕SIGNAL 11
+        ∨/~⍵∊⎕D,' +().-':'punctuations not permitted'⎕SIGNAL 11
+        d←⍵∩⎕D
+        10>≢d:'must not be fewer than 10 digits'⎕SIGNAL 11
+        11<≢d:'must not be greater than 11 digits'⎕SIGNAL 11
+        (11=≢d)∧'1'≠⊃d:'11 digits must start with 1'⎕SIGNAL 11
+        d←¯10↑d
+        Code←{
+            '0'=⊃⍵:(⍺,' code cannot start with zero')⎕SIGNAL 11
+            '1'=⊃⍵:(⍺,' code cannot start with one')⎕SIGNAL 11
+            ⍵
+        }
+        _←'area'Code d
+        _←'exchange'Code 3↓d
+        d
+    }
+
+:EndNamespace

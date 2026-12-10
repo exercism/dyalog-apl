@@ -3,20 +3,18 @@
 ⍝     ]LINK.Create # /path/to/prime-factors
 ⍝     ]DTest PrimeFactors_tests
 
-    ⎕PATH←'##'
-
-    test_no_factors←{⍬ Expect PrimeFactors 1}
-    test_prime_number←{(,2) Expect PrimeFactors 2}
-    test_another_prime_number←{(,3) Expect PrimeFactors 3}
-    test_square_of_a_prime←{(3 3) Expect PrimeFactors 9}
-    test_product_of_first_prime←{(2 2) Expect PrimeFactors 4}
-    test_cube_of_a_prime←{(2 2 2) Expect PrimeFactors 8}
-    test_product_of_second_prime←{(3 3 3) Expect PrimeFactors 27}
-    test_product_of_third_prime←{(5 5 5 5) Expect PrimeFactors 625}
-    test_product_of_first_and_second_prime←{(2 3) Expect PrimeFactors 6}
-    test_product_of_primes_and_non_primes←{(2 2 3) Expect PrimeFactors 12}
-    test_product_of_primes←{(5 17 23 461) Expect PrimeFactors 901255}
-    test_factors_include_a_large_prime←{(11 9539 894119) Expect PrimeFactors 93819012551}
+    test_no_factors←{⍬ Expect ##.PrimeFactors.PrimeFactors 1}
+    test_prime_number←{(,2) Expect ##.PrimeFactors.PrimeFactors 2}
+    test_another_prime_number←{(,3) Expect ##.PrimeFactors.PrimeFactors 3}
+    test_square_of_a_prime←{(3 3) Expect ##.PrimeFactors.PrimeFactors 9}
+    test_product_of_first_prime←{(2 2) Expect ##.PrimeFactors.PrimeFactors 4}
+    test_cube_of_a_prime←{(2 2 2) Expect ##.PrimeFactors.PrimeFactors 8}
+    test_product_of_second_prime←{(3 3 3) Expect ##.PrimeFactors.PrimeFactors 27}
+    test_product_of_third_prime←{(5 5 5 5) Expect ##.PrimeFactors.PrimeFactors 625}
+    test_product_of_first_and_second_prime←{(2 3) Expect ##.PrimeFactors.PrimeFactors 6}
+    test_product_of_primes_and_non_primes←{(2 2 3) Expect ##.PrimeFactors.PrimeFactors 12}
+    test_product_of_primes←{(5 17 23 461) Expect ##.PrimeFactors.PrimeFactors 901255}
+    test_factors_include_a_large_prime←{(11 9539 894119) Expect ##.PrimeFactors.PrimeFactors 93819012551}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,4 +1,0 @@
-PascalsTriangle←{
-    ⍝ A monadic function: ⍵ is the number of rows.
-    ⍝ Return the first ⍵ rows of Pascal's triangle, as a vector of numeric vectors.
-}

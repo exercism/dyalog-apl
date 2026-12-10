@@ -1,0 +1,8 @@
+:Namespace TwoFer
+
+    TwoFer←{
+        ⍝ A monadic function: ⍵ is a name, or '' if there is no name.
+        ⍝ Return the sentence 'One for <name>, one for me.', using 'you' as the name if ⍵ is ''.
+    }
+
+:EndNamespace

@@ -1,0 +1,11 @@
+:Namespace NthPrime
+
+    NthPrime←{
+        ⍵=0:'there is no zeroth prime'⎕SIGNAL 11
+        ⍝ The nth prime is below n×(⍟n)+⍟⍟n for n≥6, and that is below 1.5×n×⍟n
+        limit←15⌈⌈1.5×⍵×⍟⍵
+        composites←∊{⍵×(⍵-1)↓⍳⌊limit÷⍵}¨1↓⍳⌊limit*÷2
+        ⍵⊃(1↓⍳limit)~composites
+    }
+
+:EndNamespace

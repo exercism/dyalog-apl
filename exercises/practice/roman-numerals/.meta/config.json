@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "RomanNumerals.aplf"
+      "RomanNumerals.apln"
     ],
     "test": [
       "RomanNumerals_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

@@ -1,0 +1,15 @@
+:Namespace StateOfTicTacToe
+
+    StateOfTicTacToe←{
+        x o←+/'XO'∘.=,⍵
+        Won←{∨/(∧/⍵),(∧⌿⍵),(∧/1 1⍉⍵),∧/1 1⍉⌽⍵}
+        xWon oWon←Won¨(⊂⍵)=¨'XO'
+        o>x:'Wrong turn order: O started'⎕SIGNAL 11
+        x>o+1:'Wrong turn order: X went twice'⎕SIGNAL 11
+        (xWon∧x=o)∨oWon∧x>o:'Impossible board: game should have ended after the game was won'⎕SIGNAL 11
+        xWon∨oWon:'win'
+        9=x+o:'draw'
+        'ongoing'
+    }
+
+:EndNamespace

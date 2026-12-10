@@ -1,8 +1,0 @@
-Connect←{
-    ⍝ A monadic function: ⍵ is a character matrix of the board's cells, each 'X', 'O' or '.'.
-    ⍝ On the board, each row is shifted half a cell to the right of the row above it,
-    ⍝ so each cell touches the cells to its left and right, the two above it (above and above-right),
-    ⍝ and the two below it (below and below-left).
-    ⍝ O wins by connecting the top and bottom rows. X wins by connecting the left and right columns.
-    ⍝ Return (,'X') or (,'O') for the winner, and '' if no one has won.
-}

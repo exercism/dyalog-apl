@@ -3,23 +3,21 @@
 ⍝     ]LINK.Create # /path/to/largest-series-product
 ⍝     ]DTest LargestSeriesProduct_tests
 
-    ⎕PATH←'##'
-
-    test_finds_the_largest_product_if_span_equals_length←{18 Expect 2 LargestSeriesProduct '29'}
-    test_can_find_the_largest_product_of_2_with_numbers_in_order←{72 Expect 2 LargestSeriesProduct '0123456789'}
-    test_can_find_the_largest_product_of_2←{48 Expect 2 LargestSeriesProduct '576802143'}
-    test_can_find_the_largest_product_of_3_with_numbers_in_order←{504 Expect 3 LargestSeriesProduct '0123456789'}
-    test_can_find_the_largest_product_of_3←{270 Expect 3 LargestSeriesProduct '1027839564'}
-    test_can_find_the_largest_product_of_5_with_numbers_in_order←{15120 Expect 5 LargestSeriesProduct '0123456789'}
-    test_can_get_the_largest_product_of_a_big_number←{23520 Expect 6 LargestSeriesProduct '73167176531330624919225119674426574742355349194934'}
-    test_reports_zero_if_the_only_digits_are_zero←{0 Expect 2 LargestSeriesProduct '0000'}
-    test_reports_zero_if_all_spans_include_zero←{0 Expect 3 LargestSeriesProduct '99099'}
-    test_rejects_span_longer_than_string_length←{'span must not exceed string length' Expect 4 LargestSeriesProduct ErrorMessage '123'}
-    test_reports_1_for_empty_string_and_empty_product_0_span←{1 Expect 0 LargestSeriesProduct ''}
-    test_reports_1_for_nonempty_string_and_empty_product_0_span←{1 Expect 0 LargestSeriesProduct '123'}
-    test_rejects_empty_string_and_nonzero_span←{'span must not exceed string length' Expect 1 LargestSeriesProduct ErrorMessage ''}
-    test_rejects_invalid_character_in_digits←{'digits input must only contain digits' Expect 2 LargestSeriesProduct ErrorMessage '1234a5'}
-    test_rejects_negative_span←{'span must not be negative' Expect ¯1 LargestSeriesProduct ErrorMessage '12345'}
+    test_finds_the_largest_product_if_span_equals_length←{18 Expect 2 ##.LargestSeriesProduct.LargestSeriesProduct '29'}
+    test_can_find_the_largest_product_of_2_with_numbers_in_order←{72 Expect 2 ##.LargestSeriesProduct.LargestSeriesProduct '0123456789'}
+    test_can_find_the_largest_product_of_2←{48 Expect 2 ##.LargestSeriesProduct.LargestSeriesProduct '576802143'}
+    test_can_find_the_largest_product_of_3_with_numbers_in_order←{504 Expect 3 ##.LargestSeriesProduct.LargestSeriesProduct '0123456789'}
+    test_can_find_the_largest_product_of_3←{270 Expect 3 ##.LargestSeriesProduct.LargestSeriesProduct '1027839564'}
+    test_can_find_the_largest_product_of_5_with_numbers_in_order←{15120 Expect 5 ##.LargestSeriesProduct.LargestSeriesProduct '0123456789'}
+    test_can_get_the_largest_product_of_a_big_number←{23520 Expect 6 ##.LargestSeriesProduct.LargestSeriesProduct '73167176531330624919225119674426574742355349194934'}
+    test_reports_zero_if_the_only_digits_are_zero←{0 Expect 2 ##.LargestSeriesProduct.LargestSeriesProduct '0000'}
+    test_reports_zero_if_all_spans_include_zero←{0 Expect 3 ##.LargestSeriesProduct.LargestSeriesProduct '99099'}
+    test_rejects_span_longer_than_string_length←{'span must not exceed string length' Expect 4 ##.LargestSeriesProduct.LargestSeriesProduct ErrorMessage '123'}
+    test_reports_1_for_empty_string_and_empty_product_0_span←{1 Expect 0 ##.LargestSeriesProduct.LargestSeriesProduct ''}
+    test_reports_1_for_nonempty_string_and_empty_product_0_span←{1 Expect 0 ##.LargestSeriesProduct.LargestSeriesProduct '123'}
+    test_rejects_empty_string_and_nonzero_span←{'span must not exceed string length' Expect 1 ##.LargestSeriesProduct.LargestSeriesProduct ErrorMessage ''}
+    test_rejects_invalid_character_in_digits←{'digits input must only contain digits' Expect 2 ##.LargestSeriesProduct.LargestSeriesProduct ErrorMessage '1234a5'}
+    test_rejects_negative_span←{'span must not be negative' Expect ¯1 ##.LargestSeriesProduct.LargestSeriesProduct ErrorMessage '12345'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,0 +1,7 @@
+:Namespace HelloWorld
+
+    HelloWorld←{
+        'Hello, World!'
+    }
+
+:EndNamespace

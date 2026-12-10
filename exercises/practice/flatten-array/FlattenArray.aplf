@@ -1,5 +1,0 @@
-FlattenArray←{
-    ⍝ A monadic function: ⍵ is a nested array of integers, which may contain ⎕NULL values.
-    ⍝ Return a simple numeric vector of the integers, in order, without the ⎕NULL values.
-    ⍝ If there are none, return ⍬.
-}

@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "GameOfLife.aplf"
+      "GameOfLife.apln"
     ],
     "test": [
       "GameOfLife_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

@@ -1,0 +1,8 @@
+:Namespace FlowerField
+
+    FlowerField←{
+        ⍝ A monadic function: ⍵ is the garden, as a character matrix of spaces and '*' flowers.
+        ⍝ Return the annotated garden, as a character matrix of the same shape.
+    }
+
+:EndNamespace

@@ -1,0 +1,9 @@
+:Namespace HelloWorld
+
+    HelloWorld←{
+        ⍝ A monadic function: ⍵ is a dummy argument, which it ignores.
+        ⍝ Return the greeting.
+        'Goodbye, Mars!'
+    }
+
+:EndNamespace

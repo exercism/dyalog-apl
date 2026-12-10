@@ -1,8 +1,0 @@
-SaveTheCow←{
-    ⍝ A dyadic function: ⍺ is the letters guessed so far, in order, as a character vector, and ⍵ is the secret word.
-    ⍝ Return a 3-item vector: the game state ('Ongoing', 'Win' or 'Lose'), the word with '_' for each letter not yet guessed, and the number of failures remaining.
-    ⍝ If a guess comes after the game is lost, signal the error with:
-    ⍝     'cannot guess after the game is lost'⎕SIGNAL 11
-    ⍝ If a guess comes after the game is won, signal the error with:
-    ⍝     'cannot guess after the game is won'⎕SIGNAL 11
-}

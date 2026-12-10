@@ -1,0 +1,22 @@
+# Instructions append
+
+## Your solution file
+
+Your solution goes in `HelloWorld.apln`.
+This file defines a namespace, `HelloWorld`, and the tests call the function `HelloWorld` inside it.
+Every exercise on this track works the same way.
+
+Inside the namespace, you can define a function in either of two ways.
+For example, a function `Double` that doubles its argument can be written as a dfn, with the code in braces:
+
+```apl
+    Double←{2×⍵}
+```
+
+It can also be written tacitly, as a train or a derived function:
+
+```apl
+    Double←2∘×
+```
+
+Use whichever style suits the problem.

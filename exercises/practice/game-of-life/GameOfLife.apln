@@ -1,0 +1,8 @@
+:Namespace GameOfLife
+
+    GameOfLife←{
+        ⍝ A monadic function: ⍵ is a boolean matrix, with 1 for a live cell and 0 for a dead cell.
+        ⍝ Return the matrix after one generation.
+    }
+
+:EndNamespace

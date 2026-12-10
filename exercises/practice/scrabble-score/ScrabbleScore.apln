@@ -1,0 +1,8 @@
+:Namespace ScrabbleScore
+
+    ScrabbleScore←{
+        ⍝ A monadic function: ⍵ is a word.
+        ⍝ Return the Scrabble score of ⍵. Upper and lower case letters score the same.
+    }
+
+:EndNamespace

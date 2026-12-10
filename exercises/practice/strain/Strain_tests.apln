@@ -3,22 +3,20 @@
 ⍝     ]LINK.Create # /path/to/strain
 ⍝     ]DTest Strain_tests
 
-    ⎕PATH←'##.Strain'
-
-    test_keep_on_empty_list_returns_empty_list←{⍬ Expect {1}Keep ⍬}
-    test_keeps_everything←{(1 3 5) Expect {1}Keep (1 3 5)}
-    test_keeps_nothing←{⍬ Expect {0}Keep (1 3 5)}
-    test_keeps_first_and_last←{(1 3) Expect {2|⍵}Keep (1 2 3)}
-    test_keeps_neither_first_nor_last←{(,2) Expect {0=2|⍵}Keep (1 2 3)}
-    test_keeps_strings←{('zebra' 'zombies' 'zealot') Expect {'z'=⊃⍵}Keep ('apple' 'zebra' 'banana' 'zombies' 'cherimoya' 'zealot')}
-    test_keeps_lists←{((5 5 5) (5 1 2) (1 5 2) (1 2 5)) Expect {5∊⍵}Keep ((1 2 3) (5 5 5) (5 1 2) (2 1 2) (1 5 2) (2 2 1) (1 2 5))}
-    test_discard_on_empty_list_returns_empty_list←{⍬ Expect {1}Discard ⍬}
-    test_discards_everything←{⍬ Expect {1}Discard (1 3 5)}
-    test_discards_nothing←{(1 3 5) Expect {0}Discard (1 3 5)}
-    test_discards_first_and_last←{(,2) Expect {2|⍵}Discard (1 2 3)}
-    test_discards_neither_first_nor_last←{(1 3) Expect {0=2|⍵}Discard (1 2 3)}
-    test_discards_strings←{('apple' 'banana' 'cherimoya') Expect {'z'=⊃⍵}Discard ('apple' 'zebra' 'banana' 'zombies' 'cherimoya' 'zealot')}
-    test_discards_lists←{((1 2 3) (2 1 2) (2 2 1)) Expect {5∊⍵}Discard ((1 2 3) (5 5 5) (5 1 2) (2 1 2) (1 5 2) (2 2 1) (1 2 5))}
+    test_keep_on_empty_list_returns_empty_list←{⍬ Expect {1}##.Strain.Keep ⍬}
+    test_keeps_everything←{(1 3 5) Expect {1}##.Strain.Keep (1 3 5)}
+    test_keeps_nothing←{⍬ Expect {0}##.Strain.Keep (1 3 5)}
+    test_keeps_first_and_last←{(1 3) Expect {2|⍵}##.Strain.Keep (1 2 3)}
+    test_keeps_neither_first_nor_last←{(,2) Expect {0=2|⍵}##.Strain.Keep (1 2 3)}
+    test_keeps_strings←{('zebra' 'zombies' 'zealot') Expect {'z'=⊃⍵}##.Strain.Keep ('apple' 'zebra' 'banana' 'zombies' 'cherimoya' 'zealot')}
+    test_keeps_lists←{((5 5 5) (5 1 2) (1 5 2) (1 2 5)) Expect {5∊⍵}##.Strain.Keep ((1 2 3) (5 5 5) (5 1 2) (2 1 2) (1 5 2) (2 2 1) (1 2 5))}
+    test_discard_on_empty_list_returns_empty_list←{⍬ Expect {1}##.Strain.Discard ⍬}
+    test_discards_everything←{⍬ Expect {1}##.Strain.Discard (1 3 5)}
+    test_discards_nothing←{(1 3 5) Expect {0}##.Strain.Discard (1 3 5)}
+    test_discards_first_and_last←{(,2) Expect {2|⍵}##.Strain.Discard (1 2 3)}
+    test_discards_neither_first_nor_last←{(1 3) Expect {0=2|⍵}##.Strain.Discard (1 2 3)}
+    test_discards_strings←{('apple' 'banana' 'cherimoya') Expect {'z'=⊃⍵}##.Strain.Discard ('apple' 'zebra' 'banana' 'zombies' 'cherimoya' 'zealot')}
+    test_discards_lists←{((1 2 3) (2 1 2) (2 2 1)) Expect {5∊⍵}##.Strain.Discard ((1 2 3) (5 5 5) (5 1 2) (2 1 2) (1 5 2) (2 2 1) (1 2 5))}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

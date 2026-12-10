@@ -3,26 +3,24 @@
 ⍝     ]LINK.Create # /path/to/phone-number
 ⍝     ]DTest PhoneNumber_tests
 
-    ⎕PATH←'##'
-
-    test_cleans_the_number←{'2234567890' Expect PhoneNumber '(223) 456-7890'}
-    test_cleans_numbers_with_dots←{'2234567890' Expect PhoneNumber '223.456.7890'}
-    test_cleans_numbers_with_multiple_spaces←{'2234567890' Expect PhoneNumber '223 456   7890   '}
-    test_invalid_when_9_digits←{'must not be fewer than 10 digits' Expect PhoneNumber ErrorMessage '123456789'}
-    test_invalid_when_11_digits_does_not_start_with_a_1←{'11 digits must start with 1' Expect PhoneNumber ErrorMessage '22234567890'}
-    test_valid_when_11_digits_and_starting_with_1←{'2234567890' Expect PhoneNumber '12234567890'}
-    test_valid_when_11_digits_and_starting_with_1_even_with_punctuation←{'2234567890' Expect PhoneNumber '+1 (223) 456-7890'}
-    test_invalid_when_more_than_11_digits←{'must not be greater than 11 digits' Expect PhoneNumber ErrorMessage '321234567890'}
-    test_invalid_with_letters←{'letters not permitted' Expect PhoneNumber ErrorMessage '523-abc-7890'}
-    test_invalid_with_punctuations←{'punctuations not permitted' Expect PhoneNumber ErrorMessage '523-@:!-7890'}
-    test_invalid_if_area_code_starts_with_0←{'area code cannot start with zero' Expect PhoneNumber ErrorMessage '(023) 456-7890'}
-    test_invalid_if_area_code_starts_with_1←{'area code cannot start with one' Expect PhoneNumber ErrorMessage '(123) 456-7890'}
-    test_invalid_if_exchange_code_starts_with_0←{'exchange code cannot start with zero' Expect PhoneNumber ErrorMessage '(223) 056-7890'}
-    test_invalid_if_exchange_code_starts_with_1←{'exchange code cannot start with one' Expect PhoneNumber ErrorMessage '(223) 156-7890'}
-    test_invalid_if_area_code_starts_with_0_on_valid_11_digit_number←{'area code cannot start with zero' Expect PhoneNumber ErrorMessage '1 (023) 456-7890'}
-    test_invalid_if_area_code_starts_with_1_on_valid_11_digit_number←{'area code cannot start with one' Expect PhoneNumber ErrorMessage '1 (123) 456-7890'}
-    test_invalid_if_exchange_code_starts_with_0_on_valid_11_digit_number←{'exchange code cannot start with zero' Expect PhoneNumber ErrorMessage '1 (223) 056-7890'}
-    test_invalid_if_exchange_code_starts_with_1_on_valid_11_digit_number←{'exchange code cannot start with one' Expect PhoneNumber ErrorMessage '1 (223) 156-7890'}
+    test_cleans_the_number←{'2234567890' Expect ##.PhoneNumber.PhoneNumber '(223) 456-7890'}
+    test_cleans_numbers_with_dots←{'2234567890' Expect ##.PhoneNumber.PhoneNumber '223.456.7890'}
+    test_cleans_numbers_with_multiple_spaces←{'2234567890' Expect ##.PhoneNumber.PhoneNumber '223 456   7890   '}
+    test_invalid_when_9_digits←{'must not be fewer than 10 digits' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '123456789'}
+    test_invalid_when_11_digits_does_not_start_with_a_1←{'11 digits must start with 1' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '22234567890'}
+    test_valid_when_11_digits_and_starting_with_1←{'2234567890' Expect ##.PhoneNumber.PhoneNumber '12234567890'}
+    test_valid_when_11_digits_and_starting_with_1_even_with_punctuation←{'2234567890' Expect ##.PhoneNumber.PhoneNumber '+1 (223) 456-7890'}
+    test_invalid_when_more_than_11_digits←{'must not be greater than 11 digits' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '321234567890'}
+    test_invalid_with_letters←{'letters not permitted' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '523-abc-7890'}
+    test_invalid_with_punctuations←{'punctuations not permitted' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '523-@:!-7890'}
+    test_invalid_if_area_code_starts_with_0←{'area code cannot start with zero' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '(023) 456-7890'}
+    test_invalid_if_area_code_starts_with_1←{'area code cannot start with one' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '(123) 456-7890'}
+    test_invalid_if_exchange_code_starts_with_0←{'exchange code cannot start with zero' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '(223) 056-7890'}
+    test_invalid_if_exchange_code_starts_with_1←{'exchange code cannot start with one' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '(223) 156-7890'}
+    test_invalid_if_area_code_starts_with_0_on_valid_11_digit_number←{'area code cannot start with zero' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '1 (023) 456-7890'}
+    test_invalid_if_area_code_starts_with_1_on_valid_11_digit_number←{'area code cannot start with one' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '1 (123) 456-7890'}
+    test_invalid_if_exchange_code_starts_with_0_on_valid_11_digit_number←{'exchange code cannot start with zero' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '1 (223) 056-7890'}
+    test_invalid_if_exchange_code_starts_with_1_on_valid_11_digit_number←{'exchange code cannot start with one' Expect ##.PhoneNumber.PhoneNumber ErrorMessage '1 (223) 156-7890'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,0 +1,10 @@
+:Namespace KindergartenGarden
+
+    KindergartenGarden←{
+        students←'Alice' 'Bob' 'Charlie' 'David' 'Eve' 'Fred' 'Ginny' 'Harriet' 'Ileana' 'Joseph' 'Kincaid' 'Larry'
+        plants←'clover' 'grass' 'radishes' 'violets'
+        columns←(2×students⍳⊂⍵)-1 0
+        plants['CGRV'⍳,⍺[;columns]]
+    }
+
+:EndNamespace

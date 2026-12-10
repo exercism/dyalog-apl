@@ -1,0 +1,11 @@
+:Namespace Luhn
+
+    Luhn←{
+        d←⍵~' '
+        (2>≢d)∨∨/~d∊⎕D:0
+        n←⌽¯1+⎕D⍳d
+        x←n×1+(≢n)⍴0 1
+        0=10|+/x-9×x>9
+    }
+
+:EndNamespace

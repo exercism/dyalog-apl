@@ -3,11 +3,9 @@
 ⍝     ]LINK.Create # /path/to/two-fer
 ⍝     ]DTest TwoFer_tests
 
-    ⎕PATH←'##'
-
-    test_no_name_given←{'One for you, one for me.' Expect TwoFer ''}
-    test_a_name_given←{'One for Alice, one for me.' Expect TwoFer 'Alice'}
-    test_another_name_given←{'One for Bob, one for me.' Expect TwoFer 'Bob'}
+    test_no_name_given←{'One for you, one for me.' Expect ##.TwoFer.TwoFer ''}
+    test_a_name_given←{'One for Alice, one for me.' Expect ##.TwoFer.TwoFer 'Alice'}
+    test_another_name_given←{'One for Bob, one for me.' Expect ##.TwoFer.TwoFer 'Bob'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

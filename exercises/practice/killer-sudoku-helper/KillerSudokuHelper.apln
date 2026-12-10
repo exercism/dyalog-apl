@@ -1,0 +1,9 @@
+:Namespace KillerSudokuHelper
+
+    KillerSudokuHelper←{
+        ⍝ A monadic function: ⍵ is the cage, as a 3-item vector: the sum, the size, and a vector of the digits to exclude.
+        ⍝ Return every valid combination of digits, as a matrix with one combination per row.
+        ⍝ Sort the digits in each row, and sort the rows.
+    }
+
+:EndNamespace

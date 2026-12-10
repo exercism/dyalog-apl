@@ -1,4 +1,0 @@
-Sieve←{
-    ⍝ A monadic function: ⍵ is the limit.
-    ⍝ Return a numeric vector of the primes from 2 up to and including ⍵, in ascending order.
-}

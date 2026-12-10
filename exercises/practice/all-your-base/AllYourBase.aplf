@@ -1,8 +1,0 @@
-AllYourBase←{
-    ⍝ A dyadic function: ⍺ is the input base and the output base, and ⍵ is a vector of digits in the input base.
-    ⍝ Return the digits of the same number in the output base, with no leading zeros. Zero is (,0).
-    ⍝ If a base is less than 2, or a digit is out of range, signal one of these errors:
-    ⍝     'input base must be >= 2'⎕SIGNAL 11
-    ⍝     'output base must be >= 2'⎕SIGNAL 11
-    ⍝     'all digits must satisfy 0 <= d < input base'⎕SIGNAL 11
-}

@@ -1,0 +1,8 @@
+:Namespace Rectangles
+
+    Rectangles←{
+        ⍝ A monadic function: ⍵ is a character matrix that holds an ASCII diagram.
+        ⍝ Return the number of rectangles in the diagram.
+    }
+
+:EndNamespace

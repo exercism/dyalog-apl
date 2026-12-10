@@ -1,0 +1,8 @@
+:Namespace RotationalCipher
+
+    RotationalCipher←{
+        ⍝ A dyadic function: ⍺ is the shift key, and ⍵ is the text.
+        ⍝ Return the text with each letter rotated ⍺ places through the alphabet, keeping its case.
+    }
+
+:EndNamespace

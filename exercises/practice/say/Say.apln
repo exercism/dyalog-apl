@@ -1,0 +1,10 @@
+:Namespace Say
+
+    Say←{
+        ⍝ A monadic function: ⍵ is a number from 0 to 999,999,999,999.
+        ⍝ Return the number spelled out in English, such as 'one hundred twenty-three'.
+        ⍝ If ⍵ is out of that range, signal an error:
+        ⍝     'input out of range'⎕SIGNAL 11
+    }
+
+:EndNamespace

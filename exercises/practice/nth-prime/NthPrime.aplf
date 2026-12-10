@@ -1,6 +1,0 @@
-NthPrime←{
-    ⍝ A monadic function: ⍵ is a positive integer n.
-    ⍝ Return the nth prime number.
-    ⍝ If ⍵ is 0, signal an error with:
-    ⍝     'there is no zeroth prime'⎕SIGNAL 11
-}

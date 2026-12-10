@@ -1,6 +1,0 @@
-Diamond←{
-    n←⎕A⍳⍵
-    quarter←(⍳n)∘.{⍺=⍵:⎕A[⍵] ⋄ ' '}⍳n
-    top←(⌽quarter),0 1↓quarter
-    top⍪1↓⊖top
-}

@@ -1,0 +1,12 @@
+:Namespace OcrNumbers
+
+    OcrNumbers←{
+        ⍝ A monadic function: ⍵ is a character matrix, with four rows for each line of digits.
+        ⍝ Return the digits as a string, with '?' for each digit that can't be read, and a comma between lines.
+        ⍝ If the number of rows isn't a multiple of four, signal an error:
+        ⍝     'Number of input lines is not a multiple of four'⎕SIGNAL 11
+        ⍝ If the number of columns isn't a multiple of three, signal an error:
+        ⍝     'Number of input columns is not a multiple of three'⎕SIGNAL 11
+    }
+
+:EndNamespace

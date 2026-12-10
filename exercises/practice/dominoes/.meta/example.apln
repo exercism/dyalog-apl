@@ -1,0 +1,11 @@
+:Namespace Dominoes
+
+    Dominoes←{
+        v←∪,⍵
+        l←v∘.=⍵[;1] ⋄ r←v∘.=⍵[;2]
+        even←∧/0=2|+/l+r
+        links←(∘.=⍨⍳≢v)∨(l∨.∧⍉r)∨r∨.∧⍉l
+        even∧∧/,{⍵∨.∧⍵}⍣≡links
+    }
+
+:EndNamespace

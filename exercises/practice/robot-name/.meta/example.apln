@@ -1,0 +1,5 @@
+:Namespace RobotName
+
+    RobotName←{⎕A[?26 26],⎕D[?10 10 10]}
+
+:EndNamespace

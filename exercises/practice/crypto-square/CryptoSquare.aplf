@@ -1,4 +1,0 @@
-CryptoSquare←{
-    ⍝ A monadic function: ⍵ is the plaintext.
-    ⍝ Return the ciphertext, with its chunks separated by spaces.
-}

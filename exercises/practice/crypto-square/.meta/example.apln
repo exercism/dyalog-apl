@@ -1,0 +1,10 @@
+:Namespace CryptoSquare
+
+    CryptoSquare←{
+        t←t/⍨(t←¯1⎕C ⍵)∊⎕D,¯1⎕C ⎕A
+        c←⌈(≢t)*0.5
+        r←⌈(≢t)÷c
+        1↓∊' ',¨↓⍉r c⍴(r×c)↑t
+    }
+
+:EndNamespace

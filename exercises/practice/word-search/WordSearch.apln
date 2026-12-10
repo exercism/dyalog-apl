@@ -1,0 +1,9 @@
+:Namespace WordSearch
+
+    WordSearch←{
+        ⍝ A dyadic function: ⍺ is a vector of words (character vectors), and ⍵ is the puzzle, as a character matrix.
+        ⍝ Return a matrix with one row per word in ⍺: the row and column of its first letter, then the row and column of its last letter.
+        ⍝ If a word isn't in the puzzle, its row is 0 0 0 0.
+    }
+
+:EndNamespace
