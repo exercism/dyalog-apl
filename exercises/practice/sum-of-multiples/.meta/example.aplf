@@ -1,1 +1,0 @@
-SumOfMultiples←{+/⍸∨⌿0=⍺∘.|⍳⍵-1}

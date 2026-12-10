@@ -1,6 +1,0 @@
-NucleotideCount←{
-    ⍝ A monadic function: ⍵ is a DNA strand.
-    ⍝ Return the counts of A, C, G and T in ⍵, in that order, as a 4-item numeric vector.
-    ⍝ If ⍵ has any other character, signal an error with:
-    ⍝     'Invalid nucleotide in strand'⎕SIGNAL 11
-}

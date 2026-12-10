@@ -1,6 +1,0 @@
-LargestSeriesProduct←{
-    ⍺<0:'span must not be negative'⎕SIGNAL 11
-    ⍺>≢⍵:'span must not exceed string length'⎕SIGNAL 11
-    ~∧/⍵∊⎕D:'digits input must only contain digits'⎕SIGNAL 11
-    ⌈/⍺×/¯1+⎕D⍳⍵
-}

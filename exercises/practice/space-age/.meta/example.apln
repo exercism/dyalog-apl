@@ -1,0 +1,11 @@
+:Namespace SpaceAge
+
+    SpaceAge←{
+        planets←'Mercury' 'Venus' 'Earth' 'Mars' 'Jupiter' 'Saturn' 'Uranus' 'Neptune'
+        periods←0.2408467 0.61519726 1 1.8808158 11.862615 29.447498 84.016846 164.79132
+        (⊂⍺)(~∊)planets:'not a planet'⎕SIGNAL 11
+        years←⍵÷31557600×periods⊃⍨planets⍳⊂⍺
+        0.01×⌊0.5+100×years
+    }
+
+:EndNamespace

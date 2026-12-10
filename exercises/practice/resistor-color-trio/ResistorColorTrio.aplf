@@ -1,4 +1,0 @@
-ResistorColorTrio←{
-    ⍝ A monadic function: ⍵ is a vector of colour names, such as 'orange' 'orange' 'black'.
-    ⍝ Return the label of the first three colours, such as '33 ohms' or '2 kiloohms'.
-}

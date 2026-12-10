@@ -3,19 +3,17 @@
 ⍝     ]LINK.Create # /path/to/food-chain
 ⍝     ]DTest FoodChain_tests
 
-    ⎕PATH←'##'
-
     test_fly←{
         expected←,⊂'I know an old lady who swallowed a fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 1 FoodChain 1
+        expected Expect 1 ##.FoodChain.FoodChain 1
     }
     test_spider←{
         expected←,⊂'I know an old lady who swallowed a spider.'
         expected,←⊂'It wriggled and jiggled and tickled inside her.'
         expected,←⊂'She swallowed the spider to catch the fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 2 FoodChain 2
+        expected Expect 2 ##.FoodChain.FoodChain 2
     }
     test_bird←{
         expected←,⊂'I know an old lady who swallowed a bird.'
@@ -23,7 +21,7 @@
         expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
         expected,←⊂'She swallowed the spider to catch the fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 3 FoodChain 3
+        expected Expect 3 ##.FoodChain.FoodChain 3
     }
     test_cat←{
         expected←,⊂'I know an old lady who swallowed a cat.'
@@ -32,7 +30,7 @@
         expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
         expected,←⊂'She swallowed the spider to catch the fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 4 FoodChain 4
+        expected Expect 4 ##.FoodChain.FoodChain 4
     }
     test_dog←{
         expected←,⊂'I know an old lady who swallowed a dog.'
@@ -42,7 +40,7 @@
         expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
         expected,←⊂'She swallowed the spider to catch the fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 5 FoodChain 5
+        expected Expect 5 ##.FoodChain.FoodChain 5
     }
     test_goat←{
         expected←,⊂'I know an old lady who swallowed a goat.'
@@ -53,7 +51,7 @@
         expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
         expected,←⊂'She swallowed the spider to catch the fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 6 FoodChain 6
+        expected Expect 6 ##.FoodChain.FoodChain 6
     }
     test_cow←{
         expected←,⊂'I know an old lady who swallowed a cow.'
@@ -65,12 +63,12 @@
         expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
         expected,←⊂'She swallowed the spider to catch the fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 7 FoodChain 7
+        expected Expect 7 ##.FoodChain.FoodChain 7
     }
     test_horse←{
         expected←,⊂'I know an old lady who swallowed a horse.'
         expected,←⊂'She''s dead, of course!'
-        expected Expect 8 FoodChain 8
+        expected Expect 8 ##.FoodChain.FoodChain 8
     }
     test_multiple_verses←{
         expected←,⊂'I know an old lady who swallowed a fly.'
@@ -86,7 +84,7 @@
         expected,←⊂'She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.'
         expected,←⊂'She swallowed the spider to catch the fly.'
         expected,←⊂'I don''t know why she swallowed the fly. Perhaps she''ll die.'
-        expected Expect 1 FoodChain 3
+        expected Expect 1 ##.FoodChain.FoodChain 3
     }
     test_full_song←{
         expected←,⊂'I know an old lady who swallowed a fly.'
@@ -139,7 +137,7 @@
         expected,←⊂''
         expected,←⊂'I know an old lady who swallowed a horse.'
         expected,←⊂'She''s dead, of course!'
-        expected Expect 1 FoodChain 8
+        expected Expect 1 ##.FoodChain.FoodChain 8
     }
 
     Expect←{

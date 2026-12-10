@@ -1,0 +1,5 @@
+:Namespace PascalsTriangle
+
+    PascalsTriangle←{{(0,⍳⍵)!⍵}¨¯1+⍳⍵}
+
+:EndNamespace

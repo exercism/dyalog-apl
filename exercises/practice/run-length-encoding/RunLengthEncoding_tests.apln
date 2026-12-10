@@ -3,21 +3,19 @@
 ⍝     ]LINK.Create # /path/to/run-length-encoding
 ⍝     ]DTest RunLengthEncoding_tests
 
-    ⎕PATH←'##.RunLengthEncoding'
-
-    test_encode_empty_string←{'' Expect Encode ''}
-    test_encode_single_characters_only_are_encoded_without_count←{'XYZ' Expect Encode 'XYZ'}
-    test_encode_string_with_no_single_characters←{'2A3B4C' Expect Encode 'AABBBCCCC'}
-    test_encode_single_characters_mixed_with_repeated_characters←{'12WB12W3B24WB' Expect Encode 'WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB'}
-    test_encode_multiple_whitespace_mixed_in_string←{'2 hs2q q2w2 ' Expect Encode '  hsqq qww  '}
-    test_encode_lowercase_characters←{'2a3b4c' Expect Encode 'aabbbcccc'}
-    test_decode_empty_string←{'' Expect Decode ''}
-    test_decode_single_characters_only←{'XYZ' Expect Decode 'XYZ'}
-    test_decode_string_with_no_single_characters←{'AABBBCCCC' Expect Decode '2A3B4C'}
-    test_decode_single_characters_with_repeated_characters←{'WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB' Expect Decode '12WB12W3B24WB'}
-    test_decode_multiple_whitespace_mixed_in_string←{'  hsqq qww  ' Expect Decode '2 hs2q q2w2 '}
-    test_decode_lowercase_string←{'aabbbcccc' Expect Decode '2a3b4c'}
-    test_consistency_encode_followed_by_decode_gives_original_string←{'zzz ZZ  zZ' Expect Decode Encode 'zzz ZZ  zZ'}
+    test_encode_empty_string←{'' Expect ##.RunLengthEncoding.Encode ''}
+    test_encode_single_characters_only_are_encoded_without_count←{'XYZ' Expect ##.RunLengthEncoding.Encode 'XYZ'}
+    test_encode_string_with_no_single_characters←{'2A3B4C' Expect ##.RunLengthEncoding.Encode 'AABBBCCCC'}
+    test_encode_single_characters_mixed_with_repeated_characters←{'12WB12W3B24WB' Expect ##.RunLengthEncoding.Encode 'WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB'}
+    test_encode_multiple_whitespace_mixed_in_string←{'2 hs2q q2w2 ' Expect ##.RunLengthEncoding.Encode '  hsqq qww  '}
+    test_encode_lowercase_characters←{'2a3b4c' Expect ##.RunLengthEncoding.Encode 'aabbbcccc'}
+    test_decode_empty_string←{'' Expect ##.RunLengthEncoding.Decode ''}
+    test_decode_single_characters_only←{'XYZ' Expect ##.RunLengthEncoding.Decode 'XYZ'}
+    test_decode_string_with_no_single_characters←{'AABBBCCCC' Expect ##.RunLengthEncoding.Decode '2A3B4C'}
+    test_decode_single_characters_with_repeated_characters←{'WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB' Expect ##.RunLengthEncoding.Decode '12WB12W3B24WB'}
+    test_decode_multiple_whitespace_mixed_in_string←{'  hsqq qww  ' Expect ##.RunLengthEncoding.Decode '2 hs2q q2w2 '}
+    test_decode_lowercase_string←{'aabbbcccc' Expect ##.RunLengthEncoding.Decode '2a3b4c'}
+    test_consistency_encode_followed_by_decode_gives_original_string←{'zzz ZZ  zZ' Expect ##.RunLengthEncoding.Decode ##.RunLengthEncoding.Encode 'zzz ZZ  zZ'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

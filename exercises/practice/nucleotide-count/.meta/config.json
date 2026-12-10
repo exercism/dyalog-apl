@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "NucleotideCount.aplf"
+      "NucleotideCount.apln"
     ],
     "test": [
       "NucleotideCount_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

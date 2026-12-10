@@ -1,4 +1,0 @@
-Dominoes←{
-    ⍝ A monadic function: ⍵ is a matrix with one row per domino, holding the numbers on its two halves.
-    ⍝ Return 1 if all the dominoes can be laid in a closed chain, and 0 if they can't.
-}

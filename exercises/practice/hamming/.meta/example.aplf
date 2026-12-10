@@ -1,4 +1,0 @@
-Hamming←{
-    (≢⍺)≠≢⍵:'strands must be of equal length'⎕SIGNAL 11
-    +/⍺≠⍵
-}

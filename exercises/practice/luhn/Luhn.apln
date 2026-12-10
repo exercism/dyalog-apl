@@ -1,0 +1,8 @@
+:Namespace Luhn
+
+    Luhn←{
+        ⍝ A monadic function: ⍵ is a string of digits and spaces.
+        ⍝ Return 1 if ⍵ is valid per the Luhn formula, and 0 if it isn't.
+    }
+
+:EndNamespace

@@ -3,13 +3,11 @@
 ⍝     ]LINK.Create # /path/to/nucleotide-count
 ⍝     ]DTest NucleotideCount_tests
 
-    ⎕PATH←'##'
-
-    test_empty_strand←{(0 0 0 0) Expect NucleotideCount ''}
-    test_can_count_one_nucleotide_in_single_character_input←{(0 0 1 0) Expect NucleotideCount (,'G')}
-    test_strand_with_repeated_nucleotide←{(0 0 7 0) Expect NucleotideCount 'GGGGGGG'}
-    test_strand_with_multiple_nucleotides←{(20 12 17 21) Expect NucleotideCount 'AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC'}
-    test_strand_with_invalid_nucleotides←{'Invalid nucleotide in strand' Expect NucleotideCount ErrorMessage 'AGXXACT'}
+    test_empty_strand←{(0 0 0 0) Expect ##.NucleotideCount.NucleotideCount ''}
+    test_can_count_one_nucleotide_in_single_character_input←{(0 0 1 0) Expect ##.NucleotideCount.NucleotideCount (,'G')}
+    test_strand_with_repeated_nucleotide←{(0 0 7 0) Expect ##.NucleotideCount.NucleotideCount 'GGGGGGG'}
+    test_strand_with_multiple_nucleotides←{(20 12 17 21) Expect ##.NucleotideCount.NucleotideCount 'AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC'}
+    test_strand_with_invalid_nucleotides←{'Invalid nucleotide in strand' Expect ##.NucleotideCount.NucleotideCount ErrorMessage 'AGXXACT'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

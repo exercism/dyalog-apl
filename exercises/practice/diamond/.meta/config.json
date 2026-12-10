@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "Diamond.aplf"
+      "Diamond.apln"
     ],
     "test": [
       "Diamond_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

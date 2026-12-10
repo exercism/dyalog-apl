@@ -3,77 +3,75 @@
 ⍝     ]LINK.Create # /path/to/ocr-numbers
 ⍝     ]DTest OcrNumbers_tests
 
-    ⎕PATH←'##'
-
     test_recognizes_0←{
         rows←↑' _ ' '| |' '|_|' '   '
-        (,'0') Expect OcrNumbers rows
+        (,'0') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_1←{
         rows←↑'   ' '  |' '  |' '   '
-        (,'1') Expect OcrNumbers rows
+        (,'1') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_unreadable_but_correctly_sized_inputs_return←{
         rows←↑'   ' '  _' '  |' '   '
-        (,'?') Expect OcrNumbers rows
+        (,'?') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_input_with_a_number_of_lines_that_is_not_a_multiple_of_four_raises_an_error←{
         rows←↑' _ ' '| |' '   '
-        'Number of input lines is not a multiple of four' Expect OcrNumbers ErrorMessage rows
+        'Number of input lines is not a multiple of four' Expect ##.OcrNumbers.OcrNumbers ErrorMessage rows
     }
     test_input_with_a_number_of_columns_that_is_not_a_multiple_of_three_raises_an_error←{
         rows←↑'    ' '   |' '   |' '    '
-        'Number of input columns is not a multiple of three' Expect OcrNumbers ErrorMessage rows
+        'Number of input columns is not a multiple of three' Expect ##.OcrNumbers.OcrNumbers ErrorMessage rows
     }
     test_recognizes_110101100←{
         rows←↑'       _     _        _  _ ' '  |  || |  || |  |  || || |' '  |  ||_|  ||_|  |  ||_||_|' '                           '
-        '110101100' Expect OcrNumbers rows
+        '110101100' Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_garbled_numbers_in_a_string_are_replaced_with←{
         rows←↑'       _     _           _ ' '  |  || |  || |     || || |' '  |  | _|  ||_|  |  ||_||_|' '                           '
-        '11?10?1?0' Expect OcrNumbers rows
+        '11?10?1?0' Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_2←{
         rows←↑' _ ' ' _|' '|_ ' '   '
-        (,'2') Expect OcrNumbers rows
+        (,'2') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_3←{
         rows←↑' _ ' ' _|' ' _|' '   '
-        (,'3') Expect OcrNumbers rows
+        (,'3') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_4←{
         rows←↑'   ' '|_|' '  |' '   '
-        (,'4') Expect OcrNumbers rows
+        (,'4') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_5←{
         rows←↑' _ ' '|_ ' ' _|' '   '
-        (,'5') Expect OcrNumbers rows
+        (,'5') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_6←{
         rows←↑' _ ' '|_ ' '|_|' '   '
-        (,'6') Expect OcrNumbers rows
+        (,'6') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_7←{
         rows←↑' _ ' '  |' '  |' '   '
-        (,'7') Expect OcrNumbers rows
+        (,'7') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_8←{
         rows←↑' _ ' '|_|' '|_|' '   '
-        (,'8') Expect OcrNumbers rows
+        (,'8') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_9←{
         rows←↑' _ ' '|_|' ' _|' '   '
-        (,'9') Expect OcrNumbers rows
+        (,'9') Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_recognizes_string_of_decimal_numbers←{
         rows←↑'    _  _     _  _  _  _  _  _ ' '  | _| _||_||_ |_   ||_||_|| |' '  ||_  _|  | _||_|  ||_| _||_|' '                              '
-        '1234567890' Expect OcrNumbers rows
+        '1234567890' Expect ##.OcrNumbers.OcrNumbers rows
     }
     test_numbers_separated_by_empty_lines_are_recognized_lines_are_joined_by_commas←{
         rows←↑'    _  _ ' '  | _| _|' '  ||_  _|' '         '
         rows⍪←↑'    _  _ ' '|_||_ |_ ' '  | _||_|' '         '
         rows⍪←↑' _  _  _ ' '  ||_||_|' '  ||_| _|' '         '
-        '123,456,789' Expect OcrNumbers rows
+        '123,456,789' Expect ##.OcrNumbers.OcrNumbers rows
     }
 
     Expect←{

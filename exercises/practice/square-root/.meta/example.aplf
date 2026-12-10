@@ -1,4 +1,0 @@
-SquareRoot←{
-    ⍝ Newton's method, starting from ⍵ and stopping once the estimate stops changing
-    ⍵{⌊2÷⍨⍵+⍺÷⍵}⍣=⍵
-}

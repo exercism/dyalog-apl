@@ -1,0 +1,8 @@
+:Namespace Knapsack
+
+    Knapsack←{
+        ⍝ A dyadic function: ⍺ is the maximum weight, and ⍵ is a matrix with one row per item, holding the item's weight and value.
+        ⍝ Return the largest total value of items that fit within the maximum weight.
+    }
+
+:EndNamespace

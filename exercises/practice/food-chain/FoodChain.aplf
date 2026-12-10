@@ -1,4 +1,0 @@
-FoodChain←{
-    ⍝ A dyadic function: ⍺ is the first verse, and ⍵ is the last verse.
-    ⍝ Return the lines of the verses from ⍺ to ⍵, as a vector of character vectors, with an empty line ('') between verses.
-}

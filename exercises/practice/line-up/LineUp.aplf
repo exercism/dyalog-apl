@@ -1,5 +1,0 @@
-LineUp←{
-    ⍝ A dyadic function: ⍺ is a customer's name, and ⍵ is their number in the queue.
-    ⍝ Return the sentence '<name>, you are the <ordinal> customer we serve today. Thank you!',
-    ⍝ where <ordinal> is ⍵ with its ordinal suffix, such as '1st', '2nd', '3rd' or '4th'.
-}

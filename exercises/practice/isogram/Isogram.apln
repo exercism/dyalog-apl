@@ -1,0 +1,8 @@
+:Namespace Isogram
+
+    Isogram←{
+        ⍝ A monadic function: ⍵ is a word or phrase.
+        ⍝ Return 1 if ⍵ is an isogram, and 0 if it isn't.
+    }
+
+:EndNamespace

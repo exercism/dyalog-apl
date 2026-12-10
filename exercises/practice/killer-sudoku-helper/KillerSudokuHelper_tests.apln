@@ -3,21 +3,19 @@
 ⍝     ]LINK.Create # /path/to/killer-sudoku-helper
 ⍝     ]DTest KillerSudokuHelper_tests
 
-    ⎕PATH←'##'
-
-    test_trivial_1←{(1 1⍴1) Expect KillerSudokuHelper 1 1 ⍬}
-    test_trivial_2←{(1 1⍴2) Expect KillerSudokuHelper 2 1 ⍬}
-    test_trivial_3←{(1 1⍴3) Expect KillerSudokuHelper 3 1 ⍬}
-    test_trivial_4←{(1 1⍴4) Expect KillerSudokuHelper 4 1 ⍬}
-    test_trivial_5←{(1 1⍴5) Expect KillerSudokuHelper 5 1 ⍬}
-    test_trivial_6←{(1 1⍴6) Expect KillerSudokuHelper 6 1 ⍬}
-    test_trivial_7←{(1 1⍴7) Expect KillerSudokuHelper 7 1 ⍬}
-    test_trivial_8←{(1 1⍴8) Expect KillerSudokuHelper 8 1 ⍬}
-    test_trivial_9←{(1 1⍴9) Expect KillerSudokuHelper 9 1 ⍬}
-    test_cage_with_sum_45_contains_all_digits_1_9←{(1 9⍴1 2 3 4 5 6 7 8 9) Expect KillerSudokuHelper 45 9 ⍬}
-    test_cage_with_only_1_possible_combination←{(1 3⍴1 2 4) Expect KillerSudokuHelper 7 3 ⍬}
-    test_cage_with_several_combinations←{(4 2⍴1 9 2 8 3 7 4 6) Expect KillerSudokuHelper 10 2 ⍬}
-    test_cage_with_several_combinations_that_is_restricted←{(2 2⍴2 8 3 7) Expect KillerSudokuHelper 10 2 (1 4)}
+    test_trivial_1←{(1 1⍴1) Expect ##.KillerSudokuHelper.KillerSudokuHelper 1 1 ⍬}
+    test_trivial_2←{(1 1⍴2) Expect ##.KillerSudokuHelper.KillerSudokuHelper 2 1 ⍬}
+    test_trivial_3←{(1 1⍴3) Expect ##.KillerSudokuHelper.KillerSudokuHelper 3 1 ⍬}
+    test_trivial_4←{(1 1⍴4) Expect ##.KillerSudokuHelper.KillerSudokuHelper 4 1 ⍬}
+    test_trivial_5←{(1 1⍴5) Expect ##.KillerSudokuHelper.KillerSudokuHelper 5 1 ⍬}
+    test_trivial_6←{(1 1⍴6) Expect ##.KillerSudokuHelper.KillerSudokuHelper 6 1 ⍬}
+    test_trivial_7←{(1 1⍴7) Expect ##.KillerSudokuHelper.KillerSudokuHelper 7 1 ⍬}
+    test_trivial_8←{(1 1⍴8) Expect ##.KillerSudokuHelper.KillerSudokuHelper 8 1 ⍬}
+    test_trivial_9←{(1 1⍴9) Expect ##.KillerSudokuHelper.KillerSudokuHelper 9 1 ⍬}
+    test_cage_with_sum_45_contains_all_digits_1_9←{(1 9⍴1 2 3 4 5 6 7 8 9) Expect ##.KillerSudokuHelper.KillerSudokuHelper 45 9 ⍬}
+    test_cage_with_only_1_possible_combination←{(1 3⍴1 2 4) Expect ##.KillerSudokuHelper.KillerSudokuHelper 7 3 ⍬}
+    test_cage_with_several_combinations←{(4 2⍴1 9 2 8 3 7 4 6) Expect ##.KillerSudokuHelper.KillerSudokuHelper 10 2 ⍬}
+    test_cage_with_several_combinations_that_is_restricted←{(2 2⍴2 8 3 7) Expect ##.KillerSudokuHelper.KillerSudokuHelper 10 2 (1 4)}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

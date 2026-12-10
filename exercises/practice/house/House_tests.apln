@@ -3,27 +3,25 @@
 ⍝     ]LINK.Create # /path/to/house
 ⍝     ]DTest House_tests
 
-    ⎕PATH←'##'
-
-    test_verse_one_the_house_that_jack_built←{(,⊂'This is the house that Jack built.') Expect 1 House 1}
-    test_verse_two_the_malt_that_lay←{(,⊂'This is the malt that lay in the house that Jack built.') Expect 2 House 2}
-    test_verse_three_the_rat_that_ate←{(,⊂'This is the rat that ate the malt that lay in the house that Jack built.') Expect 3 House 3}
-    test_verse_four_the_cat_that_killed←{(,⊂'This is the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 4 House 4}
-    test_verse_five_the_dog_that_worried←{(,⊂'This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 5 House 5}
-    test_verse_six_the_cow_with_the_crumpled_horn←{(,⊂'This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 6 House 6}
-    test_verse_seven_the_maiden_all_forlorn←{(,⊂'This is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 7 House 7}
-    test_verse_eight_the_man_all_tattered_and_torn←{(,⊂'This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 8 House 8}
-    test_verse_nine_the_priest_all_shaven_and_shorn←{(,⊂'This is the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 9 House 9}
-    test_verse_10_the_rooster_that_crowed_in_the_morn←{(,⊂'This is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 10 House 10}
-    test_verse_11_the_farmer_sowing_his_corn←{(,⊂'This is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 11 House 11}
-    test_verse_12_the_horse_and_the_hound_and_the_horn←{(,⊂'This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 12 House 12}
+    test_verse_one_the_house_that_jack_built←{(,⊂'This is the house that Jack built.') Expect 1 ##.House.House 1}
+    test_verse_two_the_malt_that_lay←{(,⊂'This is the malt that lay in the house that Jack built.') Expect 2 ##.House.House 2}
+    test_verse_three_the_rat_that_ate←{(,⊂'This is the rat that ate the malt that lay in the house that Jack built.') Expect 3 ##.House.House 3}
+    test_verse_four_the_cat_that_killed←{(,⊂'This is the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 4 ##.House.House 4}
+    test_verse_five_the_dog_that_worried←{(,⊂'This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 5 ##.House.House 5}
+    test_verse_six_the_cow_with_the_crumpled_horn←{(,⊂'This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 6 ##.House.House 6}
+    test_verse_seven_the_maiden_all_forlorn←{(,⊂'This is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 7 ##.House.House 7}
+    test_verse_eight_the_man_all_tattered_and_torn←{(,⊂'This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 8 ##.House.House 8}
+    test_verse_nine_the_priest_all_shaven_and_shorn←{(,⊂'This is the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 9 ##.House.House 9}
+    test_verse_10_the_rooster_that_crowed_in_the_morn←{(,⊂'This is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 10 ##.House.House 10}
+    test_verse_11_the_farmer_sowing_his_corn←{(,⊂'This is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 11 ##.House.House 11}
+    test_verse_12_the_horse_and_the_hound_and_the_horn←{(,⊂'This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.') Expect 12 ##.House.House 12}
     test_multiple_verses←{
         verses←,⊂'This is the cat that killed the rat that ate the malt that lay in the house that Jack built.'
         verses,←⊂'This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.'
         verses,←⊂'This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.'
         verses,←⊂'This is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.'
         verses,←⊂'This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.'
-        verses Expect 4 House 8
+        verses Expect 4 ##.House.House 8
     }
     test_full_rhyme←{
         verses←,⊂'This is the house that Jack built.'
@@ -38,7 +36,7 @@
         verses,←⊂'This is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.'
         verses,←⊂'This is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.'
         verses,←⊂'This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.'
-        verses Expect 1 House 12
+        verses Expect 1 ##.House.House 12
     }
 
     Expect←{

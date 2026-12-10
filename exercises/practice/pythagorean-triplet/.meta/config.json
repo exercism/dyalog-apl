@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "PythagoreanTriplet.aplf"
+      "PythagoreanTriplet.apln"
     ],
     "test": [
       "PythagoreanTriplet_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

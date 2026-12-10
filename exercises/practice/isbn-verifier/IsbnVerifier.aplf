@@ -1,4 +1,0 @@
-IsbnVerifier←{
-    ⍝ A monadic function: ⍵ is a string that might be an ISBN-10.
-    ⍝ Return 1 if ⍵ is a valid ISBN-10, and 0 if it isn't.
-}

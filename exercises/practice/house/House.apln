@@ -1,0 +1,8 @@
+:Namespace House
+
+    House←{
+        ⍝ A dyadic function: ⍺ is the first verse to recite, and ⍵ is the last.
+        ⍝ Return the verses from ⍺ to ⍵ as a vector of character vectors, one per verse.
+    }
+
+:EndNamespace

@@ -1,4 +1,0 @@
-Diamond←{
-    ⍝ A monadic function: ⍵ is an uppercase letter, as a character scalar such as 'C'.
-    ⍝ Return the diamond for ⍵ as a character matrix.
-}

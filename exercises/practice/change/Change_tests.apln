@@ -3,21 +3,19 @@
 ⍝     ]LINK.Create # /path/to/change
 ⍝     ]DTest Change_tests
 
-    ⎕PATH←'##'
-
-    test_change_for_1_cent←{(,1) Expect 1 5 10 25 Change 1}
-    test_single_coin_change←{(,25) Expect 1 5 10 25 100 Change 25}
-    test_multiple_coin_change←{(5 10) Expect 1 5 10 25 100 Change 15}
-    test_change_with_lilliputian_coins←{(4 4 15) Expect 1 4 15 20 50 Change 23}
-    test_change_with_lower_elbonia_coins←{(21 21 21) Expect 1 5 10 21 25 Change 63}
-    test_large_target_values←{(2 2 5 20 20 50 100 100 100 100 100 100 100 100 100) Expect 1 2 5 10 20 50 100 Change 999}
-    test_possible_change_without_unit_coins_available←{(2 2 2 5 10) Expect 2 5 10 20 50 Change 21}
-    test_another_possible_change_without_unit_coins_available←{(4 4 4 5 5 5) Expect 4 5 Change 27}
-    test_a_greedy_approach_is_not_optimal←{(10 10) Expect 1 10 11 Change 20}
-    test_no_coins_make_0_change←{⍬ Expect 1 5 10 21 25 Change 0}
-    test_error_testing_for_change_smaller_than_the_smallest_of_coins←{'can''t make target with given coins' Expect 5 10 Change ErrorMessage 3}
-    test_error_if_no_combination_can_add_up_to_target←{'can''t make target with given coins' Expect 5 10 Change ErrorMessage 94}
-    test_cannot_find_negative_change_values←{'target can''t be negative' Expect 1 2 5 Change ErrorMessage ¯5}
+    test_change_for_1_cent←{(,1) Expect 1 5 10 25 ##.Change.Change 1}
+    test_single_coin_change←{(,25) Expect 1 5 10 25 100 ##.Change.Change 25}
+    test_multiple_coin_change←{(5 10) Expect 1 5 10 25 100 ##.Change.Change 15}
+    test_change_with_lilliputian_coins←{(4 4 15) Expect 1 4 15 20 50 ##.Change.Change 23}
+    test_change_with_lower_elbonia_coins←{(21 21 21) Expect 1 5 10 21 25 ##.Change.Change 63}
+    test_large_target_values←{(2 2 5 20 20 50 100 100 100 100 100 100 100 100 100) Expect 1 2 5 10 20 50 100 ##.Change.Change 999}
+    test_possible_change_without_unit_coins_available←{(2 2 2 5 10) Expect 2 5 10 20 50 ##.Change.Change 21}
+    test_another_possible_change_without_unit_coins_available←{(4 4 4 5 5 5) Expect 4 5 ##.Change.Change 27}
+    test_a_greedy_approach_is_not_optimal←{(10 10) Expect 1 10 11 ##.Change.Change 20}
+    test_no_coins_make_0_change←{⍬ Expect 1 5 10 21 25 ##.Change.Change 0}
+    test_error_testing_for_change_smaller_than_the_smallest_of_coins←{'can''t make target with given coins' Expect 5 10 ##.Change.Change ErrorMessage 3}
+    test_error_if_no_combination_can_add_up_to_target←{'can''t make target with given coins' Expect 5 10 ##.Change.Change ErrorMessage 94}
+    test_cannot_find_negative_change_values←{'target can''t be negative' Expect 1 2 5 ##.Change.Change ErrorMessage ¯5}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

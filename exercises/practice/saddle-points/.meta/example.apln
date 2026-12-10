@@ -1,0 +1,5 @@
+:Namespace SaddlePoints
+
+    SaddlePoints←{↑⍸(⍵=⍤1 0⊢⌈/⍵)∧⍵=⍤1⊢⌊⌿⍵}
+
+:EndNamespace

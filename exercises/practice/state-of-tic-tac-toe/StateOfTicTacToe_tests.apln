@@ -3,37 +3,35 @@
 ⍝     ]LINK.Create # /path/to/state-of-tic-tac-toe
 ⍝     ]DTest StateOfTicTacToe_tests
 
-    ⎕PATH←'##'
-
-    test_finished_game_where_x_won_via_left_column_victory←{'win' Expect StateOfTicTacToe ↑'XOO' 'X  ' 'X  '}
-    test_finished_game_where_x_won_via_middle_column_victory←{'win' Expect StateOfTicTacToe ↑'OXO' ' X ' ' X '}
-    test_finished_game_where_x_won_via_right_column_victory←{'win' Expect StateOfTicTacToe ↑'OOX' '  X' '  X'}
-    test_finished_game_where_o_won_via_left_column_victory←{'win' Expect StateOfTicTacToe ↑'OXX' 'OX ' 'O  '}
-    test_finished_game_where_o_won_via_middle_column_victory←{'win' Expect StateOfTicTacToe ↑'XOX' ' OX' ' O '}
-    test_finished_game_where_o_won_via_right_column_victory←{'win' Expect StateOfTicTacToe ↑'XXO' ' XO' '  O'}
-    test_finished_game_where_x_won_via_top_row_victory←{'win' Expect StateOfTicTacToe ↑'XXX' 'XOO' 'O  '}
-    test_finished_game_where_x_won_via_middle_row_victory←{'win' Expect StateOfTicTacToe ↑'O  ' 'XXX' ' O '}
-    test_finished_game_where_x_won_via_bottom_row_victory←{'win' Expect StateOfTicTacToe ↑' OO' 'O X' 'XXX'}
-    test_finished_game_where_o_won_via_top_row_victory←{'win' Expect StateOfTicTacToe ↑'OOO' 'XXO' 'XX '}
-    test_finished_game_where_o_won_via_middle_row_victory←{'win' Expect StateOfTicTacToe ↑'XX ' 'OOO' 'X  '}
-    test_finished_game_where_o_won_via_bottom_row_victory←{'win' Expect StateOfTicTacToe ↑'XOX' ' XX' 'OOO'}
-    test_finished_game_where_x_won_via_falling_diagonal_victory←{'win' Expect StateOfTicTacToe ↑'XOO' ' X ' '  X'}
-    test_finished_game_where_x_won_via_rising_diagonal_victory←{'win' Expect StateOfTicTacToe ↑'O X' 'OX ' 'X  '}
-    test_finished_game_where_o_won_via_falling_diagonal_victory←{'win' Expect StateOfTicTacToe ↑'OXX' 'OOX' 'X O'}
-    test_finished_game_where_o_won_via_rising_diagonal_victory←{'win' Expect StateOfTicTacToe ↑'  O' ' OX' 'OXX'}
-    test_finished_game_where_x_won_via_a_row_and_a_column_victory←{'win' Expect StateOfTicTacToe ↑'XXX' 'XOO' 'XOO'}
-    test_finished_game_where_x_won_via_two_diagonal_victories←{'win' Expect StateOfTicTacToe ↑'XOX' 'OXO' 'XOX'}
-    test_draw←{'draw' Expect StateOfTicTacToe ↑'XOX' 'XXO' 'OXO'}
-    test_another_draw←{'draw' Expect StateOfTicTacToe ↑'XXO' 'OXX' 'XOO'}
-    test_ongoing_game_one_move_in←{'ongoing' Expect StateOfTicTacToe ↑'   ' 'X  ' '   '}
-    test_ongoing_game_two_moves_in←{'ongoing' Expect StateOfTicTacToe ↑'O  ' ' X ' '   '}
-    test_ongoing_game_five_moves_in←{'ongoing' Expect StateOfTicTacToe ↑'X  ' ' XO' 'OX '}
-    test_invalid_board_x_went_twice←{'Wrong turn order: X went twice' Expect StateOfTicTacToe ErrorMessage ↑'XX ' '   ' '   '}
-    test_invalid_board_o_started←{'Wrong turn order: O started' Expect StateOfTicTacToe ErrorMessage ↑'OOX' '   ' '   '}
-    test_invalid_board_x_won_and_o_kept_playing←{'Impossible board: game should have ended after the game was won' Expect StateOfTicTacToe ErrorMessage ↑'XXX' 'OOO' '   '}
-    test_invalid_board_players_kept_playing_after_a_win←{'Impossible board: game should have ended after the game was won' Expect StateOfTicTacToe ErrorMessage ↑'XXX' 'OOO' 'XOX'}
-    test_invalid_board_o_kept_playing_after_x_wins←{'Impossible board: game should have ended after the game was won' Expect StateOfTicTacToe ErrorMessage ↑'OO ' 'XXX' ' O '}
-    test_invalid_board_x_kept_playing_after_o_wins←{'Impossible board: game should have ended after the game was won' Expect StateOfTicTacToe ErrorMessage ↑'XX ' 'OOO' ' XX'}
+    test_finished_game_where_x_won_via_left_column_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XOO' 'X  ' 'X  '}
+    test_finished_game_where_x_won_via_middle_column_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'OXO' ' X ' ' X '}
+    test_finished_game_where_x_won_via_right_column_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'OOX' '  X' '  X'}
+    test_finished_game_where_o_won_via_left_column_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'OXX' 'OX ' 'O  '}
+    test_finished_game_where_o_won_via_middle_column_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XOX' ' OX' ' O '}
+    test_finished_game_where_o_won_via_right_column_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XXO' ' XO' '  O'}
+    test_finished_game_where_x_won_via_top_row_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XXX' 'XOO' 'O  '}
+    test_finished_game_where_x_won_via_middle_row_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'O  ' 'XXX' ' O '}
+    test_finished_game_where_x_won_via_bottom_row_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑' OO' 'O X' 'XXX'}
+    test_finished_game_where_o_won_via_top_row_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'OOO' 'XXO' 'XX '}
+    test_finished_game_where_o_won_via_middle_row_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XX ' 'OOO' 'X  '}
+    test_finished_game_where_o_won_via_bottom_row_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XOX' ' XX' 'OOO'}
+    test_finished_game_where_x_won_via_falling_diagonal_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XOO' ' X ' '  X'}
+    test_finished_game_where_x_won_via_rising_diagonal_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'O X' 'OX ' 'X  '}
+    test_finished_game_where_o_won_via_falling_diagonal_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'OXX' 'OOX' 'X O'}
+    test_finished_game_where_o_won_via_rising_diagonal_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'  O' ' OX' 'OXX'}
+    test_finished_game_where_x_won_via_a_row_and_a_column_victory←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XXX' 'XOO' 'XOO'}
+    test_finished_game_where_x_won_via_two_diagonal_victories←{'win' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XOX' 'OXO' 'XOX'}
+    test_draw←{'draw' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XOX' 'XXO' 'OXO'}
+    test_another_draw←{'draw' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'XXO' 'OXX' 'XOO'}
+    test_ongoing_game_one_move_in←{'ongoing' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'   ' 'X  ' '   '}
+    test_ongoing_game_two_moves_in←{'ongoing' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'O  ' ' X ' '   '}
+    test_ongoing_game_five_moves_in←{'ongoing' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'X  ' ' XO' 'OX '}
+    test_invalid_board_x_went_twice←{'Wrong turn order: X went twice' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XX ' '   ' '   '}
+    test_invalid_board_o_started←{'Wrong turn order: O started' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'OOX' '   ' '   '}
+    test_invalid_board_x_won_and_o_kept_playing←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XXX' 'OOO' '   '}
+    test_invalid_board_players_kept_playing_after_a_win←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XXX' 'OOO' 'XOX'}
+    test_invalid_board_o_kept_playing_after_x_wins←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'OO ' 'XXX' ' O '}
+    test_invalid_board_x_kept_playing_after_o_wins←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XX ' 'OOO' ' XX'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

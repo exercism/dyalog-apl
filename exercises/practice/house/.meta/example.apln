@@ -1,0 +1,19 @@
+:Namespace House
+
+    House←{
+        parts←⊂'the house that Jack built.'
+        parts,←⊂'the malt that lay in '
+        parts,←⊂'the rat that ate '
+        parts,←⊂'the cat that killed '
+        parts,←⊂'the dog that worried '
+        parts,←⊂'the cow with the crumpled horn that tossed '
+        parts,←⊂'the maiden all forlorn that milked '
+        parts,←⊂'the man all tattered and torn that kissed '
+        parts,←⊂'the priest all shaven and shorn that married '
+        parts,←⊂'the rooster that crowed in the morn that woke '
+        parts,←⊂'the farmer sowing his corn that kept '
+        parts,←⊂'the horse and the hound and the horn that belonged to '
+        {'This is ',∊⌽⍵↑parts}¨(⍺-1)↓⍳⍵
+    }
+
+:EndNamespace

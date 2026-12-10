@@ -1,0 +1,9 @@
+:Namespace Allergies
+
+    Allergies←{
+        ⍝ A monadic function: ⍵ is an allergy score.
+        ⍝ Return the names of the allergens in the score, in the order they are listed in the instructions, as a vector of character vectors.
+        ⍝ If there are none, return an empty vector.
+    }
+
+:EndNamespace

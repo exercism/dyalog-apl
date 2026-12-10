@@ -1,0 +1,10 @@
+:Namespace IsbnVerifier
+
+    IsbnVerifier←{
+        v←¯1+(⎕D,'X')⍳⍵~'-'
+        10≠≢v:0
+        ∨/v>(9⍴9),10:0
+        0=11|v+.×⌽⍳10
+    }
+
+:EndNamespace

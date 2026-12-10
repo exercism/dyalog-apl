@@ -3,19 +3,17 @@
 ⍝     ]LINK.Create # /path/to/series
 ⍝     ]DTest Series_tests
 
-    ⎕PATH←'##'
-
-    test_slices_of_one_from_one←{(,⊂(,'1')) Expect 1 Series (,'1')}
-    test_slices_of_one_from_two←{((,'1') (,'2')) Expect 1 Series '12'}
-    test_slices_of_two←{(,⊂'35') Expect 2 Series '35'}
-    test_slices_of_two_overlap←{('91' '14' '42') Expect 2 Series '9142'}
-    test_slices_can_include_duplicates←{('777' '777' '777' '777') Expect 3 Series '777777'}
-    test_slices_of_a_long_series←{('91849' '18493' '84939' '49390' '93904' '39042' '90424' '04243') Expect 5 Series '918493904243'}
-    test_slice_length_is_too_large←{'slice length cannot be greater than series length' Expect 6 Series ErrorMessage '12345'}
-    test_slice_length_is_way_too_large←{'slice length cannot be greater than series length' Expect 42 Series ErrorMessage '12345'}
-    test_slice_length_cannot_be_zero←{'slice length cannot be zero' Expect 0 Series ErrorMessage '12345'}
-    test_slice_length_cannot_be_negative←{'slice length cannot be negative' Expect ¯1 Series ErrorMessage '123'}
-    test_empty_series_is_invalid←{'series cannot be empty' Expect 1 Series ErrorMessage ''}
+    test_slices_of_one_from_one←{(,⊂(,'1')) Expect 1 ##.Series.Series (,'1')}
+    test_slices_of_one_from_two←{((,'1') (,'2')) Expect 1 ##.Series.Series '12'}
+    test_slices_of_two←{(,⊂'35') Expect 2 ##.Series.Series '35'}
+    test_slices_of_two_overlap←{('91' '14' '42') Expect 2 ##.Series.Series '9142'}
+    test_slices_can_include_duplicates←{('777' '777' '777' '777') Expect 3 ##.Series.Series '777777'}
+    test_slices_of_a_long_series←{('91849' '18493' '84939' '49390' '93904' '39042' '90424' '04243') Expect 5 ##.Series.Series '918493904243'}
+    test_slice_length_is_too_large←{'slice length cannot be greater than series length' Expect 6 ##.Series.Series ErrorMessage '12345'}
+    test_slice_length_is_way_too_large←{'slice length cannot be greater than series length' Expect 42 ##.Series.Series ErrorMessage '12345'}
+    test_slice_length_cannot_be_zero←{'slice length cannot be zero' Expect 0 ##.Series.Series ErrorMessage '12345'}
+    test_slice_length_cannot_be_negative←{'slice length cannot be negative' Expect ¯1 ##.Series.Series ErrorMessage '123'}
+    test_empty_series_is_invalid←{'series cannot be empty' Expect 1 ##.Series.Series ErrorMessage ''}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

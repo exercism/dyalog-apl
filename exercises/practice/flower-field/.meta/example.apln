@@ -1,0 +1,11 @@
+:Namespace FlowerField
+
+    FlowerField←{
+        0∊⍴⍵:⍵
+        flowers←'*'=⍵
+        padded←(2+⍴flowers)↑(-1+⍴flowers)↑flowers
+        counts←1 1↓¯1 ¯1↓{(+/,⍵)-2 2⌷⍵}⌺3 3⊢padded
+        '*'@{flowers}' 12345678'[1+counts]
+    }
+
+:EndNamespace

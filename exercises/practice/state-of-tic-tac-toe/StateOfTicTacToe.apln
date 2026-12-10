@@ -1,0 +1,13 @@
+:Namespace StateOfTicTacToe
+
+    StateOfTicTacToe←{
+        ⍝ A monadic function: ⍵ is a 3×3 character matrix of 'X', 'O' and ' '.
+        ⍝ Return 'win', 'draw' or 'ongoing'.
+        ⍝ If X and O didn't take turns, starting with X, signal one of these errors:
+        ⍝     'Wrong turn order: O started'⎕SIGNAL 11
+        ⍝     'Wrong turn order: X went twice'⎕SIGNAL 11
+        ⍝ If a player kept playing after the game was won, signal an error:
+        ⍝     'Impossible board: game should have ended after the game was won'⎕SIGNAL 11
+    }
+
+:EndNamespace

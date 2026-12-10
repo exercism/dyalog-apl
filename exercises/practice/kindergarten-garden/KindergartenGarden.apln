@@ -1,0 +1,9 @@
+:Namespace KindergartenGarden
+
+    KindergartenGarden←{
+        ⍝ A dyadic function: ⍺ is the garden diagram, as a character matrix with 2 rows, and ⍵ is a student's name.
+        ⍝ Return the names of the student's 4 plants, as a vector of character vectors:
+        ⍝ the 2 plants in the first row, then the 2 plants in the second row.
+    }
+
+:EndNamespace

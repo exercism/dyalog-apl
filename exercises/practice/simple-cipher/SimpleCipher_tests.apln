@@ -3,20 +3,18 @@
 ⍝     ]LINK.Create # /path/to/simple-cipher
 ⍝     ]DTest SimpleCipher_tests
 
-    ⎕PATH←'##.SimpleCipher'
-
-    test_random_key_can_encode←{key←RandomKey ⍬ ⋄ (10↑key) Expect key Encode 'aaaaaaaaaa'}
-    test_random_key_can_decode←{key←RandomKey ⍬ ⋄ 'aaaaaaaaaa' Expect key Decode 10↑key}
-    test_random_key_is_reversible←{key←RandomKey ⍬ ⋄ 'abcdefghij' Expect key Decode key Encode 'abcdefghij'}
-    test_random_key_is_made_only_of_lowercase_letters←{key←RandomKey ⍬ ⋄ 1 Expect (1=≢⍴key)∧(100≤≢key)∧∧/key∊⎕C ⎕A}
-    test_substitution_can_encode←{'abcdefghij' Expect 'abcdefghij' Encode 'aaaaaaaaaa'}
-    test_substitution_can_decode←{'aaaaaaaaaa' Expect 'abcdefghij' Decode 'abcdefghij'}
-    test_substitution_is_reversible←{'abcdefghij' Expect 'abcdefghij' Decode 'abcdefghij' Encode 'abcdefghij'}
-    test_substitution_can_double_shift_encode←{'qayaeaagaciai' Expect 'iamapandabear' Encode 'iamapandabear'}
-    test_substitution_can_wrap_on_encode←{'zabcdefghi' Expect 'abcdefghij' Encode 'zzzzzzzzzz'}
-    test_substitution_can_wrap_on_decode←{'zzzzzzzzzz' Expect 'abcdefghij' Decode 'zabcdefghi'}
-    test_substitution_can_encode_messages_longer_than_the_key←{'iboaqcnecbfcr' Expect 'abc' Encode 'iamapandabear'}
-    test_substitution_can_decode_messages_longer_than_the_key←{'iamapandabear' Expect 'abc' Decode 'iboaqcnecbfcr'}
+    test_random_key_can_encode←{key←##.SimpleCipher.RandomKey ⍬ ⋄ (10↑key) Expect key ##.SimpleCipher.Encode 'aaaaaaaaaa'}
+    test_random_key_can_decode←{key←##.SimpleCipher.RandomKey ⍬ ⋄ 'aaaaaaaaaa' Expect key ##.SimpleCipher.Decode 10↑key}
+    test_random_key_is_reversible←{key←##.SimpleCipher.RandomKey ⍬ ⋄ 'abcdefghij' Expect key ##.SimpleCipher.Decode key ##.SimpleCipher.Encode 'abcdefghij'}
+    test_random_key_is_made_only_of_lowercase_letters←{key←##.SimpleCipher.RandomKey ⍬ ⋄ 1 Expect (1=≢⍴key)∧(100≤≢key)∧∧/key∊⎕C ⎕A}
+    test_substitution_can_encode←{'abcdefghij' Expect 'abcdefghij' ##.SimpleCipher.Encode 'aaaaaaaaaa'}
+    test_substitution_can_decode←{'aaaaaaaaaa' Expect 'abcdefghij' ##.SimpleCipher.Decode 'abcdefghij'}
+    test_substitution_is_reversible←{'abcdefghij' Expect 'abcdefghij' ##.SimpleCipher.Decode 'abcdefghij' ##.SimpleCipher.Encode 'abcdefghij'}
+    test_substitution_can_double_shift_encode←{'qayaeaagaciai' Expect 'iamapandabear' ##.SimpleCipher.Encode 'iamapandabear'}
+    test_substitution_can_wrap_on_encode←{'zabcdefghi' Expect 'abcdefghij' ##.SimpleCipher.Encode 'zzzzzzzzzz'}
+    test_substitution_can_wrap_on_decode←{'zzzzzzzzzz' Expect 'abcdefghij' ##.SimpleCipher.Decode 'zabcdefghi'}
+    test_substitution_can_encode_messages_longer_than_the_key←{'iboaqcnecbfcr' Expect 'abc' ##.SimpleCipher.Encode 'iamapandabear'}
+    test_substitution_can_decode_messages_longer_than_the_key←{'iamapandabear' Expect 'abc' ##.SimpleCipher.Decode 'iboaqcnecbfcr'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

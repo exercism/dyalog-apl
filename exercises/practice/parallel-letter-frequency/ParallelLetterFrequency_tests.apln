@@ -3,25 +3,23 @@
 ⍝     ]LINK.Create # /path/to/parallel-letter-frequency
 ⍝     ]DTest ParallelLetterFrequency_tests
 
-    ⎕PATH←'##'
-
-    test_no_texts←{0 2 Expect ⍴ParallelLetterFrequency (0⍴⊂'')}
-    test_one_text_with_one_letter←{(1 2⍴'a' 1) Expect ParallelLetterFrequency (,⊂,'a')}
-    test_one_text_with_multiple_letters←{(3 2⍴'b' 2 'c' 3 'd' 1) Expect ParallelLetterFrequency (,⊂'bbcccd')}
-    test_two_texts_with_one_letter←{(2 2⍴'e' 1 'f' 1) Expect ParallelLetterFrequency ((,'e') (,'f'))}
-    test_two_texts_with_multiple_letters←{(3 2⍴'g' 2 'h' 3 'i' 1) Expect ParallelLetterFrequency ('ggh' 'hhi')}
-    test_ignore_letter_casing←{(1 2⍴'m' 2) Expect ParallelLetterFrequency ((,'m') (,'M'))}
-    test_ignore_whitespace←{0 2 Expect ⍴ParallelLetterFrequency '   ' (,⎕UCS 9) (⎕UCS 13 10)}
-    test_ignore_punctuation←{0 2 Expect ⍴ParallelLetterFrequency ((,'!') (,'?') (,';') (,',') (,'.'))}
-    test_ignore_numbers←{0 2 Expect ⍴ParallelLetterFrequency ((,'1') (,'2') (,'3') (,'4') (,'5') (,'6') (,'7') (,'8') (,'9'))}
-    test_unicode_letters←{(4 2⍴'ø' 1 'φ' 1 'ほ' 1 '本' 1) Expect ParallelLetterFrequency ((,'本') (,'φ') (,'ほ') (,'ø'))}
+    test_no_texts←{0 2 Expect ⍴##.ParallelLetterFrequency.ParallelLetterFrequency (0⍴⊂'')}
+    test_one_text_with_one_letter←{(1 2⍴'a' 1) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency (,⊂,'a')}
+    test_one_text_with_multiple_letters←{(3 2⍴'b' 2 'c' 3 'd' 1) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency (,⊂'bbcccd')}
+    test_two_texts_with_one_letter←{(2 2⍴'e' 1 'f' 1) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency ((,'e') (,'f'))}
+    test_two_texts_with_multiple_letters←{(3 2⍴'g' 2 'h' 3 'i' 1) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency ('ggh' 'hhi')}
+    test_ignore_letter_casing←{(1 2⍴'m' 2) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency ((,'m') (,'M'))}
+    test_ignore_whitespace←{0 2 Expect ⍴##.ParallelLetterFrequency.ParallelLetterFrequency '   ' (,⎕UCS 9) (⎕UCS 13 10)}
+    test_ignore_punctuation←{0 2 Expect ⍴##.ParallelLetterFrequency.ParallelLetterFrequency ((,'!') (,'?') (,';') (,',') (,'.'))}
+    test_ignore_numbers←{0 2 Expect ⍴##.ParallelLetterFrequency.ParallelLetterFrequency ((,'1') (,'2') (,'3') (,'4') (,'5') (,'6') (,'7') (,'8') (,'9'))}
+    test_unicode_letters←{(4 2⍴'ø' 1 'φ' 1 'ほ' 1 '本' 1) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency ((,'本') (,'φ') (,'ほ') (,'ø'))}
     test_combination_of_lower_and_uppercase_letters_punctuation_and_white_space←{
         t1←'There, peeping among the cloud-wrack above a dark tower high up in the mountains, Sam saw'
         t1,←' a white star twinkle for a while. The beauty of it smote his heart, as he looked up out'
         t1,←' of the forsaken land, and hope returned to him. For like a shaft, clear and cold, the'
         t1,←' thought pierced him that in the end, the shadow was only a small and passing thing: there'
         t1,←' was light and high beauty forever beyond its reach.'
-        (22 2⍴'a' 32 'b' 4 'c' 6 'd' 14 'e' 37 'f' 7 'g' 8 'h' 29 'i' 19 'k' 6 'l' 12 'm' 7 'n' 19 'o' 22 'p' 7 'r' 17 's' 16 't' 30 'u' 9 'v' 2 'w' 9 'y' 4) Expect ParallelLetterFrequency ,⊂t1
+        (22 2⍴'a' 32 'b' 4 'c' 6 'd' 14 'e' 37 'f' 7 'g' 8 'h' 29 'i' 19 'k' 6 'l' 12 'm' 7 'n' 19 'o' 22 'p' 7 'r' 17 's' 16 't' 30 'u' 9 'v' 2 'w' 9 'y' 4) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency ,⊂t1
     }
     test_large_texts←{
         nl←⎕UCS 10
@@ -240,11 +238,11 @@
         t4,←' ungrateful biped. But that is not all, that is not his worst defect;'
         t4,←nl,'his worst defect is his perpetual moral obliquity, perpetual - from the days of the Flood'
         t4,←' to the Schleswig-Holstein period.'
-        (25 2⍴'a' 845 'b' 155 'c' 278 'd' 359 'e' 1143 'f' 222 'g' 187 'h' 507 'i' 791 'j' 12 'k' 67 'l' 423 'm' 288 'n' 833 'o' 791 'p' 197 'q' 8 'r' 432 's' 700 't' 1043 'u' 325 'v' 111 'w' 223 'x' 7 'y' 251) Expect ParallelLetterFrequency t1 t2 t3 t4
+        (25 2⍴'a' 845 'b' 155 'c' 278 'd' 359 'e' 1143 'f' 222 'g' 187 'h' 507 'i' 791 'j' 12 'k' 67 'l' 423 'm' 288 'n' 833 'o' 791 'p' 197 'q' 8 'r' 432 's' 700 't' 1043 'u' 325 'v' 111 'w' 223 'x' 7 'y' 251) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency t1 t2 t3 t4
     }
     test_many_small_texts←{
         t←'abbccc'
-        (3 2⍴'a' 50 'b' 100 'c' 150) Expect ParallelLetterFrequency 50⍴⊂t
+        (3 2⍴'a' 50 'b' 100 'c' 150) Expect ##.ParallelLetterFrequency.ParallelLetterFrequency 50⍴⊂t
     }
 
     Expect←{

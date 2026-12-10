@@ -1,8 +1,0 @@
-RobotSimulator←{
-    (position direction)←⍺
-    directions←'north' 'east' 'south' 'west'
-    steps←4 2⍴0 1 1 0 0 ¯1 ¯1 0
-    facings←4|(¯1+directions⍳⊂direction)++\0,(⍵='R')-⍵='L'
-    position←position++⌿steps[1+(0,⍵='A')/facings;]
-    position((1+⊃⌽facings)⊃directions)
-}

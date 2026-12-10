@@ -1,6 +1,0 @@
-RomanNumerals←{
-    ⍝ Each decimal digit is written with the letters for 1, 5 and 10 of its place
-    patterns←⍬(,1)(1 1)(1 1 1)(1 2)(,2)(2 1)(2 1 1)(2 1 1 1)(1 3)
-    letters←'MMM' 'CDM' 'XLC' 'IVX'
-    ∊letters{⍺[(1+⍵)⊃patterns]}¨10 10 10 10⊤⍵
-}

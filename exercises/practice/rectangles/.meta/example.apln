@@ -1,0 +1,14 @@
+:Namespace Rectangles
+
+    Rectangles←{
+        corner←'+'=⍵ ⋄ across←⍵∊'+-' ⋄ down←⍵∊'+|'
+        Count←{
+            (t l)(b r)←⍺ ⍵
+            (t≥b)∨l≥r:0
+            rows←t+0,⍳b-t ⋄ cols←l+0,⍳r-l
+            ∧/corner[t;r],corner[b;l],(,across[t b;cols]),,down[rows;l r]
+        }
+        +/,∘.Count⍨⍸corner
+    }
+
+:EndNamespace

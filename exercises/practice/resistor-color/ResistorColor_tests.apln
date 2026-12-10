@@ -3,12 +3,10 @@
 ⍝     ]LINK.Create # /path/to/resistor-color
 ⍝     ]DTest ResistorColor_tests
 
-    ⎕PATH←'##.ResistorColor'
-
-    test_black←{0 Expect ColorCode 'black'}
-    test_white←{9 Expect ColorCode 'white'}
-    test_orange←{3 Expect ColorCode 'orange'}
-    test_colors←{('black' 'brown' 'red' 'orange' 'yellow' 'green' 'blue' 'violet' 'grey' 'white') Expect Colors ⍬}
+    test_black←{0 Expect ##.ResistorColor.ColorCode 'black'}
+    test_white←{9 Expect ##.ResistorColor.ColorCode 'white'}
+    test_orange←{3 Expect ##.ResistorColor.ColorCode 'orange'}
+    test_colors←{('black' 'brown' 'red' 'orange' 'yellow' 'green' 'blue' 'violet' 'grey' 'white') Expect ##.ResistorColor.Colors ⍬}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

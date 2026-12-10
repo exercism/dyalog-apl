@@ -1,9 +1,0 @@
-ProteinTranslation←{
-    codons←'AUG' 'UUU' 'UUC' 'UUA' 'UUG' 'UCU' 'UCC' 'UCA' 'UCG' 'UAU' 'UAC' 'UGU' 'UGC' 'UGG'
-    proteins←'Methionine' 'Phenylalanine' 'Phenylalanine' 'Leucine' 'Leucine' 'Serine' 'Serine' 'Serine' 'Serine' 'Tyrosine' 'Tyrosine' 'Cysteine' 'Cysteine' 'Tryptophan'
-    c←⍵⊂⍨(≢⍵)⍴1 0 0
-    c←(∧\~c∊'UAA' 'UAG' 'UGA')/c
-    i←codons⍳c
-    ∨/i>≢codons:'Invalid codon'⎕SIGNAL 11
-    proteins[i]
-}

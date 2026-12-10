@@ -1,7 +1,0 @@
-WordCount←{
-    text←⎕C ⍵
-    words←(text∊(⎕C ⎕A),⎕D,'''')⊆text
-    words←{⍵/⍨(∨\q)∧⌽∨\⌽q←⍵≠''''}¨words
-    words←words/⍨0<≢¨words
-    ,∘≢⌸words
-}

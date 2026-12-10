@@ -1,0 +1,14 @@
+:Namespace LargestSeriesProduct
+
+    LargestSeriesProduct←{
+        ⍝ A dyadic function: ⍺ is the span, and ⍵ is a string of digits.
+        ⍝ Return the largest product of ⍺ adjacent digits in ⍵.
+        ⍝ If ⍺ is negative, signal an error with:
+        ⍝     'span must not be negative'⎕SIGNAL 11
+        ⍝ If ⍺ is longer than ⍵, signal an error with:
+        ⍝     'span must not exceed string length'⎕SIGNAL 11
+        ⍝ If ⍵ contains a character that isn't a digit, signal an error with:
+        ⍝     'digits input must only contain digits'⎕SIGNAL 11
+    }
+
+:EndNamespace

@@ -3,34 +3,32 @@
 ⍝     ]LINK.Create # /path/to/bottle-song
 ⍝     ]DTest BottleSong_tests
 
-    ⎕PATH←'##'
-
     test_first_generic_verse←{
         v←'Ten green bottles hanging on the wall,' 'Ten green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be nine green bottles hanging on the wall.'
-        v Expect 10 BottleSong 1
+        v Expect 10 ##.BottleSong.BottleSong 1
     }
     test_last_generic_verse←{
         v←'Three green bottles hanging on the wall,' 'Three green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be two green bottles hanging on the wall.'
-        v Expect 3 BottleSong 1
+        v Expect 3 ##.BottleSong.BottleSong 1
     }
     test_verse_with_2_bottles←{
         v←'Two green bottles hanging on the wall,' 'Two green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be one green bottle hanging on the wall.'
-        v Expect 2 BottleSong 1
+        v Expect 2 ##.BottleSong.BottleSong 1
     }
     test_verse_with_1_bottle←{
         v←'One green bottle hanging on the wall,' 'One green bottle hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be no green bottles hanging on the wall.'
-        v Expect 1 BottleSong 1
+        v Expect 1 ##.BottleSong.BottleSong 1
     }
     test_first_two_verses←{
         v←'Ten green bottles hanging on the wall,' 'Ten green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be nine green bottles hanging on the wall.'
         v,←'' 'Nine green bottles hanging on the wall,' 'Nine green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be eight green bottles hanging on the wall.'
-        v Expect 10 BottleSong 2
+        v Expect 10 ##.BottleSong.BottleSong 2
     }
     test_last_three_verses←{
         v←'Three green bottles hanging on the wall,' 'Three green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be two green bottles hanging on the wall.'
         v,←'' 'Two green bottles hanging on the wall,' 'Two green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be one green bottle hanging on the wall.'
         v,←'' 'One green bottle hanging on the wall,' 'One green bottle hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be no green bottles hanging on the wall.'
-        v Expect 3 BottleSong 3
+        v Expect 3 ##.BottleSong.BottleSong 3
     }
     test_all_verses←{
         v←'Ten green bottles hanging on the wall,' 'Ten green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be nine green bottles hanging on the wall.'
@@ -43,7 +41,7 @@
         v,←'' 'Three green bottles hanging on the wall,' 'Three green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be two green bottles hanging on the wall.'
         v,←'' 'Two green bottles hanging on the wall,' 'Two green bottles hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be one green bottle hanging on the wall.'
         v,←'' 'One green bottle hanging on the wall,' 'One green bottle hanging on the wall,' 'And if one green bottle should accidentally fall,' 'There''ll be no green bottles hanging on the wall.'
-        v Expect 10 BottleSong 10
+        v Expect 10 ##.BottleSong.BottleSong 10
     }
 
     Expect←{

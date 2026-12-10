@@ -1,6 +1,0 @@
-PerfectNumbers←{
-    ⍝ A monadic function: ⍵ is a number.
-    ⍝ Return 'perfect', 'abundant' or 'deficient'.
-    ⍝ If ⍵ isn't a positive integer, signal an error with:
-    ⍝     'Classification is only possible for positive integers.'⎕SIGNAL 11
-}

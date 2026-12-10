@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "FlowerField.aplf"
+      "FlowerField.apln"
     ],
     "test": [
       "FlowerField_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

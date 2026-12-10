@@ -3,19 +3,17 @@
 ⍝     ]LINK.Create # /path/to/binary-search
 ⍝     ]DTest BinarySearch_tests
 
-    ⎕PATH←'##'
-
-    test_finds_a_value_in_an_array_with_one_element←{1 Expect (,6) BinarySearch 6}
-    test_finds_a_value_in_the_middle_of_an_array←{4 Expect (1 3 4 6 8 9 11) BinarySearch 6}
-    test_finds_a_value_at_the_beginning_of_an_array←{1 Expect (1 3 4 6 8 9 11) BinarySearch 1}
-    test_finds_a_value_at_the_end_of_an_array←{7 Expect (1 3 4 6 8 9 11) BinarySearch 11}
-    test_finds_a_value_in_an_array_of_odd_length←{10 Expect (1 3 5 8 13 21 34 55 89 144 233 377 634) BinarySearch 144}
-    test_finds_a_value_in_an_array_of_even_length←{6 Expect (1 3 5 8 13 21 34 55 89 144 233 377) BinarySearch 21}
-    test_identifies_that_a_value_is_not_included_in_the_array←{'value not in array' Expect (1 3 4 6 8 9 11) BinarySearch ErrorMessage 7}
-    test_a_value_smaller_than_the_arrays_smallest_value_is_not_found←{'value not in array' Expect (1 3 4 6 8 9 11) BinarySearch ErrorMessage 0}
-    test_a_value_larger_than_the_arrays_largest_value_is_not_found←{'value not in array' Expect (1 3 4 6 8 9 11) BinarySearch ErrorMessage 13}
-    test_nothing_is_found_in_an_empty_array←{'value not in array' Expect ⍬ BinarySearch ErrorMessage 1}
-    test_nothing_is_found_when_the_left_and_right_bounds_cross←{'value not in array' Expect (1 2) BinarySearch ErrorMessage 0}
+    test_finds_a_value_in_an_array_with_one_element←{1 Expect (,6) ##.BinarySearch.BinarySearch 6}
+    test_finds_a_value_in_the_middle_of_an_array←{4 Expect (1 3 4 6 8 9 11) ##.BinarySearch.BinarySearch 6}
+    test_finds_a_value_at_the_beginning_of_an_array←{1 Expect (1 3 4 6 8 9 11) ##.BinarySearch.BinarySearch 1}
+    test_finds_a_value_at_the_end_of_an_array←{7 Expect (1 3 4 6 8 9 11) ##.BinarySearch.BinarySearch 11}
+    test_finds_a_value_in_an_array_of_odd_length←{10 Expect (1 3 5 8 13 21 34 55 89 144 233 377 634) ##.BinarySearch.BinarySearch 144}
+    test_finds_a_value_in_an_array_of_even_length←{6 Expect (1 3 5 8 13 21 34 55 89 144 233 377) ##.BinarySearch.BinarySearch 21}
+    test_identifies_that_a_value_is_not_included_in_the_array←{'value not in array' Expect (1 3 4 6 8 9 11) ##.BinarySearch.BinarySearch ErrorMessage 7}
+    test_a_value_smaller_than_the_arrays_smallest_value_is_not_found←{'value not in array' Expect (1 3 4 6 8 9 11) ##.BinarySearch.BinarySearch ErrorMessage 0}
+    test_a_value_larger_than_the_arrays_largest_value_is_not_found←{'value not in array' Expect (1 3 4 6 8 9 11) ##.BinarySearch.BinarySearch ErrorMessage 13}
+    test_nothing_is_found_in_an_empty_array←{'value not in array' Expect ⍬ ##.BinarySearch.BinarySearch ErrorMessage 1}
+    test_nothing_is_found_when_the_left_and_right_bounds_cross←{'value not in array' Expect (1 2) ##.BinarySearch.BinarySearch ErrorMessage 0}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

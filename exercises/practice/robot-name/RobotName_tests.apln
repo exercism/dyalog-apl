@@ -3,14 +3,12 @@
 ⍝     ]LINK.Create # /path/to/robot-name
 ⍝     ]DTest RobotName_tests
 
-    ⎕PATH←'##'
-
     test_name_has_correct_format←{
-        name←RobotName ⍬
+        name←##.RobotName.RobotName ⍬
         1 Expect ((,5)≡⍴name)∧(∧/(2↑name)∊⎕A)∧∧/(2↓name)∊⎕D
     }
     ⍝ Two of 25 random names can be the same by chance, so the test allows a few repeats
-    test_name_is_generated_randomly←{1 Expect 20≤≢∪RobotName¨25⍴⊂⍬}
+    test_name_is_generated_randomly←{1 Expect 20≤≢∪##.RobotName.RobotName¨25⍴⊂⍬}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

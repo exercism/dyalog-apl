@@ -3,22 +3,20 @@
 ⍝     ]LINK.Create # /path/to/word-count
 ⍝     ]DTest WordCount_tests
 
-    ⎕PATH←'##'
-
-    test_count_one_word←{(1 2⍴'word' 1) Expect WordCount 'word'}
-    test_count_one_of_each_word←{(3 2⍴'one' 1 'of' 1 'each' 1) Expect WordCount 'one of each'}
-    test_multiple_occurrences_of_a_word←{(5 2⍴'one' 1 'fish' 4 'two' 1 'red' 1 'blue' 1) Expect WordCount 'one fish two fish red fish blue fish'}
-    test_handles_cramped_lists←{(3 2⍴'one' 1 'two' 1 'three' 1) Expect WordCount 'one,two,three'}
-    test_handles_expanded_lists←{(3 2⍴'one' 1 'two' 1 'three' 1) Expect WordCount 'one,',(⎕UCS 10),'two,',(⎕UCS 10),'three'}
-    test_ignore_punctuation←{(5 2⍴'car' 1 'carpet' 1 'as' 1 'java' 1 'javascript' 1) Expect WordCount 'car: carpet as java: javascript!!&@$%^&'}
-    test_include_numbers←{(3 2⍴'testing' 2 (,'1') 1 (,'2') 1) Expect WordCount 'testing, 1, 2 testing'}
-    test_normalize_case←{(2 2⍴'go' 3 'stop' 2) Expect WordCount 'go Go GO Stop stop'}
-    test_with_apostrophes←{(8 2⍴'first' 1 'don''t' 2 'laugh' 1 'then' 1 'cry' 1 'you''re' 1 'getting' 1 'it' 1) Expect WordCount '''First: don''t laugh. Then: don''t cry. You''re getting it.'''}
-    test_with_quotations←{(6 2⍴'joe' 1 'can''t' 1 'tell' 1 'between' 1 'large' 2 'and' 1) Expect WordCount 'Joe can''t tell between ''large'' and large.'}
-    test_substrings_from_the_beginning←{(8 2⍴'joe' 1 'can''t' 1 'tell' 1 'between' 1 'app' 1 'apple' 1 'and' 1 (,'a') 1) Expect WordCount 'Joe can''t tell between app, apple and a.'}
-    test_multiple_spaces_not_detected_as_a_word←{(2 2⍴'multiple' 1 'whitespaces' 1) Expect WordCount ' multiple   whitespaces'}
-    test_alternating_word_separators_not_detected_as_a_word←{(3 2⍴'one' 1 'two' 1 'three' 1) Expect WordCount (,','),(⎕UCS 10),',one,',(⎕UCS 10),' ,two ',(⎕UCS 10),' ''three'''}
-    test_quotation_for_word_with_apostrophe←{(2 2⍴'can' 1 'can''t' 2) Expect WordCount 'can, can''t, ''can''t'''}
+    test_count_one_word←{(1 2⍴'word' 1) Expect ##.WordCount.WordCount 'word'}
+    test_count_one_of_each_word←{(3 2⍴'one' 1 'of' 1 'each' 1) Expect ##.WordCount.WordCount 'one of each'}
+    test_multiple_occurrences_of_a_word←{(5 2⍴'one' 1 'fish' 4 'two' 1 'red' 1 'blue' 1) Expect ##.WordCount.WordCount 'one fish two fish red fish blue fish'}
+    test_handles_cramped_lists←{(3 2⍴'one' 1 'two' 1 'three' 1) Expect ##.WordCount.WordCount 'one,two,three'}
+    test_handles_expanded_lists←{(3 2⍴'one' 1 'two' 1 'three' 1) Expect ##.WordCount.WordCount 'one,',(⎕UCS 10),'two,',(⎕UCS 10),'three'}
+    test_ignore_punctuation←{(5 2⍴'car' 1 'carpet' 1 'as' 1 'java' 1 'javascript' 1) Expect ##.WordCount.WordCount 'car: carpet as java: javascript!!&@$%^&'}
+    test_include_numbers←{(3 2⍴'testing' 2 (,'1') 1 (,'2') 1) Expect ##.WordCount.WordCount 'testing, 1, 2 testing'}
+    test_normalize_case←{(2 2⍴'go' 3 'stop' 2) Expect ##.WordCount.WordCount 'go Go GO Stop stop'}
+    test_with_apostrophes←{(8 2⍴'first' 1 'don''t' 2 'laugh' 1 'then' 1 'cry' 1 'you''re' 1 'getting' 1 'it' 1) Expect ##.WordCount.WordCount '''First: don''t laugh. Then: don''t cry. You''re getting it.'''}
+    test_with_quotations←{(6 2⍴'joe' 1 'can''t' 1 'tell' 1 'between' 1 'large' 2 'and' 1) Expect ##.WordCount.WordCount 'Joe can''t tell between ''large'' and large.'}
+    test_substrings_from_the_beginning←{(8 2⍴'joe' 1 'can''t' 1 'tell' 1 'between' 1 'app' 1 'apple' 1 'and' 1 (,'a') 1) Expect ##.WordCount.WordCount 'Joe can''t tell between app, apple and a.'}
+    test_multiple_spaces_not_detected_as_a_word←{(2 2⍴'multiple' 1 'whitespaces' 1) Expect ##.WordCount.WordCount ' multiple   whitespaces'}
+    test_alternating_word_separators_not_detected_as_a_word←{(3 2⍴'one' 1 'two' 1 'three' 1) Expect ##.WordCount.WordCount (,','),(⎕UCS 10),',one,',(⎕UCS 10),' ,two ',(⎕UCS 10),' ''three'''}
+    test_quotation_for_word_with_apostrophe←{(2 2⍴'can' 1 'can''t' 2) Expect ##.WordCount.WordCount 'can, can''t, ''can''t'''}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,0 +1,8 @@
+:Namespace SpiralMatrix
+
+    SpiralMatrix←{
+        ⍝ A monadic function: ⍵ is the size of the matrix.
+        ⍝ Return a ⍵-by-⍵ matrix of the numbers from 1 to ⍵×⍵, in a clockwise spiral from the top-left corner.
+    }
+
+:EndNamespace

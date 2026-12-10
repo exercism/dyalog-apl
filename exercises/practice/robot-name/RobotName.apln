@@ -1,0 +1,8 @@
+:Namespace RobotName
+
+    RobotName←{
+        ⍝ A monadic function: ⍵ is ignored, so call it as RobotName ⍬.
+        ⍝ Return a random name: two capital letters followed by three digits, such as 'RX837'.
+    }
+
+:EndNamespace

@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "Sublist.aplf"
+      "Sublist.apln"
     ],
     "test": [
       "Sublist_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

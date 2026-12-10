@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "PascalsTriangle.aplf"
+      "PascalsTriangle.apln"
     ],
     "test": [
       "PascalsTriangle_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

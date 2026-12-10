@@ -20,16 +20,16 @@
   },
   "files": {
     "solution": [
-      "%{pascal_slug}.aplf"
+      "%{pascal_slug}.apln"
     ],
     "test": [
       "%{pascal_slug}_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "exemplar": [
-      ".meta/exemplar.aplf"
+      ".meta/exemplar.apln"
     ],
     "invalidator": [
       "runtests.apls"

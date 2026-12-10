@@ -1,0 +1,5 @@
+:Namespace ArmstrongNumbers
+
+    ArmstrongNumbers←{⍵=+/d*≢d←10⊥⍣¯1⊢⍵}
+
+:EndNamespace

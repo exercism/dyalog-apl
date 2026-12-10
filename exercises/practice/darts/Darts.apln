@@ -1,0 +1,8 @@
+:Namespace Darts
+
+    Darts←{
+        ⍝ A dyadic function: ⍺ is the x coordinate of where the dart lands, and ⍵ is the y coordinate.
+        ⍝ Return the points the dart scores: 10, 5, 1 or 0.
+    }
+
+:EndNamespace

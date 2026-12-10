@@ -4,13 +4,13 @@
   ],
   "files": {
     "solution": [
-      "Sieve.aplf"
+      "Sieve.apln"
     ],
     "test": [
       "Sieve_tests.apln"
     ],
     "example": [
-      ".meta/example.aplf"
+      ".meta/example.apln"
     ],
     "invalidator": [
       "runtests.apls"

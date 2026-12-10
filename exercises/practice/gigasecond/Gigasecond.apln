@@ -1,0 +1,10 @@
+:Namespace Gigasecond
+
+    Gigasecond←{
+        ⍝ A monadic function: ⍵ is a moment, as a timestamp vector in the form of ⎕TS:
+        ⍝ year month day, optionally followed by hour minute second.
+        ⍝ Return the moment one gigasecond (10*9 seconds) later, as a 6-item vector:
+        ⍝ year month day hour minute second.
+    }
+
+:EndNamespace

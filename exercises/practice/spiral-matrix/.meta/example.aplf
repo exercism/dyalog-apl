@@ -1,5 +1,0 @@
-SpiralMatrix←{
-    runs←⍵,2/⌽⍳0⌈⍵-1
-    moves←runs/(≢runs)⍴1 ⍵ ¯1,-⍵
-    ⍵ ⍵⍴⍋+\moves
-}

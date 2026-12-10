@@ -1,0 +1,10 @@
+:Namespace Sublist
+
+    Sublist←{
+        ⍺≡⍵:'equal'
+        ∨/⍺⍷⍵:'sublist'
+        ∨/⍵⍷⍺:'superlist'
+        'unequal'
+    }
+
+:EndNamespace

@@ -1,0 +1,8 @@
+:Namespace BottleSong
+
+    BottleSong←{
+        ⍝ A dyadic function: ⍺ is the number of bottles to start with, and ⍵ is the number of verses.
+        ⍝ Return the lines of those verses, as a vector of character vectors, with an empty line ('') between verses.
+    }
+
+:EndNamespace

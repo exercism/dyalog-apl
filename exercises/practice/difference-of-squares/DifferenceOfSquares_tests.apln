@@ -3,17 +3,15 @@
 ⍝     ]LINK.Create # /path/to/difference-of-squares
 ⍝     ]DTest DifferenceOfSquares_tests
 
-    ⎕PATH←'##.DifferenceOfSquares'
-
-    test_square_of_sum_1←{1 Expect SquareOfSum 1}
-    test_square_of_sum_5←{225 Expect SquareOfSum 5}
-    test_square_of_sum_100←{25502500 Expect SquareOfSum 100}
-    test_sum_of_squares_1←{1 Expect SumOfSquares 1}
-    test_sum_of_squares_5←{55 Expect SumOfSquares 5}
-    test_sum_of_squares_100←{338350 Expect SumOfSquares 100}
-    test_difference_of_squares_1←{0 Expect DifferenceOfSquares 1}
-    test_difference_of_squares_5←{170 Expect DifferenceOfSquares 5}
-    test_difference_of_squares_100←{25164150 Expect DifferenceOfSquares 100}
+    test_square_of_sum_1←{1 Expect ##.DifferenceOfSquares.SquareOfSum 1}
+    test_square_of_sum_5←{225 Expect ##.DifferenceOfSquares.SquareOfSum 5}
+    test_square_of_sum_100←{25502500 Expect ##.DifferenceOfSquares.SquareOfSum 100}
+    test_sum_of_squares_1←{1 Expect ##.DifferenceOfSquares.SumOfSquares 1}
+    test_sum_of_squares_5←{55 Expect ##.DifferenceOfSquares.SumOfSquares 5}
+    test_sum_of_squares_100←{338350 Expect ##.DifferenceOfSquares.SumOfSquares 100}
+    test_difference_of_squares_1←{0 Expect ##.DifferenceOfSquares.DifferenceOfSquares 1}
+    test_difference_of_squares_5←{170 Expect ##.DifferenceOfSquares.DifferenceOfSquares 5}
+    test_difference_of_squares_100←{25164150 Expect ##.DifferenceOfSquares.DifferenceOfSquares 100}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,0 +1,8 @@
+:Namespace MatchingBrackets
+
+    MatchingBrackets←{
+        RemovePairs←{⍵/⍨~p∨0,¯1↓p←⊃∨/'()' '[]' '{}'⍷¨⊂⍵}
+        0=≢RemovePairs⍣≡⍵∩'()[]{}'
+    }
+
+:EndNamespace

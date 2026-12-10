@@ -3,10 +3,8 @@
 ⍝     ]LINK.Create # /path/to/zebra-puzzle
 ⍝     ]DTest ZebraPuzzle_tests
 
-    ⎕PATH←'##.ZebraPuzzle'
-
-    test_resident_who_drinks_water←{'Norwegian' Expect DrinksWater ⍬}
-    test_resident_who_owns_zebra←{'Japanese' Expect OwnsZebra ⍬}
+    test_resident_who_drinks_water←{'Norwegian' Expect ##.ZebraPuzzle.DrinksWater ⍬}
+    test_resident_who_owns_zebra←{'Japanese' Expect ##.ZebraPuzzle.OwnsZebra ⍬}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -1,7 +1,0 @@
-ResistorColorTrio←{
-    colors←'black' 'brown' 'red' 'orange' 'yellow' 'green' 'blue' 'violet' 'grey' 'white'
-    a b zeros←¯1+colors⍳3↑⍵
-    ohms←(10⊥a b)×10*zeros
-    prefix←+/(ohms>0)∧0=(1000*⍳3)|ohms
-    (⍕ohms÷1000*prefix),' ',(1+prefix)⊃'ohms' 'kiloohms' 'megaohms' 'gigaohms'
-}

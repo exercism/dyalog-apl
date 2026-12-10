@@ -3,34 +3,32 @@
 ⍝     ]LINK.Create # /path/to/intergalactic-transmission
 ⍝     ]DTest IntergalacticTransmission_tests
 
-    ⎕PATH←'##.IntergalacticTransmission'
-
-    test_transmit_empty_message←{⍬ Expect TransmitSequence ⍬}
-    test_transmit_0x00_is_transmitted_as_0x0000←{(0 0) Expect TransmitSequence ,0}
-    test_transmit_0x02_is_transmitted_as_0x0300←{(3 0) Expect TransmitSequence ,2}
-    test_transmit_0x06_is_transmitted_as_0x0600←{(6 0) Expect TransmitSequence ,6}
-    test_transmit_0x05_is_transmitted_as_0x0581←{(5 129) Expect TransmitSequence ,5}
-    test_transmit_0x29_is_transmitted_as_0x2881←{(40 129) Expect TransmitSequence ,41}
-    test_transmit_0xc001c0de_is_transmitted_as_0xc000711be1←{(192 0 113 27 225) Expect TransmitSequence 192 1 192 222}
-    test_transmit_six_byte_message←{(71 184 153 172 23 160 132) Expect TransmitSequence 71 114 101 97 116 33}
-    test_transmit_seven_byte_message←{(71 184 153 172 23 160 197 66) Expect TransmitSequence 71 114 101 97 116 49 33}
-    test_transmit_eight_byte_message←{(192 0 68 102 125 6 120 66 33 129) Expect TransmitSequence 192 1 19 55 192 222 33 33}
-    test_transmit_twenty_byte_message←{(68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 238 101 184 219 237 215 40 132) Expect TransmitSequence 69 120 101 114 99 105 115 109 32 105 115 32 97 119 101 115 111 109 101 33}
-    test_decode_empty_message←{⍬ Expect DecodeMessage ⍬}
-    test_decode_zero_message←{(,0) Expect DecodeMessage 0 0}
-    test_decode_0x0300_is_decoded_to_0x02←{(,2) Expect DecodeMessage 3 0}
-    test_decode_0x0581_is_decoded_to_0x05←{(,5) Expect DecodeMessage 5 129}
-    test_decode_0x2881_is_decoded_to_0x29←{(,41) Expect DecodeMessage 40 129}
-    test_decode_first_byte_has_wrong_parity←{'wrong parity' Expect DecodeMessage ErrorMessage 7 0}
-    test_decode_second_byte_has_wrong_parity←{'wrong parity' Expect DecodeMessage ErrorMessage 3 104}
-    test_decode_0xcf4b00_is_decoded_to_0xce94←{(206 148) Expect DecodeMessage 207 75 0}
-    test_decode_0xe2566500_is_decoded_to_0xe2ad90←{(226 173 144) Expect DecodeMessage 226 86 101 0}
-    test_decode_six_byte_message←{(71 114 101 97 116 33) Expect DecodeMessage 71 184 153 172 23 160 132}
-    test_decode_seven_byte_message←{(71 114 101 97 116 49 33) Expect DecodeMessage 71 184 153 172 23 160 197 66}
-    test_decode_last_byte_has_wrong_parity←{'wrong parity' Expect DecodeMessage ErrorMessage 71 184 153 172 23 160 197 67}
-    test_decode_eight_byte_message←{(192 1 19 55 192 222 33 33) Expect DecodeMessage 192 0 68 102 125 6 120 66 33 129}
-    test_decode_twenty_byte_message←{(69 120 101 114 99 105 115 109 32 105 115 32 97 119 101 115 111 109 101 33) Expect DecodeMessage 68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 238 101 184 219 237 215 40 132}
-    test_decode_wrong_parity_on_16th_byte←{'wrong parity' Expect DecodeMessage ErrorMessage 68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 239 101 184 219 237 215 40 132}
+    test_transmit_empty_message←{⍬ Expect ##.IntergalacticTransmission.TransmitSequence ⍬}
+    test_transmit_0x00_is_transmitted_as_0x0000←{(0 0) Expect ##.IntergalacticTransmission.TransmitSequence ,0}
+    test_transmit_0x02_is_transmitted_as_0x0300←{(3 0) Expect ##.IntergalacticTransmission.TransmitSequence ,2}
+    test_transmit_0x06_is_transmitted_as_0x0600←{(6 0) Expect ##.IntergalacticTransmission.TransmitSequence ,6}
+    test_transmit_0x05_is_transmitted_as_0x0581←{(5 129) Expect ##.IntergalacticTransmission.TransmitSequence ,5}
+    test_transmit_0x29_is_transmitted_as_0x2881←{(40 129) Expect ##.IntergalacticTransmission.TransmitSequence ,41}
+    test_transmit_0xc001c0de_is_transmitted_as_0xc000711be1←{(192 0 113 27 225) Expect ##.IntergalacticTransmission.TransmitSequence 192 1 192 222}
+    test_transmit_six_byte_message←{(71 184 153 172 23 160 132) Expect ##.IntergalacticTransmission.TransmitSequence 71 114 101 97 116 33}
+    test_transmit_seven_byte_message←{(71 184 153 172 23 160 197 66) Expect ##.IntergalacticTransmission.TransmitSequence 71 114 101 97 116 49 33}
+    test_transmit_eight_byte_message←{(192 0 68 102 125 6 120 66 33 129) Expect ##.IntergalacticTransmission.TransmitSequence 192 1 19 55 192 222 33 33}
+    test_transmit_twenty_byte_message←{(68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 238 101 184 219 237 215 40 132) Expect ##.IntergalacticTransmission.TransmitSequence 69 120 101 114 99 105 115 109 32 105 115 32 97 119 101 115 111 109 101 33}
+    test_decode_empty_message←{⍬ Expect ##.IntergalacticTransmission.DecodeMessage ⍬}
+    test_decode_zero_message←{(,0) Expect ##.IntergalacticTransmission.DecodeMessage 0 0}
+    test_decode_0x0300_is_decoded_to_0x02←{(,2) Expect ##.IntergalacticTransmission.DecodeMessage 3 0}
+    test_decode_0x0581_is_decoded_to_0x05←{(,5) Expect ##.IntergalacticTransmission.DecodeMessage 5 129}
+    test_decode_0x2881_is_decoded_to_0x29←{(,41) Expect ##.IntergalacticTransmission.DecodeMessage 40 129}
+    test_decode_first_byte_has_wrong_parity←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 7 0}
+    test_decode_second_byte_has_wrong_parity←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 3 104}
+    test_decode_0xcf4b00_is_decoded_to_0xce94←{(206 148) Expect ##.IntergalacticTransmission.DecodeMessage 207 75 0}
+    test_decode_0xe2566500_is_decoded_to_0xe2ad90←{(226 173 144) Expect ##.IntergalacticTransmission.DecodeMessage 226 86 101 0}
+    test_decode_six_byte_message←{(71 114 101 97 116 33) Expect ##.IntergalacticTransmission.DecodeMessage 71 184 153 172 23 160 132}
+    test_decode_seven_byte_message←{(71 114 101 97 116 49 33) Expect ##.IntergalacticTransmission.DecodeMessage 71 184 153 172 23 160 197 66}
+    test_decode_last_byte_has_wrong_parity←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 71 184 153 172 23 160 197 67}
+    test_decode_eight_byte_message←{(192 1 19 55 192 222 33 33) Expect ##.IntergalacticTransmission.DecodeMessage 192 0 68 102 125 6 120 66 33 129}
+    test_decode_twenty_byte_message←{(69 120 101 114 99 105 115 109 32 105 115 32 97 119 101 115 111 109 101 33) Expect ##.IntergalacticTransmission.DecodeMessage 68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 238 101 184 219 237 215 40 132}
+    test_decode_wrong_parity_on_16th_byte←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 239 101 184 219 237 215 40 132}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

@@ -3,22 +3,20 @@
 ⍝     ]LINK.Create # /path/to/atbash-cipher
 ⍝     ]DTest AtbashCipher_tests
 
-    ⎕PATH←'##.AtbashCipher'
-
-    test_encode_yes←{'bvh' Expect Encode 'yes'}
-    test_encode_no←{'ml' Expect Encode 'no'}
-    test_encode_omg←{'lnt' Expect Encode 'OMG'}
-    test_encode_spaces←{'lnt' Expect Encode 'O M G'}
-    test_encode_mindblowingly←{'nrmwy oldrm tob' Expect Encode 'mindblowingly'}
-    test_encode_numbers←{'gvhgr mt123 gvhgr mt' Expect Encode 'Testing,1 2 3, testing.'}
-    test_encode_deep_thought←{'gifgs rhurx grlm' Expect Encode 'Truth is fiction.'}
-    test_encode_all_the_letters←{'gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt' Expect Encode 'The quick brown fox jumps over the lazy dog.'}
-    test_decode_exercism←{'exercism' Expect Decode 'vcvix rhn'}
-    test_decode_a_sentence←{'anobstacleisoftenasteppingstone' Expect Decode 'zmlyh gzxov rhlug vmzhg vkkrm thglm v'}
-    test_decode_numbers←{'testing123testing' Expect Decode 'gvhgr mt123 gvhgr mt'}
-    test_decode_all_the_letters←{'thequickbrownfoxjumpsoverthelazydog' Expect Decode 'gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt'}
-    test_decode_with_too_many_spaces←{'exercism' Expect Decode 'vc vix    r hn'}
-    test_decode_with_no_spaces←{'anobstacleisoftenasteppingstone' Expect Decode 'zmlyhgzxovrhlugvmzhgvkkrmthglmv'}
+    test_encode_yes←{'bvh' Expect ##.AtbashCipher.Encode 'yes'}
+    test_encode_no←{'ml' Expect ##.AtbashCipher.Encode 'no'}
+    test_encode_omg←{'lnt' Expect ##.AtbashCipher.Encode 'OMG'}
+    test_encode_spaces←{'lnt' Expect ##.AtbashCipher.Encode 'O M G'}
+    test_encode_mindblowingly←{'nrmwy oldrm tob' Expect ##.AtbashCipher.Encode 'mindblowingly'}
+    test_encode_numbers←{'gvhgr mt123 gvhgr mt' Expect ##.AtbashCipher.Encode 'Testing,1 2 3, testing.'}
+    test_encode_deep_thought←{'gifgs rhurx grlm' Expect ##.AtbashCipher.Encode 'Truth is fiction.'}
+    test_encode_all_the_letters←{'gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt' Expect ##.AtbashCipher.Encode 'The quick brown fox jumps over the lazy dog.'}
+    test_decode_exercism←{'exercism' Expect ##.AtbashCipher.Decode 'vcvix rhn'}
+    test_decode_a_sentence←{'anobstacleisoftenasteppingstone' Expect ##.AtbashCipher.Decode 'zmlyh gzxov rhlug vmzhg vkkrm thglm v'}
+    test_decode_numbers←{'testing123testing' Expect ##.AtbashCipher.Decode 'gvhgr mt123 gvhgr mt'}
+    test_decode_all_the_letters←{'thequickbrownfoxjumpsoverthelazydog' Expect ##.AtbashCipher.Decode 'gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt'}
+    test_decode_with_too_many_spaces←{'exercism' Expect ##.AtbashCipher.Decode 'vc vix    r hn'}
+    test_decode_with_no_spaces←{'anobstacleisoftenasteppingstone' Expect ##.AtbashCipher.Decode 'zmlyhgzxovrhlugvmzhgvkkrmthglmv'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

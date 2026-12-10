@@ -1,0 +1,8 @@
+:Namespace Sublist
+
+    Sublist←{
+        ⍝ A dyadic function: ⍺ is the first list, and ⍵ is the second list.
+        ⍝ Return 'equal' if the lists are equal, 'sublist' if ⍺ is a sublist of ⍵, 'superlist' if ⍵ is a sublist of ⍺, and 'unequal' otherwise.
+    }
+
+:EndNamespace
