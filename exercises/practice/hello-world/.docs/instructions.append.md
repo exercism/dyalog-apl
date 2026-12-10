@@ -20,3 +20,4 @@ It can also be written tacitly, as a train or a derived function:
 ```
 
 Use whichever style suits the problem.
+You can also add other functions to the namespace and call them from your solution.
