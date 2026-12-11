@@ -2,6 +2,7 @@
 
     HelloWorld←{
         ⍝ A monadic function: ⍵ is a dummy argument, which it ignores.
+        ⍝ On Exercism, every solution is a function, so define HelloWorld as a function, even though a variable could hold the same text.
         ⍝ Return the greeting.
         'Goodbye, Mars!'
     }
