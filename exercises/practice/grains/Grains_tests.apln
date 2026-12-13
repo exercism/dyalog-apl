@@ -13,7 +13,7 @@
     test_square_0_is_invalid←{'square must be between 1 and 64' Expect ##.Grains.Square ErrorMessage 0}
     test_negative_square_is_invalid←{'square must be between 1 and 64' Expect ##.Grains.Square ErrorMessage ¯1}
     test_square_greater_than_64_is_invalid←{'square must be between 1 and 64' Expect ##.Grains.Square ErrorMessage 65}
-    test_returns_the_total_number_of_grains_on_the_board←{18446744073709551615 Expect ##.Grains.Total ⍬}
+    test_returns_the_total_number_of_grains_on_the_board←{'18446744073709551615' Expect ##.Grains.Total ⍬}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
