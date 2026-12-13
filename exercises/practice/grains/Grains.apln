@@ -10,8 +10,8 @@
     Total←{
         ⍝ A monadic function: call it with ⍬.
         ⍝ Return the total number of grains on the chessboard.
-        ⍝ The total is too large for a 64-bit float to hold exactly.
-        ⍝ To get it exactly, set ⎕FR←1287 in the function, which makes it use 128-bit decimals.
+        ⍝ Return it as a character vector of digits, such as '42'.
+        ⍝ The total is too large for Dyalog's normal numbers, so the instructions explain how to calculate it with big.
     }
 
 :EndNamespace
