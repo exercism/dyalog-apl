@@ -30,8 +30,8 @@
     test_translation_stops_if_stop_codon_in_middle_of_three_codon_sequence←{(,⊂'Tryptophan') Expect ##.ProteinTranslation.ProteinTranslation 'UGGUAGUGG'}
     test_translation_stops_if_stop_codon_in_middle_of_six_codon_sequence←{'Tryptophan' 'Cysteine' 'Tyrosine' Expect ##.ProteinTranslation.ProteinTranslation 'UGGUGUUAUUAAUGGUUU'}
     test_sequence_of_two_non_stop_codons_does_not_translate_to_a_stop_codon←{'Methionine' 'Methionine' Expect ##.ProteinTranslation.ProteinTranslation 'AUGAUG'}
-    test_unknown_nucleotides_not_part_of_a_codon_cant_translate←{'Invalid codon' Expect ##.ProteinTranslation.ProteinTranslation ErrorMessage 'XYZ'}
-    test_incomplete_rna_sequence_cant_translate←{'Invalid codon' Expect ##.ProteinTranslation.ProteinTranslation ErrorMessage 'AUGU'}
+    test_unknown_nucleotides_not_part_of_a_codon_cant_translate←{(##.ProteinTranslation.ProteinTranslation ExpectError 11) 'XYZ'}
+    test_incomplete_rna_sequence_cant_translate←{(##.ProteinTranslation.ProteinTranslation ExpectError 11) 'AUGU'}
     test_incomplete_rna_sequence_can_translate_if_valid_until_a_stop_codon←{'Phenylalanine' 'Phenylalanine' Expect ##.ProteinTranslation.ProteinTranslation 'UUCUUCUAAUGGU'}
 
     Expect←{
@@ -41,12 +41,15 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ErrorMessage←{
-    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
         ⍺←⊢
-        0::⎕DMX.EM
-        _←⍺ ⍺⍺ ⍵
-        'no error'
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
     }
 
 :EndNamespace

@@ -20,8 +20,8 @@
     test_one_million_two_thousand_three_hundred_forty_five←{'one million two thousand three hundred forty-five' Expect ##.Say.Say 1002345}
     test_one_billion←{'one billion' Expect ##.Say.Say 1000000000}
     test_a_big_number←{'nine hundred eighty-seven billion six hundred fifty-four million three hundred twenty-one thousand one hundred twenty-three' Expect ##.Say.Say 987654321123}
-    test_numbers_below_zero_are_out_of_range←{'input out of range' Expect ##.Say.Say ErrorMessage ¯1}
-    test_numbers_above_999_999_999_999_are_out_of_range←{'input out of range' Expect ##.Say.Say ErrorMessage 1000000000000}
+    test_numbers_below_zero_are_out_of_range←{(##.Say.Say ExpectError 11) ¯1}
+    test_numbers_above_999_999_999_999_are_out_of_range←{(##.Say.Say ExpectError 11) 1000000000000}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
@@ -30,12 +30,15 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ErrorMessage←{
-    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
         ⍺←⊢
-        0::⎕DMX.EM
-        _←⍺ ⍺⍺ ⍵
-        'no error'
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
     }
 
 :EndNamespace

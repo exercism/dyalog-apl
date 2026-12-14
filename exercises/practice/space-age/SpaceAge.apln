@@ -3,8 +3,7 @@
     SpaceAge←{
         ⍝ A dyadic function: ⍺ is the name of a planet, and ⍵ is an age in seconds.
         ⍝ Return the age in years on that planet, rounded to 2 decimal places.
-        ⍝ If ⍺ is not a planet, signal the error with:
-        ⍝     'not a planet'⎕SIGNAL 11
+        ⍝ If ⍺ is not a planet, signal an INDEX ERROR (error number 3).
     }
 
 :EndNamespace

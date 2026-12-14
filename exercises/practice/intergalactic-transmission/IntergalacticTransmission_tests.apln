@@ -19,16 +19,16 @@
     test_decode_0x0300_is_decoded_to_0x02←{(,2) Expect ##.IntergalacticTransmission.DecodeMessage 3 0}
     test_decode_0x0581_is_decoded_to_0x05←{(,5) Expect ##.IntergalacticTransmission.DecodeMessage 5 129}
     test_decode_0x2881_is_decoded_to_0x29←{(,41) Expect ##.IntergalacticTransmission.DecodeMessage 40 129}
-    test_decode_first_byte_has_wrong_parity←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 7 0}
-    test_decode_second_byte_has_wrong_parity←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 3 104}
+    test_decode_first_byte_has_wrong_parity←{(##.IntergalacticTransmission.DecodeMessage ExpectError 11) 7 0}
+    test_decode_second_byte_has_wrong_parity←{(##.IntergalacticTransmission.DecodeMessage ExpectError 11) 3 104}
     test_decode_0xcf4b00_is_decoded_to_0xce94←{(206 148) Expect ##.IntergalacticTransmission.DecodeMessage 207 75 0}
     test_decode_0xe2566500_is_decoded_to_0xe2ad90←{(226 173 144) Expect ##.IntergalacticTransmission.DecodeMessage 226 86 101 0}
     test_decode_six_byte_message←{(71 114 101 97 116 33) Expect ##.IntergalacticTransmission.DecodeMessage 71 184 153 172 23 160 132}
     test_decode_seven_byte_message←{(71 114 101 97 116 49 33) Expect ##.IntergalacticTransmission.DecodeMessage 71 184 153 172 23 160 197 66}
-    test_decode_last_byte_has_wrong_parity←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 71 184 153 172 23 160 197 67}
+    test_decode_last_byte_has_wrong_parity←{(##.IntergalacticTransmission.DecodeMessage ExpectError 11) 71 184 153 172 23 160 197 67}
     test_decode_eight_byte_message←{(192 1 19 55 192 222 33 33) Expect ##.IntergalacticTransmission.DecodeMessage 192 0 68 102 125 6 120 66 33 129}
     test_decode_twenty_byte_message←{(69 120 101 114 99 105 115 109 32 105 115 32 97 119 101 115 111 109 101 33) Expect ##.IntergalacticTransmission.DecodeMessage 68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 238 101 184 219 237 215 40 132}
-    test_decode_wrong_parity_on_16th_byte←{'wrong parity' Expect ##.IntergalacticTransmission.DecodeMessage ErrorMessage 68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 239 101 184 219 237 215 40 132}
+    test_decode_wrong_parity_on_16th_byte←{(##.IntergalacticTransmission.DecodeMessage ExpectError 11) 68 189 24 175 39 27 165 231 108 144 27 46 51 3 132 239 101 184 219 237 215 40 132}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
@@ -37,12 +37,15 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ErrorMessage←{
-    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
         ⍺←⊢
-        0::⎕DMX.EM
-        _←⍺ ⍺⍺ ⍵
-        'no error'
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
     }
 
 :EndNamespace
