@@ -13,9 +13,9 @@
     test_another_possible_change_without_unit_coins_available←{(4 4 4 5 5 5) Expect 4 5 ##.Change.Change 27}
     test_a_greedy_approach_is_not_optimal←{(10 10) Expect 1 10 11 ##.Change.Change 20}
     test_no_coins_make_0_change←{⍬ Expect 1 5 10 21 25 ##.Change.Change 0}
-    test_error_testing_for_change_smaller_than_the_smallest_of_coins←{'can''t make target with given coins' Expect 5 10 ##.Change.Change ErrorMessage 3}
-    test_error_if_no_combination_can_add_up_to_target←{'can''t make target with given coins' Expect 5 10 ##.Change.Change ErrorMessage 94}
-    test_cannot_find_negative_change_values←{'target can''t be negative' Expect 1 2 5 ##.Change.Change ErrorMessage ¯5}
+    test_error_testing_for_change_smaller_than_the_smallest_of_coins←{5 10 (##.Change.Change ExpectError 11) 3}
+    test_error_if_no_combination_can_add_up_to_target←{5 10 (##.Change.Change ExpectError 11) 94}
+    test_cannot_find_negative_change_values←{1 2 5 (##.Change.Change ExpectError 11) ¯5}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
@@ -24,12 +24,15 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ErrorMessage←{
-    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
         ⍺←⊢
-        0::⎕DMX.EM
-        _←⍺ ⍺⍺ ⍵
-        'no error'
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
     }
 
 :EndNamespace

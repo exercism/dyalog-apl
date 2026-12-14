@@ -11,14 +11,14 @@
     test_encode_numbers←{'jqgjc rw123 jqgjc rw' Expect 3 4 ##.AffineCipher.Encode 'Testing,1 2 3, testing.'}
     test_encode_deep_thought←{'iynia fdqfb ifje' Expect 5 17 ##.AffineCipher.Encode 'Truth is fiction.'}
     test_encode_all_the_letters←{'swxtj npvyk lruol iejdc blaxk swxmh qzglf' Expect 17 33 ##.AffineCipher.Encode 'The quick brown fox jumps over the lazy dog.'}
-    test_encode_with_a_not_coprime_to_m←{'a and m must be coprime.' Expect 6 17 ##.AffineCipher.Encode ErrorMessage 'This is a test.'}
+    test_encode_with_a_not_coprime_to_m←{6 17 (##.AffineCipher.Encode ExpectError 11) 'This is a test.'}
     test_decode_exercism←{'exercism' Expect 3 7 ##.AffineCipher.Decode 'tytgn fjr'}
     test_decode_a_sentence←{'anobstacleisoftenasteppingstone' Expect 19 16 ##.AffineCipher.Decode 'qdwju nqcro muwhn odqun oppmd aunwd o'}
     test_decode_numbers←{'testing123testing' Expect 25 7 ##.AffineCipher.Decode 'odpoz ub123 odpoz ub'}
     test_decode_all_the_letters←{'thequickbrownfoxjumpsoverthelazydog' Expect 17 33 ##.AffineCipher.Decode 'swxtj npvyk lruol iejdc blaxk swxmh qzglf'}
     test_decode_with_no_spaces_in_input←{'thequickbrownfoxjumpsoverthelazydog' Expect 17 33 ##.AffineCipher.Decode 'swxtjnpvyklruoliejdcblaxkswxmhqzglf'}
     test_decode_with_too_many_spaces←{'jollygreengiant' Expect 15 16 ##.AffineCipher.Decode 'vszzm    cly   yd cg    qdp'}
-    test_decode_with_a_not_coprime_to_m←{'a and m must be coprime.' Expect 13 5 ##.AffineCipher.Decode ErrorMessage 'Test'}
+    test_decode_with_a_not_coprime_to_m←{13 5 (##.AffineCipher.Decode ExpectError 11) 'Test'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
@@ -27,12 +27,15 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ErrorMessage←{
-    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
         ⍺←⊢
-        0::⎕DMX.EM
-        _←⍺ ⍺⍺ ⍵
-        'no error'
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
     }
 
 :EndNamespace

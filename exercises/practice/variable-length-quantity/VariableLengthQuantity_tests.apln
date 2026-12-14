@@ -31,8 +31,8 @@
     test_three_bytes←{(,2097151) Expect ##.VariableLengthQuantity.Decode 255 255 127}
     test_four_bytes←{(,2097152) Expect ##.VariableLengthQuantity.Decode 129 128 128 0}
     test_maximum_32_bit_integer←{(,4294967295) Expect ##.VariableLengthQuantity.Decode 143 255 255 255 127}
-    test_incomplete_sequence_causes_error←{'incomplete sequence' Expect ##.VariableLengthQuantity.Decode ErrorMessage ,255}
-    test_incomplete_sequence_causes_error_even_if_value_is_zero←{'incomplete sequence' Expect ##.VariableLengthQuantity.Decode ErrorMessage ,128}
+    test_incomplete_sequence_causes_error←{(##.VariableLengthQuantity.Decode ExpectError 11) ,255}
+    test_incomplete_sequence_causes_error_even_if_value_is_zero←{(##.VariableLengthQuantity.Decode ExpectError 11) ,128}
     test_multiple_values←{(8192 1193046 268435455 0 16383 16384) Expect ##.VariableLengthQuantity.Decode 192 0 200 232 86 255 255 255 127 0 255 127 129 128 0}
 
     Expect←{
@@ -42,12 +42,15 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ErrorMessage←{
-    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
         ⍺←⊢
-        0::⎕DMX.EM
-        _←⍺ ⍺⍺ ⍵
-        'no error'
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
     }
 
 :EndNamespace

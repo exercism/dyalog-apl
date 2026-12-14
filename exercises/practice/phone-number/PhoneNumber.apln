@@ -3,7 +3,7 @@
     PhoneNumber←{
         ⍝ A monadic function: ⍵ is a phone number as the user typed it.
         ⍝ Return the cleaned-up number as a string of 10 digits.
-        ⍝ If ⍵ isn't a valid number, signal an error with one of these lines:
+        ⍝ If ⍵ isn't a valid number, either return an empty string ('') or signal an error with one of these lines:
         ⍝     'letters not permitted'⎕SIGNAL 11
         ⍝     'punctuations not permitted'⎕SIGNAL 11
         ⍝     'must not be fewer than 10 digits'⎕SIGNAL 11

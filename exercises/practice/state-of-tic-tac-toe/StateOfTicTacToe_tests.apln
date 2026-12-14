@@ -26,12 +26,12 @@
     test_ongoing_game_one_move_in←{'ongoing' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'   ' 'X  ' '   '}
     test_ongoing_game_two_moves_in←{'ongoing' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'O  ' ' X ' '   '}
     test_ongoing_game_five_moves_in←{'ongoing' Expect ##.StateOfTicTacToe.StateOfTicTacToe ↑'X  ' ' XO' 'OX '}
-    test_invalid_board_x_went_twice←{'Wrong turn order: X went twice' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XX ' '   ' '   '}
-    test_invalid_board_o_started←{'Wrong turn order: O started' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'OOX' '   ' '   '}
-    test_invalid_board_x_won_and_o_kept_playing←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XXX' 'OOO' '   '}
-    test_invalid_board_players_kept_playing_after_a_win←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XXX' 'OOO' 'XOX'}
-    test_invalid_board_o_kept_playing_after_x_wins←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'OO ' 'XXX' ' O '}
-    test_invalid_board_x_kept_playing_after_o_wins←{'Impossible board: game should have ended after the game was won' Expect ##.StateOfTicTacToe.StateOfTicTacToe ErrorMessage ↑'XX ' 'OOO' ' XX'}
+    test_invalid_board_x_went_twice←{(##.StateOfTicTacToe.StateOfTicTacToe ExpectError 11) ↑'XX ' '   ' '   '}
+    test_invalid_board_o_started←{(##.StateOfTicTacToe.StateOfTicTacToe ExpectError 11) ↑'OOX' '   ' '   '}
+    test_invalid_board_x_won_and_o_kept_playing←{(##.StateOfTicTacToe.StateOfTicTacToe ExpectError 11) ↑'XXX' 'OOO' '   '}
+    test_invalid_board_players_kept_playing_after_a_win←{(##.StateOfTicTacToe.StateOfTicTacToe ExpectError 11) ↑'XXX' 'OOO' 'XOX'}
+    test_invalid_board_o_kept_playing_after_x_wins←{(##.StateOfTicTacToe.StateOfTicTacToe ExpectError 11) ↑'OO ' 'XXX' ' O '}
+    test_invalid_board_x_kept_playing_after_o_wins←{(##.StateOfTicTacToe.StateOfTicTacToe ExpectError 11) ↑'XX ' 'OOO' ' XX'}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
@@ -40,12 +40,15 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ErrorMessage←{
-    ⍝ Calls ⍺⍺ and returns the message of the error it signals, or 'no error' if it doesn't signal one
+    ExpectError←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
         ⍺←⊢
-        0::⎕DMX.EM
-        _←⍺ ⍺⍺ ⍵
-        'no error'
+        n←⍵⍵
+        Lines←{'    '∘,¨↓⍕⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
+        result←⍺ ⍺⍺ ⍵
+        Fail(Lines'no error, and the result:'),Lines result
     }
 
 :EndNamespace

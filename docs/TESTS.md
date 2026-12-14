@@ -79,4 +79,24 @@ A test calls your solution and compares the result with the expected value:
 `Expect` is defined at the bottom of the test file.
 It returns an empty character vector if the two values match (`≡`), and a failure message if they don't.
 
+### Tests for errors
+
+Some tests check that your solution signals an error:
+
+```apl
+    test_disallow_first_strand_longer←{'AATG' (##.Hamming.Hamming ExpectError 11) 'AAA'}
+```
+
+`ExpectError` calls your function and checks the number of the error it signals, here 11 (`DOMAIN ERROR`).
+The message doesn't matter, so `'strands must be of equal length'⎕SIGNAL 11` and a `DOMAIN ERROR` from a primitive both pass.
+The stub of each exercise says which error number to signal.
+
+In a few exercises, your solution can either signal an error or return a special value:
+
+```apl
+    test_zero_is_an_error←{(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) 0}
+```
+
+This test passes if your function signals error 11 or returns `¯1`.
+
 [dtest]: https://github.com/Dyalog/DBuildTest/wiki/DTest

@@ -3,7 +3,7 @@
     BinarySearch←{
         ⍝ A dyadic function: ⍺ is a sorted vector of numbers, and ⍵ is the number to find.
         ⍝ Return the index of ⍵ in ⍺, counting from 1.
-        ⍝ If ⍵ isn't in ⍺, signal an error:
+        ⍝ If ⍵ isn't in ⍺, either return ⎕IO+≢⍺ (one more than the last index, as ⍺⍳⍵ does) or signal an error with:
         ⍝     'value not in array'⎕SIGNAL 11
     }
 

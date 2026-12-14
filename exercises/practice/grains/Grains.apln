@@ -3,7 +3,7 @@
     Square←{
         ⍝ A monadic function: ⍵ is the number of a square on the chessboard, from 1 to 64.
         ⍝ Return the number of grains on that square.
-        ⍝ If ⍵ isn't between 1 and 64, signal an error with:
+        ⍝ If ⍵ isn't between 1 and 64, either return 0 or signal an error with:
         ⍝     'square must be between 1 and 64'⎕SIGNAL 11
     }
 
