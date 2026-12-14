@@ -7,7 +7,7 @@
     test_second_prime←{3 Expect ##.NthPrime.NthPrime 2}
     test_sixth_prime←{13 Expect ##.NthPrime.NthPrime 6}
     test_big_prime←{104743 Expect ##.NthPrime.NthPrime 10001}
-    test_there_is_no_zeroth_prime←{(##.NthPrime.NthPrime ExpectError 11) 0}
+    test_there_is_no_zeroth_prime←{(##.NthPrime.NthPrime ExpectError 3) 0}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't

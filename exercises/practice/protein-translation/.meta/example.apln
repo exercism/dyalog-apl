@@ -6,7 +6,6 @@
         c←⍵⊂⍨(≢⍵)⍴1 0 0
         c←(∧\~c∊'UAA' 'UAG' 'UGA')/c
         i←codons⍳c
-        ∨/i>≢codons:'Invalid codon'⎕SIGNAL 11
         proteins[i]
     }
 

@@ -94,9 +94,9 @@ The stub of each exercise says which error number to signal.
 In a few exercises, your solution can either signal an error or return a special value:
 
 ```apl
-    test_zero_is_an_error←{(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 0) 0}
+    test_zero_is_an_error←{(##.CollatzConjecture.CollatzConjecture ExpectErrorOrResult 11 ¯1) 0}
 ```
 
-This test passes if your function signals error 11 or returns `0`.
+This test passes if your function signals error 11 or returns `¯1`.
 
 [dtest]: https://github.com/Dyalog/DBuildTest/wiki/DTest

@@ -9,11 +9,11 @@
     test_finds_a_value_at_the_end_of_an_array←{7 Expect (1 3 4 6 8 9 11) ##.BinarySearch.BinarySearch 11}
     test_finds_a_value_in_an_array_of_odd_length←{10 Expect (1 3 5 8 13 21 34 55 89 144 233 377 634) ##.BinarySearch.BinarySearch 144}
     test_finds_a_value_in_an_array_of_even_length←{6 Expect (1 3 5 8 13 21 34 55 89 144 233 377) ##.BinarySearch.BinarySearch 21}
-    test_identifies_that_a_value_is_not_included_in_the_array←{(1 3 4 6 8 9 11) (##.BinarySearch.BinarySearch ExpectError 11) 7}
-    test_a_value_smaller_than_the_arrays_smallest_value_is_not_found←{(1 3 4 6 8 9 11) (##.BinarySearch.BinarySearch ExpectError 11) 0}
-    test_a_value_larger_than_the_arrays_largest_value_is_not_found←{(1 3 4 6 8 9 11) (##.BinarySearch.BinarySearch ExpectError 11) 13}
-    test_nothing_is_found_in_an_empty_array←{⍬ (##.BinarySearch.BinarySearch ExpectError 11) 1}
-    test_nothing_is_found_when_the_left_and_right_bounds_cross←{(1 2) (##.BinarySearch.BinarySearch ExpectError 11) 0}
+    test_identifies_that_a_value_is_not_included_in_the_array←{(1 3 4 6 8 9 11) (##.BinarySearch.BinarySearch ExpectErrorOrResult 11 8) 7}
+    test_a_value_smaller_than_the_arrays_smallest_value_is_not_found←{(1 3 4 6 8 9 11) (##.BinarySearch.BinarySearch ExpectErrorOrResult 11 8) 0}
+    test_a_value_larger_than_the_arrays_largest_value_is_not_found←{(1 3 4 6 8 9 11) (##.BinarySearch.BinarySearch ExpectErrorOrResult 11 8) 13}
+    test_nothing_is_found_in_an_empty_array←{⍬ (##.BinarySearch.BinarySearch ExpectErrorOrResult 11 1) 1}
+    test_nothing_is_found_when_the_left_and_right_bounds_cross←{(1 2) (##.BinarySearch.BinarySearch ExpectErrorOrResult 11 3) 0}
 
     Expect←{
     ⍝ Returns '' if the actual value ⍵ matches the expected value ⍺, and a failure message if it doesn't
@@ -22,14 +22,16 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ExpectError←{
-    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
+    ExpectErrorOrResult←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⊃⍵⍵ or returns the result 2⊃⍵⍵, and a failure message if it does neither
         ⍺←⊢
-        n←⍵⍵
+        (n sentinel)←⍵⍵
         Lines←{'    '∘,¨↓⍕⍵}
-        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        Or←{0=≢⍵:Lines'or an empty result' ⋄ (Lines'or the result:'),Lines ⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(Or sentinel),(⊂'Actual:'),⍵}
         0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
         result←⍺ ⍺⍺ ⍵
+        sentinel≡result:''
         Fail(Lines'no error, and the result:'),Lines result
     }
 

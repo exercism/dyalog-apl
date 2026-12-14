@@ -13,8 +13,8 @@
     test_find_the_largest_palindrome_from_four_digit_factors←{(99000099 (1 2⍴9901 9999)) Expect ##.PalindromeProducts.Largest 1000 9999}
     test_empty_result_for_smallest_if_no_palindrome_in_the_range←{(⍬ (0 2⍴0)) Expect ##.PalindromeProducts.Smallest 1002 1003}
     test_empty_result_for_largest_if_no_palindrome_in_the_range←{(⍬ (0 2⍴0)) Expect ##.PalindromeProducts.Largest 15 15}
-    test_error_result_for_smallest_if_min_is_more_than_max←{(##.PalindromeProducts.Smallest ExpectError 11) 10000 1}
-    test_error_result_for_largest_if_min_is_more_than_max←{(##.PalindromeProducts.Largest ExpectError 11) 2 1}
+    test_error_result_for_smallest_if_min_is_more_than_max←{(##.PalindromeProducts.Smallest ExpectErrorOrResult 11 ¯1) 10000 1}
+    test_error_result_for_largest_if_min_is_more_than_max←{(##.PalindromeProducts.Largest ExpectErrorOrResult 11 ¯1) 2 1}
     test_smallest_product_does_not_use_the_smallest_factor←{(10988901 (1 2⍴3297 3333)) Expect ##.PalindromeProducts.Smallest 3215 4000}
 
     Expect←{
@@ -24,14 +24,16 @@
         1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines ⍺),(⊂'Actual:'),Lines ⍵
     }
 
-    ExpectError←{
-    ⍝ Returns '' if ⍺⍺ signals the error with the number ⍵⍵, and a failure message if it doesn't
+    ExpectErrorOrResult←{
+    ⍝ Returns '' if ⍺⍺ signals the error with the number ⊃⍵⍵ or returns the result 2⊃⍵⍵, and a failure message if it does neither
         ⍺←⊢
-        n←⍵⍵
+        (n sentinel)←⍵⍵
         Lines←{'    '∘,¨↓⍕⍵}
-        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(⊂'Actual:'),⍵}
+        Or←{0=≢⍵:Lines'or an empty result' ⋄ (Lines'or the result:'),Lines ⍵}
+        Fail←{1↓∊(⎕UCS 10),¨(⊂'Expected:'),(Lines'error ',(⍕n),': ',⎕EM n),(Or sentinel),(⊂'Actual:'),⍵}
         0::n{⍺=⎕DMX.EN:'' ⋄ Fail Lines'error ',(⍕⎕DMX.EN),': ',⎕DMX.EM}⍬
         result←⍺ ⍺⍺ ⍵
+        sentinel≡result:''
         Fail(Lines'no error, and the result:'),Lines result
     }
 

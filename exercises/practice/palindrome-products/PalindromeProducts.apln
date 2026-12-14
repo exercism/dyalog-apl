@@ -5,7 +5,7 @@
     ⍝ Return the smallest palindrome that is a product of two factors in that range, and its factors:
     ⍝ a two-item vector of the palindrome and a matrix of factor pairs, one pair per row, with the smaller factor first, sorted by the smaller factor.
     ⍝ If there is no such palindrome, return ⍬ (0 2⍴0).
-    ⍝ If the smallest factor is larger than the largest, signal an error:
+    ⍝ If the smallest factor is larger than the largest, either return ¯1 or signal an error with:
     ⍝     'min must be <= max'⎕SIGNAL 11
     }
 
@@ -14,7 +14,7 @@
     ⍝ Return the largest palindrome that is a product of two factors in that range, and its factors,
     ⍝ in the same form as Smallest.
     ⍝ If there is no such palindrome, return ⍬ (0 2⍴0).
-    ⍝ If the smallest factor is larger than the largest, signal an error:
+    ⍝ If the smallest factor is larger than the largest, either return ¯1 or signal an error with:
     ⍝     'min must be <= max'⎕SIGNAL 11
     }
 
