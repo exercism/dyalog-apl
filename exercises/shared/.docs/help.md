@@ -2,6 +2,7 @@
 
 To get help with Dyalog APL, you can use these resources:
 
+- The APL Wiki explains [how to type APL glyphs][typing-glyphs].
 - [Dyalog's documentation][docs] covers the whole language, and the [online help][help] has a page for each built-in function.
 - [APLcart][aplcart] is a searchable collection of APL expressions for common tasks.
 - The [APL Orchard][orchard] is a chat room where APL users answer questions.
@@ -9,6 +10,7 @@ To get help with Dyalog APL, you can use these resources:
 - On the [Dyalog Forums][forums], Dyalog's developers and users answer questions.
 - [Stack Overflow][stack-overflow] has questions tagged `apl`, and you can search them or ask your own.
 
+[typing-glyphs]: https://apl.wiki/Typing_glyphs#Prefix_key
 [docs]: https://docs.dyalog.com
 [help]: https://help.dyalog.com/latest/
 [aplcart]: https://aplcart.info
