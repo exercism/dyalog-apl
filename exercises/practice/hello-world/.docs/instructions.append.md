@@ -1,5 +1,10 @@
 # Instructions append
 
+## Typing APL glyphs
+
+APL uses special glyphs that are not on a standard keyboard.
+To learn how to type them, read [Typing glyphs][typing-glyphs] on the APL Wiki.
+
 ## Your solution file
 
 Your solution goes in `HelloWorld.apln`.
@@ -21,3 +26,5 @@ It can also be written tacitly, as a train or a derived function:
 
 Use whichever style suits the problem.
 You can also add other functions to the namespace and call them from your solution.
+
+[typing-glyphs]: https://apl.wiki/Typing_glyphs#Prefix_key
