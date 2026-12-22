@@ -2,6 +2,7 @@
 
 To get help with Dyalog APL, you can use these resources:
 
+- In Exercism's online editor, type a backtick (`` ` ``) to pick an APL glyph from a list.
 - The APL Wiki explains [how to type APL glyphs][typing-glyphs].
 - [Dyalog's documentation][docs] covers the whole language, and the [online help][help] has a page for each built-in function.
 - [APLcart][aplcart] is a searchable collection of APL expressions for common tasks.

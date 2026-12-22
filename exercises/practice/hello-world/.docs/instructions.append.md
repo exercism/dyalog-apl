@@ -3,7 +3,9 @@
 ## Typing APL glyphs
 
 APL uses special glyphs that are not on a standard keyboard.
-To learn how to type them, read [Typing glyphs][typing-glyphs] on the APL Wiki.
+In Exercism's online editor, type a backtick (`` ` ``) to see a list of glyphs, and pick one to insert it.
+To narrow the list, type a glyph's key or name after the backtick, such as `` `r `` or `` `rho `` for `⍴`.
+To learn how to type them elsewhere, read [Typing glyphs][typing-glyphs] on the APL Wiki.
 
 ## Your solution file
 
